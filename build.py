@@ -537,6 +537,103 @@ window.addEventListener('load',function(){if(window.posthog){posthog.capture(m?'
     # 404
     out["404.html"] = page("/404.html", "Page not found | Toronto Cookies", "This page doesn't exist.",
         "<h1>That page crumbled</h1><p>Try the <a href='/'>home page</a>, our <a href='/corporate-cookie-gifts-toronto/'>corporate gifts</a> or <a href='/order/'>order form</a>.</p>", [])
+    # Occasion landing pages
+    niche_pages = [
+     [
+      "employee-appreciation-cookies-toronto",
+      "Employee appreciation cookies",
+      "Employee appreciation cookies in Toronto | Toronto Cookies",
+      "Recognize a milestone, thank a project team or surprise staff with cookies at work or at home.",
+      "<p class=\"crumbs\"><a href=\"/\">Home</a> › <a href=\"/corporate-cookie-gifts-toronto/\">Corporate gifts</a> › Employee appreciation cookies</p>\n<h1>Employee appreciation cookies in Toronto</h1>\n<p class=\"lede\">Recognize a milestone, thank a project team or surprise staff with cookies at work or at home.</p>\n<p><a class=\"btn\" href=\"/order/?package=not-sure\" data-track=\"niche_quote_clicked\">Request a quote</a></p>\n<h2>Plan your order</h2>\n<p>For individual recognition, request gift boxes with personal notes. For a team celebration, consider a shared tray or individually wrapped treats.</p>\n<h2>How it works</h2>\n<p>Toronto Cookies is a gifting concierge, not a bakery. We source from licensed Toronto bakeries, confirm availability and pricing, and coordinate delivery after you approve and pay.</p>\n<p>Explore <a href=\"/custom-cookie-prices-toronto/\">cookie pricing</a>, <a href=\"/logo-cookies-toronto/\">custom logo cookies</a> or <a href=\"/corporate-cookie-gifts-toronto/\">existing gift packages</a>. GTA delivery outside the City of Toronto is quoted.</p>\n<h2>Questions</h2>\n<details><summary>Can remote staff receive gifts?</summary><p>Yes. Send a recipient list and delivery dates for a multi-address quote.</p></details>\n<p class=\"after-list\"><a class=\"btn\" href=\"/order/?package=not-sure\" data-track=\"niche_quote_clicked\">Tell us what you need</a></p>",
+      "Can remote staff receive gifts?",
+      "Yes. Send a recipient list and delivery dates for a multi-address quote."
+     ],
+     [
+      "client-appreciation-cookies-toronto",
+      "Client appreciation cookies",
+      "Client appreciation cookies in Toronto | Toronto Cookies",
+      "Thank clients after a renewal, referral or successful project with a thoughtful cookie gift.",
+      "<p class=\"crumbs\"><a href=\"/\">Home</a> › <a href=\"/corporate-cookie-gifts-toronto/\">Corporate gifts</a> › Client appreciation cookies</p>\n<h1>Client appreciation cookies in Toronto</h1>\n<p class=\"lede\">Thank clients after a renewal, referral or successful project with a thoughtful cookie gift.</p>\n<p><a class=\"btn\" href=\"/order/?package=not-sure\" data-track=\"niche_quote_clicked\">Request a quote</a></p>\n<h2>Plan your order</h2>\n<p>Share your client list, budget and card messages. Ask about the ten-box holiday client pack or a custom year-round quote.</p>\n<h2>How it works</h2>\n<p>Toronto Cookies is a gifting concierge, not a bakery. We source from licensed Toronto bakeries, confirm availability and pricing, and coordinate delivery after you approve and pay.</p>\n<p>Explore <a href=\"/custom-cookie-prices-toronto/\">cookie pricing</a>, <a href=\"/logo-cookies-toronto/\">custom logo cookies</a> or <a href=\"/corporate-cookie-gifts-toronto/\">existing gift packages</a>. GTA delivery outside the City of Toronto is quoted.</p>\n<h2>Questions</h2>\n<details><summary>Can each client receive a different message?</summary><p>Yes. Provide individual names and messages with your request.</p></details>\n<p class=\"after-list\"><a class=\"btn\" href=\"/order/?package=not-sure\" data-track=\"niche_quote_clicked\">Tell us what you need</a></p>",
+      "Can each client receive a different message?",
+      "Yes. Provide individual names and messages with your request."
+     ],
+     [
+      "conference-cookies-toronto",
+      "Conference cookies",
+      "Conference cookies in Toronto | Toronto Cookies",
+      "Plan cookie treats for speakers, attendees and sponsor lounges at Toronto conferences.",
+      "<p class=\"crumbs\"><a href=\"/\">Home</a> › <a href=\"/corporate-cookie-gifts-toronto/\">Corporate gifts</a> › Conference cookies</p>\n<h1>Conference cookies in Toronto</h1>\n<p class=\"lede\">Plan cookie treats for speakers, attendees and sponsor lounges at Toronto conferences.</p>\n<p><a class=\"btn\" href=\"/order/?package=not-sure\" data-track=\"niche_quote_clicked\">Request a quote</a></p>\n<h2>Plan your order</h2>\n<p>Provide venue, attendee count and arrival window. Consider wrapped logo cookies for takeaway or trays for shared breaks.</p>\n<h2>How it works</h2>\n<p>Toronto Cookies is a gifting concierge, not a bakery. We source from licensed Toronto bakeries, confirm availability and pricing, and coordinate delivery after you approve and pay.</p>\n<p>Explore <a href=\"/custom-cookie-prices-toronto/\">cookie pricing</a>, <a href=\"/logo-cookies-toronto/\">custom logo cookies</a> or <a href=\"/corporate-cookie-gifts-toronto/\">existing gift packages</a>. GTA delivery outside the City of Toronto is quoted.</p>\n<h2>Questions</h2>\n<details><summary>Can cookies feature sponsor logos?</summary><p>Ask for printed or hand-iced cookies. Minimums and lead times depend on the bakery and design.</p></details>\n<p class=\"after-list\"><a class=\"btn\" href=\"/order/?package=not-sure\" data-track=\"niche_quote_clicked\">Tell us what you need</a></p>",
+      "Can cookies feature sponsor logos?",
+      "Ask for printed or hand-iced cookies. Minimums and lead times depend on the bakery and design."
+     ],
+     [
+      "branded-event-cookies-toronto",
+      "Branded event cookies",
+      "Branded event cookies in Toronto | Toronto Cookies",
+      "Bring your brand to a reception, activation or product launch with custom cookies.",
+      "<p class=\"crumbs\"><a href=\"/\">Home</a> › <a href=\"/corporate-cookie-gifts-toronto/\">Corporate gifts</a> › Branded event cookies</p>\n<h1>Branded event cookies in Toronto</h1>\n<p class=\"lede\">Bring your brand to a reception, activation or product launch with custom cookies.</p>\n<p><a class=\"btn\" href=\"/order/?package=not-sure\" data-track=\"niche_quote_clicked\">Request a quote</a></p>\n<h2>Plan your order</h2>\n<p>Send artwork, brand colours, event date and packaging preferences. We can seek a specialist bakery quote for printed or decorated cookies.</p>\n<h2>How it works</h2>\n<p>Toronto Cookies is a gifting concierge, not a bakery. We source from licensed Toronto bakeries, confirm availability and pricing, and coordinate delivery after you approve and pay.</p>\n<p>Explore <a href=\"/custom-cookie-prices-toronto/\">cookie pricing</a>, <a href=\"/logo-cookies-toronto/\">custom logo cookies</a> or <a href=\"/corporate-cookie-gifts-toronto/\">existing gift packages</a>. GTA delivery outside the City of Toronto is quoted.</p>\n<h2>Questions</h2>\n<details><summary>How much do branded cookies cost?</summary><p>Our logo-cookie service is bakery cost plus a 20% concierge fee, with a $79 minimum.</p></details>\n<p class=\"after-list\"><a class=\"btn\" href=\"/order/?package=not-sure\" data-track=\"niche_quote_clicked\">Tell us what you need</a></p>",
+      "How much do branded cookies cost?",
+      "Our logo-cookie service is bakery cost plus a 20% concierge fee, with a $79 minimum."
+     ],
+     [
+      "employee-onboarding-cookies-toronto",
+      "Employee onboarding cookies",
+      "Employee onboarding cookies in Toronto | Toronto Cookies",
+      "Welcome new hires with a cookie gift at their desk or home.",
+      "<p class=\"crumbs\"><a href=\"/\">Home</a> › <a href=\"/corporate-cookie-gifts-toronto/\">Corporate gifts</a> › Employee onboarding cookies</p>\n<h1>Employee onboarding cookies in Toronto</h1>\n<p class=\"lede\">Welcome new hires with a cookie gift at their desk or home.</p>\n<p><a class=\"btn\" href=\"/order/?package=not-sure\" data-track=\"niche_quote_clicked\">Request a quote</a></p>\n<h2>Plan your order</h2>\n<p>Share start dates, addresses and welcome messages. For recurring onboarding, request a quote based on your expected hiring schedule.</p>\n<h2>How it works</h2>\n<p>Toronto Cookies is a gifting concierge, not a bakery. We source from licensed Toronto bakeries, confirm availability and pricing, and coordinate delivery after you approve and pay.</p>\n<p>Explore <a href=\"/custom-cookie-prices-toronto/\">cookie pricing</a>, <a href=\"/logo-cookies-toronto/\">custom logo cookies</a> or <a href=\"/corporate-cookie-gifts-toronto/\">existing gift packages</a>. GTA delivery outside the City of Toronto is quoted.</p>\n<h2>Questions</h2>\n<details><summary>Can gifts arrive on different start dates?</summary><p>Share the schedule so we can confirm bakery and delivery availability.</p></details>\n<p class=\"after-list\"><a class=\"btn\" href=\"/order/?package=not-sure\" data-track=\"niche_quote_clicked\">Tell us what you need</a></p>",
+      "Can gifts arrive on different start dates?",
+      "Share the schedule so we can confirm bakery and delivery availability."
+     ],
+     [
+      "realtor-closing-gift-cookies-toronto",
+      "Realtor closing gift cookies",
+      "Realtor closing gift cookies in Toronto | Toronto Cookies",
+      "Celebrate a client's new home with a cookie gift and a personal note.",
+      "<p class=\"crumbs\"><a href=\"/\">Home</a> › <a href=\"/corporate-cookie-gifts-toronto/\">Corporate gifts</a> › Realtor closing gift cookies</p>\n<h1>Realtor closing gift cookies in Toronto</h1>\n<p class=\"lede\">Celebrate a client&#x27;s new home with a cookie gift and a personal note.</p>\n<p><a class=\"btn\" href=\"/order/?package=not-sure\" data-track=\"niche_quote_clicked\">Request a quote</a></p>\n<h2>Plan your order</h2>\n<p>Provide the closing date, address and message. Ask about house-themed decorated cookies or a gourmet assortment, subject to availability.</p>\n<h2>How it works</h2>\n<p>Toronto Cookies is a gifting concierge, not a bakery. We source from licensed Toronto bakeries, confirm availability and pricing, and coordinate delivery after you approve and pay.</p>\n<p>Explore <a href=\"/custom-cookie-prices-toronto/\">cookie pricing</a>, <a href=\"/logo-cookies-toronto/\">custom logo cookies</a> or <a href=\"/corporate-cookie-gifts-toronto/\">existing gift packages</a>. GTA delivery outside the City of Toronto is quoted.</p>\n<h2>Questions</h2>\n<details><summary>Can I include my brokerage logo?</summary><p>Request a logo-cookie quote with your artwork. Minimums and lead times vary.</p></details>\n<p class=\"after-list\"><a class=\"btn\" href=\"/order/?package=not-sure\" data-track=\"niche_quote_clicked\">Tell us what you need</a></p>",
+      "Can I include my brokerage logo?",
+      "Request a logo-cookie quote with your artwork. Minimums and lead times vary."
+     ],
+     [
+      "corporate-christmas-cookies-toronto",
+      "Corporate Christmas cookies",
+      "Corporate Christmas cookies in Toronto | Toronto Cookies",
+      "Organize Christmas cookie gifts for Toronto clients and employees without managing multiple bakery orders.",
+      "<p class=\"crumbs\"><a href=\"/\">Home</a> › <a href=\"/corporate-cookie-gifts-toronto/\">Corporate gifts</a> › Corporate Christmas cookies</p>\n<h1>Corporate Christmas cookies in Toronto</h1>\n<p class=\"lede\">Organize Christmas cookie gifts for Toronto clients and employees without managing multiple bakery orders.</p>\n<p><a class=\"btn\" href=\"/order/?package=not-sure\" data-track=\"niche_quote_clicked\">Request a quote</a></p>\n<h2>Plan your order</h2>\n<p>Choose existing holiday gift boxes, office trays or ten-recipient client packs. The 2026 holiday order deadline is December 9 for delivery by December 18.</p>\n<h2>How it works</h2>\n<p>Toronto Cookies is a gifting concierge, not a bakery. We source from licensed Toronto bakeries, confirm availability and pricing, and coordinate delivery after you approve and pay.</p>\n<p>Explore <a href=\"/custom-cookie-prices-toronto/\">cookie pricing</a>, <a href=\"/logo-cookies-toronto/\">custom logo cookies</a> or <a href=\"/corporate-cookie-gifts-toronto/\">existing gift packages</a>. GTA delivery outside the City of Toronto is quoted.</p>\n<h2>Questions</h2>\n<details><summary>What do holiday packages cost?</summary><p>A single gift is $59, an office tray is $129 and ten client boxes are $590 CAD, including City of Toronto delivery.</p></details>\n<p class=\"after-list\"><a class=\"btn\" href=\"/order/?package=not-sure\" data-track=\"niche_quote_clicked\">Tell us what you need</a></p>",
+      "What do holiday packages cost?",
+      "A single gift is $59, an office tray is $129 and ten client boxes are $590 CAD, including City of Toronto delivery."
+     ],
+     [
+      "bulk-cookie-orders-toronto",
+      "Bulk cookie orders",
+      "Bulk cookie orders in Toronto | Toronto Cookies",
+      "Request larger quantities of cookies for office celebrations, events and gifting campaigns.",
+      "<p class=\"crumbs\"><a href=\"/\">Home</a> › <a href=\"/corporate-cookie-gifts-toronto/\">Corporate gifts</a> › Bulk cookie orders</p>\n<h1>Bulk cookie orders in Toronto</h1>\n<p class=\"lede\">Request larger quantities of cookies for office celebrations, events and gifting campaigns.</p>\n<p><a class=\"btn\" href=\"/order/?package=not-sure\" data-track=\"niche_quote_clicked\">Request a quote</a></p>\n<h2>Plan your order</h2>\n<p>Share quantity, packaging, venue and date. We confirm bakery capacity and quote before payment.</p>\n<h2>How it works</h2>\n<p>Toronto Cookies is a gifting concierge, not a bakery. We source from licensed Toronto bakeries, confirm availability and pricing, and coordinate delivery after you approve and pay.</p>\n<p>Explore <a href=\"/custom-cookie-prices-toronto/\">cookie pricing</a>, <a href=\"/logo-cookies-toronto/\">custom logo cookies</a> or <a href=\"/corporate-cookie-gifts-toronto/\">existing gift packages</a>. GTA delivery outside the City of Toronto is quoted.</p>\n<h2>Questions</h2>\n<details><summary>Is there a fixed bulk minimum?</summary><p>Minimums vary by bakery and design. Tell us your quantity to confirm options.</p></details>\n<p class=\"after-list\"><a class=\"btn\" href=\"/order/?package=not-sure\" data-track=\"niche_quote_clicked\">Tell us what you need</a></p>",
+      "Is there a fixed bulk minimum?",
+      "Minimums vary by bakery and design. Tell us your quantity to confirm options."
+     ],
+     [
+      "thank-you-cookies-toronto",
+      "Thank you cookies",
+      "Thank you cookies in Toronto | Toronto Cookies",
+      "Say thank you to a colleague, friend, client or someone who helped you with a cookie gift.",
+      "<p class=\"crumbs\"><a href=\"/\">Home</a> › <a href=\"/corporate-cookie-gifts-toronto/\">Corporate gifts</a> › Thank you cookies</p>\n<h1>Thank you cookies in Toronto</h1>\n<p class=\"lede\">Say thank you to a colleague, friend, client or someone who helped you with a cookie gift.</p>\n<p><a class=\"btn\" href=\"/order/?package=not-sure\" data-track=\"niche_quote_clicked\">Request a quote</a></p>\n<h2>Plan your order</h2>\n<p>Tell us who the gift is for, your message and budget. Request a gourmet gift box or ask about decorated thank-you cookies.</p>\n<h2>How it works</h2>\n<p>Toronto Cookies is a gifting concierge, not a bakery. We source from licensed Toronto bakeries, confirm availability and pricing, and coordinate delivery after you approve and pay.</p>\n<p>Explore <a href=\"/custom-cookie-prices-toronto/\">cookie pricing</a>, <a href=\"/logo-cookies-toronto/\">custom logo cookies</a> or <a href=\"/corporate-cookie-gifts-toronto/\">existing gift packages</a>. GTA delivery outside the City of Toronto is quoted.</p>\n<h2>Questions</h2>\n<details><summary>Can I send a gift directly to someone?</summary><p>Yes. Provide their address and card message. Delivery outside the City of Toronto is quoted separately.</p></details>\n<p class=\"after-list\"><a class=\"btn\" href=\"/order/?package=not-sure\" data-track=\"niche_quote_clicked\">Tell us what you need</a></p>",
+      "Can I send a gift directly to someone?",
+      "Yes. Provide their address and card message. Delivery outside the City of Toronto is quoted separately."
+     ],
+     [
+      "same-day-cookie-delivery-toronto",
+      "Same-day cookie delivery inquiries",
+      "Same-day cookie delivery inquiries in Toronto | Toronto Cookies",
+      "Need cookies delivered in Toronto today? Ask us to check bakery and courier availability before you commit.",
+      "<p class=\"crumbs\"><a href=\"/\">Home</a> › <a href=\"/corporate-cookie-gifts-toronto/\">Corporate gifts</a> › Same-day cookie delivery inquiries</p>\n<h1>Same-day cookie delivery inquiries in Toronto</h1>\n<p class=\"lede\">Need cookies delivered in Toronto today? Ask us to check bakery and courier availability before you commit.</p>\n<p><a class=\"btn\" href=\"/order/?package=not-sure\" data-track=\"niche_quote_clicked\">Request a quote</a></p>\n<h2>Plan your order</h2>\n<p>Include the address, latest acceptable arrival time, quantity and dietary needs. A flexible assortment may be easier to source than a custom design.</p>\n<h2>How it works</h2>\n<p>Toronto Cookies is a gifting concierge, not a bakery. We source from licensed Toronto bakeries, confirm availability and pricing, and coordinate delivery after you approve and pay.</p>\n<p>Explore <a href=\"/custom-cookie-prices-toronto/\">cookie pricing</a>, <a href=\"/logo-cookies-toronto/\">custom logo cookies</a> or <a href=\"/corporate-cookie-gifts-toronto/\">existing gift packages</a>. GTA delivery outside the City of Toronto is quoted.</p>\n<h2>Questions</h2>\n<details><summary>Is same-day delivery guaranteed?</summary><p>No. We confirm availability and price first. Custom designs and large orders generally require more notice.</p></details>\n<p class=\"after-list\"><a class=\"btn\" href=\"/order/?package=not-sure\" data-track=\"niche_quote_clicked\">Tell us what you need</a></p>",
+      "Is same-day delivery guaranteed?",
+      "No. We confirm availability and price first. Custom designs and large orders generally require more notice."
+     ]
+    ]
+    for slug, name, title, desc, body, q, a in niche_pages:
+        path = "/" + slug + "/"
+        out[slug + "/index.html"] = page(path, title, desc, body, [faq_schema([(q, a)])], [("/", "Home"), ("/corporate-cookie-gifts-toronto/", "Corporate cookie gifts"), (path, name)])
+    out["corporate-cookie-gifts-toronto/index.html"] = out["corporate-cookie-gifts-toronto/index.html"].replace("</main>", "<h2>Cookie gifts by occasion</h2>\n<ul><li><a href=\"/employee-appreciation-cookies-toronto/\">Employee appreciation cookies</a></li><li><a href=\"/client-appreciation-cookies-toronto/\">Client appreciation cookies</a></li><li><a href=\"/conference-cookies-toronto/\">Conference cookies</a></li><li><a href=\"/branded-event-cookies-toronto/\">Branded event cookies</a></li><li><a href=\"/employee-onboarding-cookies-toronto/\">Employee onboarding cookies</a></li><li><a href=\"/realtor-closing-gift-cookies-toronto/\">Realtor closing gift cookies</a></li><li><a href=\"/corporate-christmas-cookies-toronto/\">Corporate Christmas cookies</a></li><li><a href=\"/bulk-cookie-orders-toronto/\">Bulk cookie orders</a></li><li><a href=\"/thank-you-cookies-toronto/\">Thank you cookies</a></li><li><a href=\"/same-day-cookie-delivery-toronto/\">Same-day cookie delivery inquiries</a></li></ul>\n" + "</main>")
     return out
 
 CSS = """@font-face{font-family:Poppins;font-style:normal;font-weight:400;font-display:swap;src:url("/assets/fonts/poppins-400.woff2") format("woff2")}
