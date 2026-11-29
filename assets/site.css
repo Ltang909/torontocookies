@@ -109,3 +109,57 @@ details p{margin:0;padding:0 24px 20px;max-width:none}
 @media(min-width:1280px){
 .grid{grid-template-columns:repeat(4,1fr);gap:36px}
 }
+
+/* Occasion storefronts and quote planner */
+.occasion-page{--op-border:#e8ddd2;--op-white:#fffefa;--op-soft:#f4ebe3;max-width:1250px;margin:auto}
+.occasion-page h1{font-size:clamp(34px,4vw,58px);line-height:1.08;margin:12px 0 20px}
+.occasion-page h2{font-size:clamp(27px,3vw,38px);line-height:1.12;margin:8px 0 20px}
+.occasion-page h3{font-size:20px;line-height:1.25;letter-spacing:-.02em;margin:0}
+.occasion-eyebrow{font-size:12px;font-weight:700;text-transform:uppercase;letter-spacing:.10em;color:#a31c4a}
+.occasion-hero{display:grid;grid-template-columns:1fr;gap:24px;align-items:center;padding:12px 0 30px}
+.occasion-hero .lede{margin:0 0 20px}
+.occasion-hero-media{margin:0}
+.occasion-hero-media figcaption{font-size:12px;color:#625950;margin-top:8px}
+.occasion-benefits{display:flex;flex-wrap:wrap;gap:8px;margin:18px 0}
+.occasion-benefits span{border:1px solid var(--op-border);padding:7px 10px;font-size:12px;font-weight:600;border-radius:20px;background:var(--op-white)}
+.occasion-photo{display:block;width:100%;height:auto;aspect-ratio:1/1;object-fit:cover;background-color:#e6d4c3}
+.occasion-hero-media .occasion-photo{border-radius:14px;max-width:420px}
+.occasion-section{padding:32px 0;border-top:1px solid var(--op-border);scroll-margin-top:24px}
+.occasion-section>p{max-width:78ch}
+.occasion-cards,.occasion-tips{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,240px),1fr));gap:18px}
+.occasion-card{border:1px solid var(--op-border);border-radius:12px;overflow:hidden;background:var(--op-white);display:flex;flex-direction:column}
+.occasion-card .occasion-photo{width:100%}
+.occasion-card-copy{padding:20px;display:flex;flex-direction:column;gap:10px;flex:1}
+.occasion-card-copy p{margin:0;font-size:14px}
+.occasion-card-copy .btn{margin-top:auto;align-self:stretch;text-align:center}
+.occasion-tool{display:grid;grid-template-columns:minmax(0,1fr);gap:18px}
+.occasion-controls,.occasion-result,.occasion-preview{border:1px solid var(--op-border);border-radius:12px;background:var(--op-white);padding:24px;min-width:0}
+.occasion-controls{display:grid;gap:16px;align-content:start}
+.occasion-controls label{font-size:14px;font-weight:600;display:grid;gap:8px}
+.occasion-controls input,.occasion-controls select,.occasion-controls textarea{box-sizing:border-box;width:100%;min-width:0;border:1px solid #b9aca1;border-radius:6px;padding:12px;background:#fff;font:inherit;color:var(--ink);min-height:46px}
+.occasion-controls textarea{resize:vertical}
+.occasion-field-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,150px),1fr));gap:12px}
+.occasion-controls [hidden]{display:none!important}
+.occasion-controls [data-custom-price]:not([hidden]){display:grid;gap:12px}
+.occasion-muted{color:#655c54;font-size:13px;line-height:1.5}
+.occasion-result{background:#251a16;color:#fff;display:flex;flex-direction:column;gap:12px;align-self:start}
+.occasion-result .occasion-eyebrow{color:#f3b2c5}
+.occasion-result .occasion-muted{color:#e3d5ce}
+.occasion-total{font-size:clamp(30px,4vw,48px);line-height:1.1;font-weight:700;letter-spacing:-.045em;overflow-wrap:anywhere}
+.occasion-result p,.occasion-preview p{margin:0}
+.occasion-breakdown{margin:8px 0;display:grid;gap:8px}
+.occasion-breakdown div{display:flex;justify-content:space-between;gap:12px;border-top:1px solid #5a4940;padding-top:10px;font-size:14px}
+.occasion-breakdown dd{margin:0;text-align:right;font-weight:600}
+.occasion-status{border-radius:6px;background:#46342c;padding:12px;font-size:14px}
+.occasion-result .btn{margin-top:8px;align-self:stretch}
+.occasion-preview{padding:0;overflow:hidden;align-self:start}
+.occasion-preview-photo{width:100%;height:auto;aspect-ratio:1/1}
+.occasion-preview-copy{padding:24px;display:grid;gap:12px}
+.occasion-preview-copy .btn{width:100%}
+.occasion-tips article{background:var(--op-white);border:1px solid var(--op-border);border-radius:10px;padding:20px}
+.occasion-tips p{font-size:14px;margin:12px 0 0}
+.occasion-related a{font-weight:600}
+@media(min-width:780px){.occasion-hero{grid-template-columns:1.25fr .75fr;gap:42px}.occasion-tool{grid-template-columns:1.1fr .9fr;align-items:start}.occasion-cards{grid-template-columns:repeat(3,minmax(0,1fr))}.occasion-card .occasion-photo{aspect-ratio:1/1}}
+@media(max-width:480px){.occasion-controls,.occasion-result{padding:16px}.occasion-page .btn{font-size:12px}.occasion-hero-media .occasion-photo{max-width:100%}}
+
+.occasion-card-price{font-weight:700;color:#a31c4a;font-size:15px!important}.occasion-recommendation[hidden]{display:none}.occasion-preview-copy p{overflow-wrap:anywhere}.occasion-result a{color:#fff}.occasion-page img{height:auto}.occasion-hero-media img{margin-inline:auto}.occasion-page .occasion-photo{border:0}
