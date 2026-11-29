@@ -88,8 +88,8 @@ PACKAGES = [
                      "Optional gift boxes, cards and multi-address delivery",
                      "Transparent pricing: bakery quote + 20% concierge fee, $79 minimum"],
         "best_for": "Client gifts, conferences, launches and holiday parties where your brand should show.",
-        "image": "/assets/logo-cookies.webp", "iw": 1000, "ih": 1000,
-        "alt": "Iced sugar cookies in stars, trees, and a heart, with sprinkles",
+        "image": "/assets/gift-box.webp", "iw": 933, "ih": 933,
+        "alt": "Chocolate chip cookies, illustrative gifting photograph",
     },
 ]
 
