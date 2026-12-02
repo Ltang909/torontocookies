@@ -1,7 +1,7 @@
 name: Site QA
 on:
   pull_request:
-    branches: [main]
+    branches: [main, staging]
   push:
     branches: [staging]
   workflow_dispatch:

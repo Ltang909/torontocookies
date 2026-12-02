@@ -4,7 +4,7 @@ Photographs and typefaces used on torontocookies.ca. This file is blocked from t
 
 ## Photographs
 
-Most photographs are used under the [Unsplash License](https://unsplash.com/license). The home hero is used under the [Pexels License](https://www.pexels.com/license/). The new occasion and package images are original AI-generated gifting concepts, not photographs of confirmed bakery products.
+Most photographs are used under the [Unsplash License](https://unsplash.com/license). The home hero is used under the [Pexels License](https://www.pexels.com/license/). The occasion and package images are representative. The bakery and the exact cookies are confirmed in your quote.
 
 | File | What it shows | Source |
 | --- | --- | --- |
@@ -13,20 +13,20 @@ Most photographs are used under the [Unsplash License](https://unsplash.com/lice
 | `assets/office-tray.webp` | Cookies in a parchment-lined bowl | https://images.unsplash.com/photo-1558961363-fa8fdf82db35 — Mae Mu |
 | `assets/client-gifts.webp` | Gingerbread people and snowflakes | https://images.unsplash.com/photo-1639590229762-3c9a8c98ca31 |
 
-## Original concept imagery
+## Occasion and package images
 
-- `assets/gourmet-gift-box.webp`: Gourmet cookies in a cream gift box (AI-generated gift concept).
-- `assets/assorted-cookie-tray.webp`: Assorted whole gourmet cookies on a platter (AI-generated gift concept).
-- `assets/ribbon-gift-boxes.webp`: Individual gift boxes with satin ribbon (AI-generated gift concept).
-- `assets/printed-logo-cookies.webp`: Illustrative printed round sugar cookies, individually wrapped (AI-generated gift concept).
-- `assets/decorated-cookie-designs.webp`: Illustrative custom iced cookie designs (AI-generated gift concept).
-- `assets/welcome-gift-box.webp`: Gourmet cookies with a personalized card (AI-generated gift concept).
-- `assets/realtor-house-key.webp`: Illustrative house and key shaped realtor gift cookies (AI-generated gift concept).
-- `assets/christmas-cookie-box.webp`: Illustrative Christmas cookies in a gold ribbon gift box (AI-generated gift concept).
-- `assets/wrapped-event-cookies.webp`: Individually wrapped gourmet cookies for an event (AI-generated gift concept).
-- `assets/thank-you-cookie-box.webp`: Cookie thank-you gift with card and ribbon (AI-generated gift concept).
-- `assets/bakery-assortment.webp`: Assorted whole cookies in a kraft bakery box (AI-generated gift concept).
-- `assets/cookie-gift-tin.webp`: Assorted cookies in a sage green gift tin (AI-generated gift concept).
+- `assets/gourmet-gift-box.webp`: Gourmet cookies in a cream gift box.
+- `assets/assorted-cookie-tray.webp`: Assorted whole gourmet cookies on a platter.
+- `assets/ribbon-gift-boxes.webp`: Individual gift boxes with satin ribbon.
+- `assets/printed-logo-cookies.webp`: Printed round sugar cookies, individually wrapped.
+- `assets/decorated-cookie-designs.webp`: Custom iced cookie designs.
+- `assets/welcome-gift-box.webp`: Gourmet cookies with a personalized card.
+- `assets/realtor-house-key.webp`: House and key shaped realtor gift cookies.
+- `assets/christmas-cookie-box.webp`: Christmas cookies in a gold ribbon gift box.
+- `assets/wrapped-event-cookies.webp`: Individually wrapped gourmet cookies for an event.
+- `assets/thank-you-cookie-box.webp`: Cookie thank-you gift with card and ribbon.
+- `assets/bakery-assortment.webp`: Assorted whole cookies in a kraft bakery box.
+- `assets/cookie-gift-tin.webp`: Assorted cookies in a sage green gift tin.
 
 ## Type
 
