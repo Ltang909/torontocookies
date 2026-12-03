@@ -101,15 +101,17 @@ details p{margin:0;padding:0 24px 20px;max-width:none}
 .trust-row{grid-template-columns:repeat(4,1fr);gap:22px}
 .grid{grid-template-columns:1fr 1fr;gap:36px}
 .steps-3{grid-template-columns:1fr 1fr 1fr;gap:32px}
-.hero{padding:40px 0 24px}
+.hero{padding:28px 0 16px}
 .hero-grid{grid-template-columns:1.15fr .85fr;gap:40px}
-.hero-visual img{height:min(360px,42vh)}
+.hero-visual img{height:min(300px,36vh)}
+.grid-boxes{grid-template-columns:1fr 1fr}
 .upsell-grid{grid-template-columns:1fr 1fr;gap:64px}
 .product-intro{grid-template-columns:1.05fr .95fr;gap:48px}
 .product-photo{order:2}
 }
 @media(min-width:1280px){
 .grid{grid-template-columns:repeat(4,1fr);gap:36px}
+.grid-boxes{grid-template-columns:1fr 1fr;max-width:860px}
 }
 
 /* Occasion storefronts and quote planner */
