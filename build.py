@@ -42,30 +42,21 @@ PACKAGES = [
         "id": "client-gift-pack", "slug": "client-cookie-gift-pack-toronto",
         "name": "Client Gift Pack (10 boxes)", "price": 590, "price_label": "$590",
         "kw": "Corporate client cookie gifts, 10 recipients in Toronto",
-        "short": "Ten boxes and ten note cards, sent to ten Toronto addresses. You send the list. We deliver and email a status sheet.",
-        "per": "$59 per client",
-        "card_includes": ["6 cookies in each box",
-                          "A note card with your company name and message",
-                          "A date for each address, confirmed before you pay"],
+        "short": "Ten holiday cookie gift boxes sent to ten different Toronto addresses, each with its own card. Send us a list; we handle the rest.",
         "includes": ["10 gift boxes of 6 gourmet holiday cookies",
-                     "10 note cards with your company name, your message, and each recipient's name",
+                     "10 personalized cards (your message, each recipient's name)",
                      "Delivery to up to 10 different City of Toronto addresses",
-                     "Dates can differ by recipient; we confirm them before you pay",
-                     "One delivery-status sheet by email when every box has landed",
+                     "One delivery-status summary email when every box has landed",
                      "Need 20, 50 or 100? Add packs or ask for a quote"],
         "best_for": "Law, accounting, real-estate and agency teams thanking their best clients.",
-        "image": "/assets/thank-you-cookie-box.webp", "iw": 358, "ih": 358,
-        "alt": "A box of whole cookies with a note card and ribbon",
+        "image": "/assets/ribbon-gift-boxes.webp", "iw": 358, "ih": 358,
+        "alt": "Ribbon-wrapped cookie gifts",
     },
     {
         "id": "single-gift", "slug": "holiday-cookie-gift-box-toronto",
         "name": "Single Holiday Cookie Gift", "price": 59, "price_label": "$59",
         "kw": "Holiday cookie gift box delivered in Toronto",
-        "short": "Six cookies and a note card with your company name, delivered to one Toronto address.",
-        "per": "$59 for one person",
-        "card_includes": ["6 cookies in a gift box",
-                          "A note card with your company name and message",
-                          "Delivery to one Toronto address"],
+        "short": "One festive box of 6 gourmet cookies from a top Toronto bakery, with a handwritten-style card, delivered to one Toronto address.",
         "includes": ["6 gourmet holiday cookies, individually chosen for the recipient",
                      "Gift box with ribbon and a personalized card message",
                      "Delivery to one address in the City of Toronto",
@@ -78,12 +69,7 @@ PACKAGES = [
         "id": "office-tray", "slug": "office-cookie-tray-toronto",
         "name": "Office Holiday Cookie Tray", "price": 129, "price_label": "$129",
         "kw": "Office holiday party cookie tray in Toronto",
-        "short": "A shareable tray of 24 to 30 cookies for one Toronto office, timed to the day you pick.",
-        "per": "About $9–$11 a person",
-        "popular": True,
-        "card_includes": ["24 to 30 cookies, about two each for 12 to 15 people",
-                          "Delivered to one Toronto office",
-                          "The day is confirmed before you pay"],
+        "short": "A shareable tray of 24 to 30 fresh cookies for the office, the holiday party, or a client meeting, delivered to your Toronto office.",
         "includes": ["24 to 30 assorted fresh cookies (about 2 per person for a team of 12 to 15)",
                      "Platter or gift-box presentation, ready to put out",
                      "Delivery to one Toronto office, timed to your event",
@@ -97,10 +83,6 @@ PACKAGES = [
         "name": "Custom Logo Cookies", "price": 79, "price_label": "Bakery cost + 20% (from $79)",
         "kw": "Custom logo cookies in Toronto for corporate gifts and events",
         "short": "Cookies printed or hand-decorated with your company logo, sourced from a Toronto logo-cookie specialist. We quote the bakery's price plus a 20% concierge fee, minimum $79.",
-        "per": "Quoted before you pay",
-        "card_includes": ["A mock-up before you commit",
-                          "Usually about 50 cookies per design",
-                          "Bakery price plus 20%, $79 minimum"],
         "includes": ["Free design mock-up from the bakery before you commit",
                      "Printed (edible ink) or hand-iced logo cookies, individually wrapped",
                      "Optional gift boxes, cards and multi-address delivery",
@@ -118,27 +100,23 @@ HERO = {"src": "/assets/hero.webp", "w": 1200, "h": 800,
 
 FAQ = [
     ("How does Toronto Cookies work?",
-     "Send one spreadsheet: who, where, which date, and the card message. We pick a licensed Toronto bakery, confirm the price, and send a payment link or an invoice. Once you've paid, we place the order, add the note cards, deliver, and email a status sheet."),
+     "Tell us who the cookies are for, when they need to arrive and your budget. We pick the right licensed Toronto bakery, confirm availability and price, and send you a secure payment link. Once you've paid, we place the order, add your cards and coordinate delivery to every address."),
     ("Who bakes the cookies?",
      "Established, inspected Toronto bakeries. Toronto Cookies is a gifting concierge: we never bake or handle food ourselves. We match each order to a bakery that suits it, for example a nut-free facility or a logo-cookie specialist."),
     ("How much do corporate cookie gifts cost in Toronto?",
      "Our packages are $59 for a single gift box delivered in Toronto, $129 for an office tray of 24 to 30 cookies, and $590 for ten client gift boxes sent to ten addresses. Custom logo cookies are the bakery's price plus a 20% concierge fee, with a $79 minimum. Prices are in Canadian dollars."),
     ("What's the deadline to order holiday cookie gifts for 2026?",
-     "Holiday boxes are scheduled for December 14–23. Order by " + CONFIG["ORDER_BY"] + " for a delivery date of December 14–18, and no later than " + CONFIG["DELIVER_BY"] + ". December 19–23 is still open if you send the list now and we can confirm the day before you pay. After " + CONFIG["ORDER_BY"] + ", dates are best-effort and depend on bakery capacity."),
+     "Order by " + CONFIG["ORDER_BY"] + " for delivery by " + CONFIG["DELIVER_BY"] + ". Later orders are handled on a best-effort basis depending on bakery capacity, so ask as early as you can."),
     ("Can you deliver to multiple addresses?",
-     "Yes. Put every person on one spreadsheet, with a date for each if they should not all arrive the same day. The Client Gift Pack covers ten City of Toronto addresses. Longer lists are quoted. We book the deliveries and email a status sheet when they have landed."),
+     "Yes. The Client Gift Pack covers ten different City of Toronto addresses, and larger lists are quoted. Send a spreadsheet or a simple list of names, addresses and card messages."),
     ("Do you have nut-free or allergy-friendly options?",
      "Yes. On request we source from a dedicated nut-free bakery, and vegan options are available. Allergen information always comes from the bakery's own labels; we pass your dietary notes on but cannot guarantee against cross-contact."),
     ("Can I put my company logo on the cookies?",
      "Yes. Logo cookies are printed with edible ink or hand-iced by a Toronto specialist bakery, usually with a free mock-up first. Most bakeries need around 50 cookies per design and 3 to 9 business days. We quote bakery cost plus 20%, minimum $79."),
-    ("How do I pay, and do I get an invoice?",
-     "You get one price for the list. After you approve it, you pay by card on a secure Stripe link, or we send an invoice. Nothing is ordered from the bakery until that payment is complete."),
+    ("How do I pay?",
+     "After we confirm your order, you pay by card through a secure Stripe payment link or invoice. Nothing is ordered from the bakery until your payment is complete."),
     ("Where do you deliver?",
-     "We handle every address on the list. Delivery inside the City of Toronto is included in the package price. The rest of the GTA (Mississauga, Markham, Vaughan, Richmond Hill and more) is quoted, and then we book it. You do not arrange the courier."),
-    ("What is the minimum order?",
-     "A single gift box is $59 for one Toronto address. An office tray is $129 for one office. The Client Gift Pack is $590 for ten Toronto addresses. Longer lists are quoted. Logo cookies start at $79 and usually need about 50 cookies per design."),
-    ("What if the recipient is not in?",
-     "Add a backup on the spreadsheet: reception, a concierge, or a neighbour. If a box cannot be left, it is marked on the delivery status sheet and we email you the same day. We do not leave cookies somewhere you did not approve."),
+     "Delivery within the City of Toronto is included in the package prices. Elsewhere in the GTA (Mississauga, Markham, Vaughan, Richmond Hill and more) is quoted per order."),
     ("What if something goes wrong?",
      "You can cancel free of charge until we place the bakery order. If we can't fulfil an order as confirmed, you get a full refund. If a box arrives damaged, send a photo the same day and we'll make it right with the bakery."),
 ]
@@ -267,7 +245,7 @@ def page(path, title, desc, body, schema_nodes, h_crumbs=None, preload=None, ble
 <meta name="twitter:card" content="summary">
 <link rel="icon" href="/assets/logo.png" type="image/png">
 {preload_tag}
-<link rel="stylesheet" href="/assets/site.css?v=9">
+<link rel="stylesheet" href="/assets/site.css?v=8">
 <script type="application/ld+json">
 {ld}
 </script>
@@ -275,7 +253,7 @@ def page(path, title, desc, body, schema_nodes, h_crumbs=None, preload=None, ble
 </head>
 <body>
 <a class="skip" href="#main">Skip to content</a>
-<div class="announce"><div class="wrap"><p>Order by {CONFIG["ORDER_BY"]} for holiday delivery December 14–18. December 19–23 if we can confirm the date.</p></div></div>
+<div class="announce"><div class="wrap"><p>Order by {CONFIG["ORDER_BY"]} for delivery by {CONFIG["DELIVER_BY"]}.</p></div></div>
 <header class="site-header"><div class="wrap">
 <a class="brand" href="/">Toronto Cookies</a>
 <nav aria-label="Main">{nav}</nav>
@@ -319,17 +297,12 @@ def pay_button(p):
 def card(p):
     pay = pay_button(p)
     pay_p = f"<p>{pay}</p>" if "buy.stripe.com" in pay else ""
-    klass = "card card-popular" if p.get("popular") else "card"
-    badge = '<strong class="badge">Most popular</strong>' if p.get("popular") else ""
-    price_class = "price price-long" if len(p["price_label"]) > 8 else "price"
-    inc = "".join(f"<li>{e(item)}</li>" for item in p.get("card_includes", []))
-    return f"""<article class="{klass}">
+    return f"""<article class="card">
 <img src="{p['image']}" alt="{e(p['alt'])}" width="{p['iw']}" height="{p['ih']}" loading="lazy" decoding="async">
 <div class="card-body">
 <h3><a href="/{p['slug']}/">{e(p['name'])}</a></h3>
-<p class="{price_class}">{e(p['price_label'])}<span> CAD</span></p>
-<p class="per">{e(p.get('per', ''))} {badge}</p>
-<ul class="includes">{inc}</ul>
+<p class="price">{e(p['price_label'])}<span> CAD</span></p>
+<p>{e(p['short'])}</p>
 <p><a class="btn btn-small" href="/{p['slug']}/" data-track="package_viewed_from_card" data-package="{p['id']}">See what's included</a></p>
 {pay_p}
 </div>
@@ -338,7 +311,7 @@ def card(p):
 def faq_html(pairs):
     return "\n".join(f'<details><summary>{e(q)}</summary><p>{e(a)}</p></details>' for q, a in pairs)
 
-DEADLINE = f'<p class="notice"><strong>Holiday delivery is December 14–23.</strong> Order by {CONFIG["ORDER_BY"]} for a date of December 14–18. December 19–23 is still open if you send the list now; we confirm the day before you pay. After {CONFIG["ORDER_BY"]}, dates are best-effort.</p>'
+DEADLINE = f'<p class="notice"><strong>2026 holiday deadline:</strong> order by {CONFIG["ORDER_BY"]} for delivery by {CONFIG["DELIVER_BY"]}.</p>'
 
 # ---------------------------------------------------------------- pages
 def consumer_pages():
@@ -347,7 +320,7 @@ def consumer_pages():
                 "We add your card and arrange delivery. On request we source from a dedicated nut-free bakery, and vegan options are available. "
                 "Allergen information always comes from the bakery's own labels. We pass your dietary notes on, but we cannot guarantee against cross-contact.")
     delivery = (f"City of Toronto delivery is included in the $59. Elsewhere in the GTA is quoted. "
-                f"Holiday boxes are scheduled for December 14–23. Send the form by {CONFIG['ORDER_BY']} if you need the box by {CONFIG['DELIVER_BY']}. "
+                f"For the 2026 holidays, send the form by {CONFIG['ORDER_BY']} if you need the box by {CONFIG['DELIVER_BY']}. "
                 "On any other week, tell us the date on the form. We confirm the bakery and the day before you pay anything. "
                 "This page is not a same-day promise. If the date is soon, say so and we will tell you what is still possible.")
     specs = [
@@ -480,28 +453,28 @@ def build_pages():
     logo = next(p for p in PACKAGES if p["id"] == "logo-cookies")
     body = f"""<section class="hero"><div class="wrap hero-grid">
 <div>
-<h1>One list. Every client gifted.</h1>
-<p class="lede">Send a spreadsheet. We write the note cards, deliver each address, and send one invoice plus a status sheet.</p>
+<h1>Holiday cookies for every client on your list</h1>
+<p class="lede">Send us a spreadsheet. We deliver to every address, with one invoice.</p>
 <p class="cta-row"><a class="btn" href="/order/" data-track="hero_cta_clicked">Send us your list</a> <a class="btn btn-ghost" href="#packages">See packages</a></p>
 </div>
 <figure class="hero-visual"><img src="{HERO['src']}" srcset="{HERO['srcset']}" sizes="{HERO['sizes']}" alt="{e(HERO['alt'])}" width="{HERO['w']}" height="{HERO['h']}" fetchpriority="high" decoding="async"></figure>
 </div></section>
 <section class="proof" aria-label="Ordering facts"><div class="wrap">
-<p>Order by {CONFIG["ORDER_BY"]} · Delivery December 14–23 · Toronto included, rest of the GTA quoted · One invoice</p>
+<p>One spreadsheet, every address · City of Toronto delivery included, GTA quoted · Order by {CONFIG["ORDER_BY"]}</p>
 </div></section>
 <section class="trust" aria-label="Why offices use Toronto Cookies">
 <div class="wrap">
 <ul class="trust-row">
-<li><strong>One list</strong><span>Names, addresses, dates, and the line for the card. We never bake or handle the food.</span></li>
-<li><strong>Note cards</strong><span>Your company name and message, with each recipient's name.</span></li>
-<li><strong>We book delivery</strong><span>Every Toronto address is included. The rest of the GTA is quoted, then we book it.</span></li>
-<li><strong>A status sheet</strong><span>You get one email when the boxes have landed, including any that could not be left.</span></li>
+<li><strong>Licensed bakeries</strong><span>Inspected Toronto kitchens. We never bake or handle the food.</span></li>
+<li><strong>One list, every address</strong><span>Ten clients across the city, without ten bakery checkouts.</span></li>
+<li><strong>You approve first</strong><span>Nothing is ordered until you approve the bakery and the price.</span></li>
+<li><strong>A card in every box</strong><span>Your message, each recipient's name, delivered with the cookies.</span></li>
 </ul>
 </div>
 </section>
 <section id="packages" class="band"><div class="wrap">
 <h2>Gift packages</h2>
-<p class="section-lead">Fixed prices in Canadian dollars. City of Toronto delivery is included. You approve the price before anyone is charged.</p>
+<p class="section-lead">Fixed prices in Canadian dollars. City of Toronto delivery is included.</p>
 <div class="grid">{cards}</div>
 </div></section>
 <section class="band" id="occasions"><div class="wrap">
@@ -518,18 +491,10 @@ def build_pages():
 <section class="how"><div class="wrap">
 <h2>How it works</h2>
 <ol class="steps steps-3">
-<li><h3>Send the list</h3><p>A spreadsheet is enough: name, address, date, and what the card should say.</p></li>
-<li><h3>Approve the plan</h3><p>We reply within one business day with the bakery, the price, and the dates. Nothing is ordered until you pay.</p></li>
-<li><h3>We finish it</h3><p>We add the note cards, book each stop, and email a status sheet when the deliveries are done.</p></li>
+<li><h3>Tell us the brief</h3><p>Who it's for, how many, the delivery date, your budget and any dietary needs.</p></li>
+<li><h3>Confirm, then pay</h3><p>We reply within one business day with the bakery and final price. You pay by card. Nothing is ordered before that.</p></li>
+<li><h3>Every box lands</h3><p>We add your cards, book delivery, and email you once when every recipient has their cookies.</p></li>
 </ol>
-</div></section>
-<section class="how"><div class="wrap">
-<h2>Why not order the cookies yourself</h2>
-<ul class="steps steps-3">
-<li><h3>You skip the chase</h3><p>One list instead of a bakery checkout, a card, and a courier booking for every person.</p></li>
-<li><h3>One invoice</h3><p>One bill for the whole list. Not a receipt for every address.</p></li>
-<li><h3>No shipping desk</h3><p>We book the stops. You do not print labels or track boxes all week.</p></li>
-</ul>
 </div></section>
 <section class="upsell"><div class="wrap upsell-grid">
 <img src="{logo['image']}" alt="{e(logo['alt'])}" width="{logo['iw']}" height="{logo['ih']}" loading="lazy" decoding="async">
@@ -542,17 +507,17 @@ def build_pages():
 <section class="deadline"><div class="wrap">{DEADLINE}</div></section>
 <section class="faq-teaser"><div class="wrap">
 <h2>Common questions</h2>
-{faq_html([FAQ[3], FAQ[9], FAQ[8], FAQ[10], FAQ[7], FAQ[0]])}
+{faq_html(FAQ[:5])}
 <p class="after-list"><a class="text-link" href="/faq/">All questions</a></p>
 </div></section>"""
-    out["index.html"] = page("/", "Client Cookie Gifts in Toronto, Done for You | Toronto Cookies",
-        "Send one client list. We add note cards, deliver every Toronto address, and send one invoice. Order by Dec 9 for delivery Dec 14–18.",
-        body, [faq_schema([FAQ[3], FAQ[9], FAQ[8], FAQ[10], FAQ[7], FAQ[0]])] + [product_schema(p) for p in PACKAGES],
+    out["index.html"] = page("/", "Holiday Cookies for Every Client in Toronto | Toronto Cookies",
+        "Send a spreadsheet of your Toronto clients. We deliver a cookie gift to every address, with one invoice. Client packs $590, single gifts $59.",
+        body, [faq_schema(FAQ[:5])] + [product_schema(p) for p in PACKAGES],
         preload="/assets/hero-800.webp", bleed=True, preload_srcset=HERO["srcset"], preload_sizes=HERO["sizes"])
 
     # Corporate hub
     body = f"""<h1>Corporate cookie gifts in Toronto</h1>
-<p class="lede"><strong>Send one list.</strong> We write a note card in your company name for each person, deliver every address, and send one invoice and a status sheet. Packages are $590 for ten clients, $129 for an office tray, $59 for one gift, or logo cookies on a quote. We do not bake or handle the food.</p>
+<p class="lede"><strong>The easiest way to send cookie gifts to Toronto clients and staff:</strong> choose a package ($59 single gift, $129 office tray, $590 for ten clients, or custom logo cookies), send one list, and Toronto Cookies coordinates a licensed Toronto bakery, personalized cards and delivery to every address.</p>
 {DEADLINE}
 <h2>Packages</h2>
 <div class="grid">{cards}</div>
@@ -651,14 +616,14 @@ window.addEventListener('load',function(){if(window.posthog){posthog.capture(m?'
     # FAQ
     out["faq/index.html"] = page("/faq/", "Corporate Cookie Gift FAQ: Prices, Deadlines & Delivery",
         "Answers about corporate and holiday cookie gifts in Toronto: prices, 2026 order deadlines, multi-address delivery, nut-free options, logo cookies and payment.",
-        f"<h1>Frequently asked questions</h1>{faq_html(FAQ)}<p class='after-list'><a class='btn' href='/order/'>Send us your list</a></p>",
+        f"<h1>Frequently asked questions</h1>{faq_html(FAQ)}<p class='after-list'><a class='btn' href='/order/'>Start an order</a></p>",
         [faq_schema(FAQ)], [("/", "Home"), ("/faq/", "FAQ")])
 
     # About
     out["about/index.html"] = page("/about/", "About Toronto Cookies | Corporate Cookie Gifting Concierge",
         "Toronto Cookies is a Toronto-based corporate cookie gifting concierge. We source from licensed local bakeries and coordinate cards and delivery for offices.",
         """<h1>About Toronto Cookies</h1>
-<p class="lede">Toronto Cookies is a done-for-you client gifting service. You send one list. We handle the note cards, the deliveries, and the invoice.</p>
+<p class="lede">Toronto Cookies is a Toronto-based gifting concierge for offices that want to send great cookies without managing ten bakery checkouts.</p>
 <p>We don't run a kitchen. We choose the right established Toronto bakery for each order (gourmet boxes, nut-free facilities, logo-cookie specialists), then handle the cards, scheduling and delivery coordination. You get one point of contact and one invoice.</p>
 <p>Questions or partnership ideas from Toronto bakeries are welcome at the email below.</p>""",
         [{"@type": "AboutPage", "url": BASE + "/about/", "about": {"@id": BASE + "/#org"}}], [("/", "Home"), ("/about/", "About")])
@@ -667,7 +632,7 @@ window.addEventListener('load',function(){if(window.posthog){posthog.capture(m?'
     g = "/guides/holiday-cookie-gift-deadlines-toronto-2026/"
     body = f"""<p class="crumbs"><a href="/">Home</a> › Guides › 2026 holiday deadlines</p>
 <h1>When to order holiday cookie gifts in Toronto (2026 deadlines)</h1>
-<p class="lede"><strong>Short answer:</strong> holiday gifts are scheduled for December 14–23. Order by {CONFIG['ORDER_BY']} for a date of December 14–18, and no later than {CONFIG['DELIVER_BY']}. December 19–23 is confirmed before you pay. Custom logo cookies need more lead time: aim for 2 weeks, although some Toronto bakeries offer 48-hour rush printing for a fee of about 20%.</p>
+<p class="lede"><strong>Short answer:</strong> for corporate cookie gifts in Toronto, order by {CONFIG['ORDER_BY']} to have them delivered by {CONFIG['DELIVER_BY']}, before most offices close for the holidays. Custom logo cookies need more lead time: aim for 2 weeks, although some Toronto bakeries offer 48-hour rush printing for a fee of about 20%.</p>
 <table><thead><tr><th>What you're sending</th><th>Typical lead time</th><th>Order by (for Dec 18 delivery)</th></tr></thead><tbody>
 <tr><td>Gourmet cookie gift boxes</td><td>2–5 business days</td><td>Dec 9–11</td></tr>
 <tr><td>Office trays for a party</td><td>3–5 business days</td><td>3–5 days before the event</td></tr>
@@ -679,7 +644,7 @@ window.addEventListener('load',function(){if(window.posthog){posthog.capture(m?'
 <p>Toronto bakeries run limited holiday batches and cap custom orders in December, and courier slots get tight in the week before the holidays. Booking early protects both your date and your choice of bakery.</p>
 <h2>Checklist before you order</h2>
 <ul><li>Recipient list with names, addresses and buzzer codes</li><li>Card message (one for all, or personalized)</li><li>Dietary needs (nut-free offices, vegan recipients)</li><li>Budget per recipient</li><li>Logo file (SVG or high-res PNG) for logo cookies</li></ul>
-<p><a class="btn" href="/order/">Send us your list</a></p>
+<p><a class="btn" href="/order/">Book your holiday cookie gifts</a></p>
 <p class="small">Lead times are based on Toronto bakeries' published policies, checked November 23, 2026.</p>"""
     out["guides/holiday-cookie-gift-deadlines-toronto-2026/index.html"] = page(g,
         "When to Order Holiday Cookie Gifts in Toronto: 2026 Deadlines",
@@ -1016,11 +981,11 @@ h3{font-size:26px;margin:0 0 .25em}
 .section-lead{margin-top:0}
 .page > p:not(.notice):not(.lede):not(.after-list){margin:0 0 20px}
 .after-list{margin:32px 0 0}
-.hero{padding:24px 0 12px}
-.hero-grid{display:grid;gap:24px;align-items:center}
+.hero{padding:32px 0 20px}
+.hero-grid{display:grid;gap:28px;align-items:center}
 .hero-visual{margin:0}
-.hero-visual img{width:100%;height:200px;object-fit:cover;object-position:68% 42%}
-.hero h1{font-size:clamp(34px,3.2vw,52px);max-width:none;margin-bottom:16px}
+.hero-visual img{width:100%;height:220px;object-fit:cover;object-position:68% 42%}
+.hero h1{font-size:clamp(36px,3.4vw,56px);max-width:none;margin-bottom:24px}
 .proof{padding:20px 0}
 .proof p{margin:0;padding:12px 0;border-top:1px solid var(--line);border-bottom:1px solid var(--line);font-size:15px;font-weight:600;max-width:none}
 .cta-row{display:flex;flex-wrap:wrap;gap:12px;margin-top:18px}
@@ -1036,20 +1001,15 @@ h3{font-size:26px;margin:0 0 .25em}
 .trust-row span{color:var(--muted);font-size:15px}
 .band,.how,.upsell,.faq-teaser{padding-top:var(--section);padding-bottom:var(--section)}
 .grid{display:grid;grid-template-columns:1fr;gap:36px}
-.card{background:#fff;border:2px solid var(--line);display:flex;flex-direction:column}
-.card-popular{border-color:var(--ink);border-width:3px}
+.card{background:transparent;display:flex;flex-direction:column}
 .card img{width:100%;aspect-ratio:1/1;object-fit:cover}
-.card-body{display:flex;flex-direction:column;gap:10px;padding:20px 20px 24px}
+.card-body{display:flex;flex-direction:column;gap:10px;padding:24px 4px 8px}
 .card h3{font-size:22px;text-transform:uppercase;letter-spacing:-.02em}
 .card h3 a{color:var(--ink);text-decoration:none}
 .card h3 a:hover{text-decoration:underline}
 .card p{margin:0}
 .price{font-family:var(--sans);font-size:32px;font-weight:700;margin:0}
-.price-long{font-size:22px;line-height:1.25}
 .price span{font-family:var(--sans);font-size:13px;font-weight:600;letter-spacing:.08em}
-.per{color:var(--muted);font-weight:600}
-.badge{display:inline-block;margin-left:8px;background:var(--ink);color:#fff;font-size:12px;font-weight:700;letter-spacing:.06em;text-transform:uppercase;padding:4px 8px;vertical-align:2px}
-.includes{margin:0;padding:0 0 0 18px;display:grid;gap:6px}
 .card .btn{margin-top:6px;align-self:flex-start}
 .steps{list-style:none;margin:0;padding:0;display:grid;gap:18px}
 .steps li{padding-top:8px}
@@ -1093,9 +1053,9 @@ details p{margin:0;padding:0 24px 20px;max-width:none}
 .trust-row{grid-template-columns:repeat(4,1fr);gap:22px}
 .grid{grid-template-columns:1fr 1fr;gap:36px}
 .steps-3{grid-template-columns:1fr 1fr 1fr;gap:32px}
-.hero{padding:28px 0 16px}
+.hero{padding:40px 0 24px}
 .hero-grid{grid-template-columns:1.15fr .85fr;gap:40px}
-.hero-visual img{height:min(300px,36vh)}
+.hero-visual img{height:min(360px,42vh)}
 .upsell-grid{grid-template-columns:1fr 1fr;gap:64px}
 .product-intro{grid-template-columns:1.05fr .95fr;gap:48px}
 .product-photo{order:2}
@@ -1335,8 +1295,7 @@ def llms_txt():
              "- Client Gift Pack, 10 boxes to 10 Toronto addresses with cards: $590 CAD",
              "- Custom logo cookies: bakery quote + 20% concierge fee, minimum $79 CAD",
              "- City of Toronto delivery included; rest of GTA quoted",
-             f"- Holiday delivery December 14–23, 2026. Order by {CONFIG['ORDER_BY']} for a date of December 14–18 (by {CONFIG['DELIVER_BY']}). December 19–23 is confirmed before you pay.",
-             "- Done for you: one spreadsheet, note cards in your company name, delivery booked by us, one invoice, then a status sheet",
+             f"- 2026 holiday deadline: order by {CONFIG['ORDER_BY']} for delivery by {CONFIG['DELIVER_BY']}",
              "- Payment by card via Stripe after the order is confirmed; nothing is ordered before payment", "",
              "## Pages",
              f"- [Corporate cookie gifts Toronto]({BASE}/corporate-cookie-gifts-toronto/): packages, prices, uses",
