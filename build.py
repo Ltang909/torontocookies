@@ -214,8 +214,21 @@ posthog.register({site:'torontocookies.ca',site_env:(location.hostname.indexOf('
 # The authoritative noindex is the X-Robots-Tag header set in .htaccess for staging.*.
 STAGING_GUARD = """<script>if(location.hostname.indexOf('staging.')===0){var m=document.createElement('meta');m.name='robots';m.content='noindex,nofollow';document.head.appendChild(m);}</script>"""
 
+def root_rel(path):
+    """../ segments from a page URL to the site root.
+
+    Root-absolute /assets/ links skip the /staging/ folder on torontocookies.ca/staging/.
+    A path relative to the page works at the domain root, on staging.torontocookies.ca, and in that folder.
+    """
+    clean = path.split("?", 1)[0].split("#", 1)[0]
+    if clean.endswith(".html"):
+        clean = clean.rsplit("/", 1)[0]
+    depth = len([part for part in clean.strip("/").split("/") if part])
+    return "../" * depth
+
 def page(path, title, desc, body, schema_nodes, h_crumbs=None, preload=None, bleed=False, preload_srcset=None, preload_sizes=None):
     canonical = BASE + path
+    assets = root_rel(path) + "assets/"
     graph = [ORG, WEBSITE] + schema_nodes
     if h_crumbs:
         graph.append(crumbs(h_crumbs))
@@ -246,9 +259,9 @@ def page(path, title, desc, body, schema_nodes, h_crumbs=None, preload=None, ble
 <meta property="og:image" content="{BASE}/assets/logo.png">
 <meta property="og:locale" content="en_CA">
 <meta name="twitter:card" content="summary">
-<link rel="icon" href="/assets/logo.png" type="image/png">
+<link rel="icon" href="{assets}logo.png" type="image/png">
 {preload_tag}
-<link rel="stylesheet" href="/assets/site.css?v=10">
+<link rel="stylesheet" href="{assets}site.css?v=10">
 <script type="application/ld+json">
 {ld}
 </script>
@@ -287,7 +300,7 @@ def page(path, title, desc, body, schema_nodes, h_crumbs=None, preload=None, ble
 </nav>
 <p class="fine">Questions: <a href="mailto:{CONFIG['ORDER_EMAIL']}">{CONFIG['ORDER_EMAIL']}</a> · Prices in CAD · © 2026 Toronto Cookies</p>
 </div></footer>
-<script src="/assets/site.js?v=7" defer></script>
+<script src="{assets}site.js?v=7" defer></script>
 </body>
 </html>
 """
