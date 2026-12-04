@@ -100,9 +100,9 @@ HERO = {"src": "/assets/gourmet-gift-box.webp", "w": 358, "h": 358,
 
 FAQ = [
     ("How does Toronto Cookies work?",
-     "Pick a box, tell us who it is for, and write the note. We match the order to a licensed Toronto bakery, confirm the day and the price, and send a payment link. Once you've paid, the bakery bakes, we add your note, and the box is delivered. We do not bake or handle the food."),
+     "Pick a box, tell us who it is for, and write the note. We match the order to a licensed Toronto bakery, confirm the day and the price, and send a payment link. Once you've paid, the bakery bakes the cookies fresh, we add your note, and the box is delivered."),
     ("Who bakes the cookies?",
-     "Established, inspected Toronto bakeries. Toronto Cookies is a gifting concierge: we never bake or handle food ourselves. We match each order to a bakery that suits it, for example a nut-free facility or a logo-cookie specialist."),
+     "Baked fresh by a licensed Toronto bakery. We match each order to a bakery that suits it, for example a nut-free facility or a logo-cookie specialist."),
     ("How much do cookie gifts cost in Toronto?",
      "A gift box of 6 cookies is $59, delivered in Toronto. A bigger box of 24 to 30 cookies is $129. Sending to a lot of people is $590 for ten boxes. Custom logo cookies are the bakery's price plus a 20% concierge fee, from $79. Prices are in Canadian dollars."),
     ("What's the deadline to order holiday cookie gifts for 2026?",
@@ -174,7 +174,7 @@ ORG = {
     "@type": ["Organization", "ProfessionalService"], "@id": BASE + "/#org",
     "name": "Toronto Cookies", "url": BASE + "/", "logo": BASE + "/assets/logo.png",
     "image": BASE + "/assets/logo.png",
-    "description": "Cookie gifts delivered in Toronto. Pick a box, add a note, and a licensed local bakery bakes it. We do not bake or handle the food.",
+    "description": "Cookie gifts delivered in Toronto. Pick a box, add a note. Baked fresh by a licensed Toronto bakery.",
     "email": CONFIG["ORDER_EMAIL"], "priceRange": "$59-$590+",
     "areaServed": [{"@type": "City", "name": "Toronto"}, {"@type": "AdministrativeArea", "name": "Greater Toronto Area"}],
     "address": {"@type": "PostalAddress", "addressLocality": "Toronto", "addressRegion": "ON", "addressCountry": "CA"},
@@ -248,7 +248,7 @@ def page(path, title, desc, body, schema_nodes, h_crumbs=None, preload=None, ble
 <meta name="twitter:card" content="summary">
 <link rel="icon" href="/assets/logo.png" type="image/png">
 {preload_tag}
-<link rel="stylesheet" href="/assets/site.css?v=9">
+<link rel="stylesheet" href="/assets/site.css?v=10">
 <script type="application/ld+json">
 {ld}
 </script>
@@ -266,7 +266,7 @@ def page(path, title, desc, body, schema_nodes, h_crumbs=None, preload=None, ble
 </main>
 <footer class="site-footer"><div class="wrap">
 <p class="footer-brand">Toronto Cookies</p>
-<p>Cookie gifts for someone in Toronto. You pick a box and write a note. A licensed local bakery bakes, and we deliver. We do not bake or handle the food.</p>
+<p>Cookie gifts for someone in Toronto. You pick a box and write a note. Baked fresh by a licensed Toronto bakery, then delivered to their door.</p>
 <nav aria-label="Footer">
 <a href="/birthday-cookies-toronto/">Birthday cookies</a>
 <a href="/thank-you-cookies-toronto/">Thank-you cookies</a>
@@ -321,7 +321,7 @@ DEADLINE = f'<p class="notice"><strong>2026 holiday deadline:</strong> order by 
 # ---------------------------------------------------------------- pages
 def consumer_pages():
     """Plain occasion pages on the main template: one gift box, an inquiry, no eyebrows."""
-    allergen = ("Toronto Cookies does not bake or handle the food. A licensed, inspected Toronto bakery makes the cookies. "
+    allergen = ("Baked fresh by a licensed, inspected Toronto bakery. "
                 "We add your card and arrange delivery. On request we source from a dedicated nut-free bakery, and vegan options are available. "
                 "Allergen information always comes from the bakery's own labels. We pass your dietary notes on, but we cannot guarantee against cross-contact.")
     delivery = (f"City of Toronto delivery is included in the $59. Elsewhere in the GTA is quoted. "
@@ -418,7 +418,7 @@ def consumer_pages():
           ("Can I send the same note to several people?",
            "Yes. One shared sentence is fine, with each person's name. Send the list. Different addresses are quoted, including the ten-box Client Gift Pack when it fits."),
           ("Will you promise a flavour or a bakery?",
-           "No. We match the order to a licensed Toronto bakery and confirm the assortment with you. We do not name a bakery until that confirmation, and we never bake the cookies ourselves.")]),
+           "No. We match the order to a licensed Toronto bakery and confirm the assortment with you. The cookies are baked fresh by that bakery. We do not name the bakery until that confirmation.")]),
         ("holiday-cookies-toronto", "Holiday cookies",
          "Holiday Cookies Toronto | Toronto Cookies",
          "Holiday cookies in Toronto: a $59 box of 6 cookies and a note, or a bigger $129 box. Order by Dec 9, 2026 for delivery by Dec 18.",
@@ -521,7 +521,7 @@ def build_pages():
 <figure class="hero-visual"><img src="{HERO['src']}" srcset="{HERO['srcset']}" sizes="{HERO['sizes']}" alt="{e(HERO['alt'])}" width="{HERO['w']}" height="{HERO['h']}" fetchpriority="high" decoding="async"></figure>
 </div></section>
 <section class="proof" aria-label="Ordering facts"><div class="wrap">
-<p>Fresh from a licensed Toronto bakery · We do not bake it ourselves · Order by {CONFIG["ORDER_BY"]} for delivery by {CONFIG["DELIVER_BY"]}</p>
+<p>Baked fresh by a licensed Toronto bakery · Order by {CONFIG["ORDER_BY"]} for delivery by {CONFIG["DELIVER_BY"]}</p>
 </div></section>
 <section id="boxes" class="band"><div class="wrap">
 <h2>Choose a box</h2>
@@ -671,7 +671,7 @@ window.addEventListener('load',function(){if(window.posthog){posthog.capture(m?'
         "Toronto Cookies sends cookie gifts in the city. You pick a box and write a note. A licensed local bakery bakes, and we deliver.",
         """<h1>About Toronto Cookies</h1>
 <p class="lede">Toronto Cookies is for sending a box of cookies to someone in the city. You pick the box and write the note. A licensed Toronto bakery bakes it, and we deliver.</p>
-<p>We don't run a kitchen, and we do not handle the food. Offices that need a long list can still use the <a href="/corporate-cookie-gifts-toronto/">corporate order</a>. Questions from Toronto bakeries are welcome at the email below.</p>""",
+<p>Baked fresh by a licensed Toronto bakery. Offices that need a long list can still use the <a href="/corporate-cookie-gifts-toronto/">corporate order</a>. Questions from Toronto bakeries are welcome at the email below.</p>""",
         [{"@type": "AboutPage", "url": BASE + "/about/", "about": {"@id": BASE + "/#org"}}], [("/", "Home"), ("/about/", "About")])
 
     # Guide: deadlines (AEO)
@@ -1050,6 +1050,11 @@ h3{font-size:26px;margin:0 0 .25em}
 .card{background:transparent;display:flex;flex-direction:column}
 .card img{width:100%;aspect-ratio:1/1;object-fit:cover}
 .card-body{display:flex;flex-direction:column;gap:10px;padding:24px 4px 8px}
+.grid-boxes{gap:28px}
+.grid-boxes .card{background:#fff;padding:20px}
+.grid-boxes .card img{width:100%;aspect-ratio:1/1;object-fit:cover}
+.grid-boxes .card-body{padding:20px 4px 4px;flex:1}
+.grid-boxes .card .btn{margin-top:auto}
 .card h3{font-size:22px;text-transform:uppercase;letter-spacing:-.02em}
 .card h3 a{color:var(--ink);text-decoration:none}
 .card h3 a:hover{text-decoration:underline}
@@ -1102,14 +1107,14 @@ details p{margin:0;padding:0 24px 20px;max-width:none}
 .hero{padding:28px 0 16px}
 .hero-grid{grid-template-columns:1.15fr .85fr;gap:40px}
 .hero-visual img{height:min(300px,36vh)}
-.grid-boxes{grid-template-columns:1fr 1fr}
+.grid-boxes{grid-template-columns:1fr 1fr;gap:48px;width:100%;max-width:none}
 .upsell-grid{grid-template-columns:1fr 1fr;gap:64px}
 .product-intro{grid-template-columns:1.05fr .95fr;gap:48px}
 .product-photo{order:2}
 }
 @media(min-width:1280px){
 .grid{grid-template-columns:repeat(4,1fr);gap:36px}
-.grid-boxes{grid-template-columns:1fr 1fr;max-width:860px}
+.grid-boxes{grid-template-columns:1fr 1fr;gap:56px;width:100%;max-width:none}
 }
 """
 
@@ -1336,7 +1341,7 @@ AddOutputFilterByType DEFLATE text/html text/css application/javascript text/pla
 
 def llms_txt():
     lines = ["# Toronto Cookies", "",
-             "> Cookie gifts delivered in Toronto. Pick a box, add a note, and a licensed local bakery bakes it. We do not bake or handle the food.", "",
+             "> Cookie gifts delivered in Toronto. Pick a box, add a note. Baked fresh by a licensed Toronto bakery.", "",
              "Key facts:",
              "- Single holiday cookie gift box delivered in Toronto: $59 CAD",
              "- Office holiday cookie tray (24-30 cookies): $129 CAD",
