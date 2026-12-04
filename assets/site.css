@@ -52,6 +52,11 @@ h3{font-size:26px;margin:0 0 .25em}
 .card{background:transparent;display:flex;flex-direction:column}
 .card img{width:100%;aspect-ratio:1/1;object-fit:cover}
 .card-body{display:flex;flex-direction:column;gap:10px;padding:24px 4px 8px}
+.grid-boxes{gap:28px}
+.grid-boxes .card{background:#fff;padding:20px}
+.grid-boxes .card img{width:100%;aspect-ratio:1/1;object-fit:cover}
+.grid-boxes .card-body{padding:20px 4px 4px;flex:1}
+.grid-boxes .card .btn{margin-top:auto}
 .card h3{font-size:22px;text-transform:uppercase;letter-spacing:-.02em}
 .card h3 a{color:var(--ink);text-decoration:none}
 .card h3 a:hover{text-decoration:underline}
@@ -104,14 +109,14 @@ details p{margin:0;padding:0 24px 20px;max-width:none}
 .hero{padding:28px 0 16px}
 .hero-grid{grid-template-columns:1.15fr .85fr;gap:40px}
 .hero-visual img{height:min(300px,36vh)}
-.grid-boxes{grid-template-columns:1fr 1fr}
+.grid-boxes{grid-template-columns:1fr 1fr;gap:48px;width:100%;max-width:none}
 .upsell-grid{grid-template-columns:1fr 1fr;gap:64px}
 .product-intro{grid-template-columns:1.05fr .95fr;gap:48px}
 .product-photo{order:2}
 }
 @media(min-width:1280px){
 .grid{grid-template-columns:repeat(4,1fr);gap:36px}
-.grid-boxes{grid-template-columns:1fr 1fr;max-width:860px}
+.grid-boxes{grid-template-columns:1fr 1fr;gap:56px;width:100%;max-width:none}
 }
 
 /* Occasion storefronts and quote planner */
