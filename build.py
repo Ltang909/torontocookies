@@ -294,7 +294,7 @@ def page(path, title, desc, body, schema_nodes, h_crumbs=None, preload=None, ble
 <meta name="twitter:card" content="summary">
 <link rel="icon" href="{assets}logo.png" type="image/png">
 {preload_tag}
-<link rel="stylesheet" href="{assets}site.css?v=12">
+<link rel="stylesheet" href="{assets}site.css?v=13">
 <script type="application/ld+json">
 {ld}
 </script>
@@ -1289,6 +1289,7 @@ CSS += r"""
 .hero{padding:clamp(40px,6vw,72px) 0 clamp(44px,6vw,80px)}
 .hero .cta-row{margin-top:28px}
 .hero .ticks{margin-top:24px}
+.hero-visual img{height:auto;aspect-ratio:4/3;object-position:50% 50%}
 .eyebrow{font-size:13px;font-weight:700;letter-spacing:.1em;text-transform:uppercase;margin:0 0 10px;color:#f3b2c5}
 .holiday-band{background:#2b1b16;color:#fbf6f1;padding:var(--section) 0}
 .holiday-band h2{color:#fbf6f1;margin-top:0;font-size:clamp(28px,3.2vw,44px)}
@@ -1355,6 +1356,7 @@ CSS += r"""
 [data-status]:empty{display:none}
 @media(min-width:800px){
 .hero{padding:clamp(64px,7vw,112px) 0}
+.hero-visual img{height:auto;aspect-ratio:1/1;max-height:520px}
 .hero-grid{gap:64px}
 .holiday-grid{grid-template-columns:.7fr 1.3fr;gap:56px}
 .tiles{grid-template-columns:repeat(4,minmax(0,1fr));gap:20px}
