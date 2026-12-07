@@ -294,7 +294,7 @@ def page(path, title, desc, body, schema_nodes, h_crumbs=None, preload=None, ble
 <meta name="twitter:card" content="summary">
 <link rel="icon" href="{assets}logo.png" type="image/png">
 {preload_tag}
-<link rel="stylesheet" href="{assets}site.css?v=11">
+<link rel="stylesheet" href="{assets}site.css?v=12">
 <script type="application/ld+json">
 {ld}
 </script>
@@ -1286,6 +1286,9 @@ CSS += r"""
 .ticks li{position:relative;padding-left:28px}
 .ticks li::before{content:"";position:absolute;left:2px;top:.35em;width:14px;height:8px;border-left:3px solid var(--pink);border-bottom:3px solid var(--pink);transform:rotate(-45deg)}
 .hero .ticks{font-size:15px;font-weight:600}
+.hero{padding:clamp(40px,6vw,72px) 0 clamp(44px,6vw,80px)}
+.hero .cta-row{margin-top:28px}
+.hero .ticks{margin-top:24px}
 .eyebrow{font-size:13px;font-weight:700;letter-spacing:.1em;text-transform:uppercase;margin:0 0 10px;color:#f3b2c5}
 .holiday-band{background:#2b1b16;color:#fbf6f1;padding:var(--section) 0}
 .holiday-band h2{color:#fbf6f1;margin-top:0;font-size:clamp(28px,3.2vw,44px)}
@@ -1351,6 +1354,8 @@ CSS += r"""
 .summary p{margin:0}
 [data-status]:empty{display:none}
 @media(min-width:800px){
+.hero{padding:clamp(64px,7vw,112px) 0}
+.hero-grid{gap:64px}
 .holiday-grid{grid-template-columns:.7fr 1.3fr;gap:56px}
 .tiles{grid-template-columns:repeat(4,minmax(0,1fr));gap:20px}
 .split{grid-template-columns:1fr 1fr;gap:64px}
@@ -1365,6 +1370,7 @@ CSS += r"""
 .site-header nav a[href="/send/"]{padding:10px 14px}
 .announce p{font-size:11px;padding:9px 0}
 .hide-s{display:none}
+.hero{padding:40px 0 44px}
 .hero h1{font-size:34px}
 .cta-row .btn{flex:1 1 auto}
 }
