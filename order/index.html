@@ -3,21 +3,21 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Send Cookie Gifts in Toronto | Toronto Cookies</title>
-<meta name="description" content="Send one box of cookies in Toronto. Add a note and an address. We confirm the bakery and the day before you pay.">
+<title>Send a List or Request a Quote | Toronto Cookies</title>
+<meta name="description" content="Sending cookies to several people, an office or an event in Toronto? Send your list. We confirm the bakery, date and price within one business day.">
 <link rel="canonical" href="https://torontocookies.ca/order/">
 <script>if(location.hostname.indexOf('staging.')===0){var m=document.createElement('meta');m.name='robots';m.content='noindex,nofollow';document.head.appendChild(m);}</script>
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="Toronto Cookies">
-<meta property="og:title" content="Send Cookie Gifts in Toronto | Toronto Cookies">
-<meta property="og:description" content="Send one box of cookies in Toronto. Add a note and an address. We confirm the bakery and the day before you pay.">
+<meta property="og:title" content="Send a List or Request a Quote | Toronto Cookies">
+<meta property="og:description" content="Sending cookies to several people, an office or an event in Toronto? Send your list. We confirm the bakery, date and price within one business day.">
 <meta property="og:url" content="https://torontocookies.ca/order/">
 <meta property="og:image" content="https://torontocookies.ca/assets/logo.png">
 <meta property="og:locale" content="en_CA">
 <meta name="twitter:card" content="summary">
 <link rel="icon" href="../assets/logo.png" type="image/png">
 
-<link rel="stylesheet" href="../assets/site.css?v=10">
+<link rel="stylesheet" href="../assets/site.css?v=11">
 <script type="application/ld+json">
 {
  "@context": "https://schema.org",
@@ -32,7 +32,7 @@
    "url": "https://torontocookies.ca/",
    "logo": "https://torontocookies.ca/assets/logo.png",
    "image": "https://torontocookies.ca/assets/logo.png",
-   "description": "Cookie gifts delivered in Toronto. Pick a box, add a note. Baked fresh by a licensed Toronto bakery.",
+   "description": "Cookie gift delivery in Toronto. Fresh cookies from licensed Toronto bakeries, with your note on a card, delivered to their door. Gift boxes from $59 with delivery included.",
    "email": "orders@torontocookies.ca",
    "priceRange": "$59-$590+",
    "areaServed": [
@@ -79,7 +79,7 @@
     {
      "@type": "ListItem",
      "position": 2,
-     "name": "Order",
+     "name": "Lists and quotes",
      "item": "https://torontocookies.ca/order/"
     }
    ]
@@ -95,58 +95,53 @@ posthog.register({site:'torontocookies.ca',site_env:(location.hostname.indexOf('
 </head>
 <body>
 <a class="skip" href="#main">Skip to content</a>
-<div class="announce"><div class="wrap"><p>Order by Wednesday, December 9, 2026 for delivery by Friday, December 18, 2026.</p></div></div>
+<div class="announce"><div class="wrap"><p>Holiday delivery: order by Wednesday, December 9, 2026 for delivery by Friday, December 18, 2026<span class="hide-s"> · Toronto delivery included</span></p></div></div>
 <header class="site-header"><div class="wrap">
 <a class="brand" href="/">Toronto Cookies</a>
-<nav aria-label="Main"><a href="/birthday-cookies-toronto/">Birthdays</a><a href="/thank-you-cookies-toronto/">Thank-you</a><a href="/get-well-cookies-toronto/">Get well</a><a href="/sympathy-cookies-toronto/">Sympathy</a><a href="/holiday-cookies-toronto/">Holidays</a></nav>
+<nav aria-label="Main"><a href="/#boxes">Gift boxes</a><a href="/#occasions">Occasions</a><a href="/holiday-cookies-toronto/">Holidays</a><a href="/corporate-cookie-gifts-toronto/">For business</a><a href="/faq/">FAQ</a><a href="/send/">Send cookies</a></nav>
 </div></header>
 <main id="main" class="wrap page">
-<h1>Send a box</h1>
-<p class="lede">One person is enough. Tell us the box, the note, and the address. We confirm the bakery and the day before you pay. <strong>You are not charged until you approve.</strong></p>
-<p class="notice"><strong>2026 holiday deadline:</strong> order by Wednesday, December 9, 2026 for delivery by Friday, December 18, 2026.</p>
+<p class="crumbs"><a href="/">Home</a> › <a href="/corporate-cookie-gifts-toronto/">For business</a> › Lists and quotes</p>
+<h1>Send us your list</h1>
+<p class="lede">For several recipients, an office, an event, or logo cookies. We reply within one business day with the bakery, delivery date and final price, plus a secure payment link or invoice. <strong>You're not charged until you approve.</strong></p>
+<p class="notice"><strong>Sending one box?</strong> Skip the wait and <a href="/send/">check out here</a> in about two minutes.</p>
 <form class="order" action="https://formsubmit.co/orders@torontocookies.ca" method="POST" data-track-form="quote_submitted">
-<input type="hidden" name="_subject" value="New Toronto Cookies order request">
+<input type="hidden" name="_subject" value="New Toronto Cookies list or quote request">
 <input type="hidden" name="_next" value="https://torontocookies.ca/thanks/">
 <input type="hidden" name="_template" value="table">
 <input type="text" name="_honey" class="hp" tabindex="-1" autocomplete="off">
-<label>Box<select name="package" id="package" required><option value="">Choose one</option><option value="client-gift-pack">Client Gift Pack (10 boxes) ($590)</option><option value="single-gift">The gift box ($59)</option><option value="office-tray">The bigger box ($129)</option><option value="logo-cookies">Custom Logo Cookies (Bakery cost + 20% (from $79))</option><option value="not-sure">Not sure yet, help me choose</option></select></label>
+<label>What are you sending?<select name="package" id="package" required><option value="">Choose one</option><option value="client-gift-pack">Client Gift Pack (10 boxes) ($590)</option><option value="single-gift">The gift box ($59)</option><option value="office-tray">The sharing box ($129)</option><option value="logo-cookies">Custom Logo Cookies (Bakery cost + 20% (from $79))</option><option value="not-sure">Not sure yet, help me choose</option></select></label>
 <label>Your name<input name="name" autocomplete="name" required></label>
+<label>Company <span class="opt">optional</span><input name="company" autocomplete="organization"></label>
 <label>Email<input type="email" name="email" autocomplete="email" required></label>
-<label>Phone (optional)<input type="tel" name="phone" autocomplete="tel"></label>
-<label>Who is it for, and what should the note say?<textarea name="notes" rows="4" placeholder="Their name, and the card message" required></textarea></label>
-<label>How many people?<input name="quantity" value="1" placeholder="1"></label>
-<label>Delivery date<input type="date" name="delivery_date" min="2026-11-24"></label>
+<label>Phone <span class="opt">optional</span><input type="tel" name="phone" autocomplete="tel"></label>
+<label>How many recipients or cookies?<input name="quantity" placeholder="e.g. 12 friends and family, or 1 tray for 15 people"></label>
+<label>Delivery date needed<input type="date" name="delivery_date" min="2026-12-09"></label>
 <label>Delivery area<select name="area"><option>City of Toronto</option><option>Elsewhere in the GTA</option><option>Mix of both</option></select></label>
-<label>Dietary needs<select name="dietary"><option>None</option><option>Nut-free</option><option>Vegan</option><option>Other (add below)</option></select></label>
-<label>Company, only if this is a corporate order<input name="company" autocomplete="organization"></label>
-<label>Budget, optional<input name="budget" placeholder="Usually $59 or $129"></label>
+<label>Dietary needs<select name="dietary"><option>None</option><option>Nut-free</option><option>Vegan</option><option>Other (add in notes)</option></select></label>
+<label>Budget, per recipient or total <span class="opt">optional</span><input name="budget" placeholder="e.g. $59 each or $600 total"></label>
+<label>Recipients, card messages, logo, anything else<textarea name="notes" rows="6" placeholder="Paste names, addresses and messages, or say you'll email a spreadsheet"></textarea></label>
 <button class="btn" type="submit">Send my request</button>
-<p class="small">Prefer email? Write to <a href="mailto:orders@torontocookies.ca?subject=Cookie%20gift%20order">orders@torontocookies.ca</a>. We use your details only to handle this order.</p>
+<p class="small">Prefer email? Send the spreadsheet to <a href="mailto:orders@torontocookies.ca?subject=Cookie%20gift%20list">orders@torontocookies.ca</a>. We use your details only to handle this order.</p>
 </form>
 </main>
 <footer class="site-footer"><div class="wrap">
 <p class="footer-brand">Toronto Cookies</p>
-<p>Cookie gifts for someone in Toronto. You pick a box and write a note. Baked fresh by a licensed Toronto bakery, then delivered to their door.</p>
+<p>Fresh cookies from a Toronto bakery, with your note, delivered to their door. Birthdays, thank-yous, holidays, or just because.</p>
 <nav aria-label="Footer">
-<a href="/birthday-cookies-toronto/">Birthday cookies</a>
-<a href="/thank-you-cookies-toronto/">Thank-you cookies</a>
-<a href="/get-well-cookies-toronto/">Get well cookies</a>
-<a href="/sympathy-cookies-toronto/">Sympathy cookies</a>
-<a href="/congratulations-cookies-toronto/">Congratulations cookies</a>
-<a href="/holiday-cookies-toronto/">Holiday cookies</a>
-<a href="/just-because-cookies-toronto/">Just because</a>
-<a href="/cookies-for-family-in-toronto/">Family in Toronto</a>
+<a href="/send/">Send cookies</a>
 <a href="/holiday-cookie-gift-box-toronto/">Gift box $59</a>
-<a href="/office-cookie-tray-toronto/">Bigger box $129</a>
-<a href="/corporate-cookie-gifts-toronto/">Corporate orders</a>
+<a href="/office-cookie-tray-toronto/">Sharing box $129</a>
+<a href="/holiday-cookies-toronto/">Holidays</a><a href="/birthday-cookies-toronto/">Birthdays</a><a href="/thank-you-cookies-toronto/">Thank you</a><a href="/get-well-cookies-toronto/">Get well</a><a href="/congratulations-cookies-toronto/">Congratulations</a><a href="/sympathy-cookies-toronto/">Sympathy</a><a href="/cookies-for-family-in-toronto/">Family in Toronto</a><a href="/just-because-cookies-toronto/">Just because</a>
+<a href="/corporate-cookie-gifts-toronto/">For business</a>
+<a href="/order/">Business quote</a>
 <a href="/guides/holiday-cookie-gift-deadlines-toronto-2026/">2026 order deadlines</a>
 <a href="/custom-cookie-prices-toronto/">Toronto cookie price guide</a>
 <a href="/about/">About</a>
 <a href="/faq/">FAQ</a>
-<a href="/order/">Order</a>
 </nav>
 <p class="fine">Questions: <a href="mailto:orders@torontocookies.ca">orders@torontocookies.ca</a> · Prices in CAD · © 2026 Toronto Cookies</p>
 </div></footer>
-<script src="../assets/site.js?v=7" defer></script>
+<script src="../assets/site.js?v=8" defer></script>
 </body>
 </html>

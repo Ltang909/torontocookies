@@ -8,7 +8,7 @@ Usage:
 
 Edit CONFIG / PACKAGES / FAQ below, re-run, commit. Hostinger serves the repo root.
 """
-import json, os, re, sys, html
+import json, os, re, sys, html, urllib.parse
 from datetime import date
 
 ROOT = os.path.dirname(os.path.abspath(__file__))
@@ -55,26 +55,28 @@ PACKAGES = [
     {
         "id": "single-gift", "slug": "holiday-cookie-gift-box-toronto",
         "name": "The gift box", "price": 59, "price_label": "$59",
-        "kw": "A box of cookies delivered in Toronto",
-        "short": "Six cookies and a note in your words, delivered to one person in Toronto.",
-        "includes": ["6 gourmet holiday cookies, individually chosen for the recipient",
-                     "Gift box with ribbon and a personalized card message",
-                     "Delivery to one address in the City of Toronto",
-                     "Nut-free option on request (sourced from a nut-free bakery)"],
-        "best_for": "A birthday, a thank-you, get well, sympathy, congratulations, or just because.",
+        "kw": "A gift box of cookies, delivered in Toronto",
+        "short": "Six bakery-fresh cookies in a ribboned box, with your note on a card, delivered to one person in Toronto.",
+        "includes": ["6 gourmet cookies, baked fresh by a licensed Toronto bakery",
+                     "Gift box with ribbon",
+                     "Your message printed on a card, with their name",
+                     "Delivery to their door anywhere in the City of Toronto",
+                     "Nut-free or vegan on request (just tick the box at checkout)"],
+        "best_for": "One person: a birthday, a thank-you, get well, congratulations, the holidays, or just because.",
         "image": "/assets/gourmet-gift-box.webp", "iw": 358, "ih": 358,
-        "alt": "Gourmet cookies in a gift box",
+        "alt": "Six chocolate chip cookies in a gift box with a pink ribbon",
     },
     {
         "id": "office-tray", "slug": "office-cookie-tray-toronto",
-        "name": "The bigger box", "price": 129, "price_label": "$129",
-        "kw": "A bigger box of cookies delivered in Toronto",
-        "short": "24 to 30 cookies to share, with a note, delivered to one Toronto address.",
-        "includes": ["24 to 30 cookies, enough for a household to share",
-                     "A note with your message",
-                     "Delivery to one Toronto address",
-                     "Dietary notes (nut-free, vegan options) passed to the bakery"],
-        "best_for": "A household, a family gathering, or a table of people sharing one delivery.",
+        "name": "The sharing box", "price": 129, "price_label": "$129",
+        "kw": "A big box of cookies to share, delivered in Toronto",
+        "short": "24 to 30 assorted cookies for a household, a party, or an office, with your note, delivered to one Toronto address.",
+        "includes": ["24 to 30 assorted cookies, baked fresh by a licensed Toronto bakery",
+                     "Ready to put out: platter or box presentation",
+                     "Your message printed on a card",
+                     "Delivery to one address anywhere in the City of Toronto",
+                     "Nut-free or vegan on request"],
+        "best_for": "A family, a holiday party, a team at the office, or anyone hosting this week. About 2 cookies each for 12 to 15 people.",
         "image": "/assets/assorted-cookie-tray.webp", "iw": 358, "ih": 358,
         "alt": "Assorted cookies on a platter",
     },
@@ -100,32 +102,63 @@ HERO = {"src": "/assets/gourmet-gift-box.webp", "w": 358, "h": 358,
 
 FAQ = [
     ("How does Toronto Cookies work?",
-     "Pick a box, tell us who it is for, and write the note. We match the order to a licensed Toronto bakery, confirm the day and the price, and send a payment link. Once you've paid, the bakery bakes the cookies fresh, we add your note, and the box is delivered."),
+     "Pick a box, write your note, and tell us who it is for and when it should arrive. You pay by card at checkout. A licensed Toronto bakery bakes the cookies fresh, we add your card, and the box is delivered to their door. We email you to confirm the delivery date within one business day."),
     ("Who bakes the cookies?",
-     "Baked fresh by a licensed Toronto bakery. We match each order to a bakery that suits it, for example a nut-free facility or a logo-cookie specialist."),
-    ("How much do cookie gifts cost in Toronto?",
-     "A gift box of 6 cookies is $59, delivered in Toronto. A bigger box of 24 to 30 cookies is $129. Sending to a lot of people is $590 for ten boxes. Custom logo cookies are the bakery's price plus a 20% concierge fee, from $79. Prices are in Canadian dollars."),
+     "Established, licensed and inspected Toronto bakeries. We match each order to the right one, for example a dedicated nut-free bakery when you ask for nut-free, and coordinate the card and delivery so you do not have to."),
+    ("How much does it cost?",
+     "The gift box (6 cookies) is $59 and the sharing box (24 to 30 cookies) is $129, both with delivery anywhere in the City of Toronto and a printed card included. There is no extra delivery or service fee. Prices are in Canadian dollars. For businesses, ten boxes to ten addresses is $590, and logo cookies are quoted."),
     ("What's the deadline to order holiday cookie gifts for 2026?",
-     "Order by " + CONFIG["ORDER_BY"] + " for delivery by " + CONFIG["DELIVER_BY"] + ". Later orders are handled on a best-effort basis depending on bakery capacity, so ask as early as you can."),
-    ("Can you deliver to multiple addresses?",
-     "One box is the usual order: one person, one address, one note. For a long list, the ten-box pack is $590 inside Toronto, and larger lists are quoted. Use the corporate order page for that."),
+     "Order by " + CONFIG["ORDER_BY"] + " for delivery by " + CONFIG["DELIVER_BY"] + ". After that we still take orders while bakeries have room. Pick your date at checkout and we will confirm it, or refund you in full if we cannot make it."),
+    ("Can I send cookies to more than one person?",
+     "Yes. Each box goes to one address, so check out once per person, or send us the list and we will set it up for you in one payment: ten boxes to ten Toronto addresses is $590, the same $59 per box. Businesses with longer lists can use the business quote form."),
     ("Do you have nut-free or allergy-friendly options?",
-     "Yes. On request we source from a dedicated nut-free bakery, and vegan options are available. Allergen information always comes from the bakery's own labels; we pass your dietary notes on but cannot guarantee against cross-contact."),
+     "Yes. Tick nut-free or vegan at checkout and we source from a bakery that makes it, including a dedicated nut-free bakery. Allergen information always comes from the bakery's own labels; we pass your dietary notes on but cannot guarantee against cross-contact."),
     ("Can I put my company logo on the cookies?",
      "Yes. Logo cookies are printed with edible ink or hand-iced by a Toronto specialist bakery, usually with a free mock-up first. Most bakeries need around 50 cookies per design and 3 to 9 business days. We quote bakery cost plus 20%, minimum $79."),
     ("How do I pay?",
-     "After we confirm your order, you pay by card through a secure Stripe payment link or invoice. Nothing is ordered from the bakery until your payment is complete."),
+     "By credit or debit card on Stripe's secure checkout, right after you fill in the recipient and your note. Businesses can also ask for an invoice."),
     ("Where do you deliver?",
-     "Delivery within the City of Toronto is included in the package prices. Elsewhere in the GTA (Mississauga, Markham, Vaughan, Richmond Hill and more) is quoted per order."),
+     "Anywhere in the City of Toronto, including North York, Scarborough, Etobicoke, East York and York, with delivery included in the price. Elsewhere in the GTA (Mississauga, Markham, Vaughan, Richmond Hill and more) is quoted: email us or use the business quote form."),
     ("What if something goes wrong?",
-     "You can cancel free of charge until we place the bakery order. If we can't fulfil an order as confirmed, you get a full refund. If a box arrives damaged, send a photo the same day and we'll make it right with the bakery."),
+     "If we cannot deliver on the date you picked, we email you within one business day with another date or a full refund, your choice. If a box arrives damaged, send a photo the same day and we will replace it."),
+    ("Can I choose the flavours?",
+     "Each bakery has its own holiday and everyday assortment, so the exact cookies vary. Tell us any preferences in the notes at checkout (more chocolate, no raisins, something festive) and we pass them on."),
+    ("Will they know it is from me?",
+     "Yes. Your message is printed on a card in the box, with their name and yours. We never add advertising or a price."),
 ]
 
-NAV = [("/birthday-cookies-toronto/", "Birthdays"),
-       ("/thank-you-cookies-toronto/", "Thank-you"),
-       ("/get-well-cookies-toronto/", "Get well"),
-       ("/sympathy-cookies-toronto/", "Sympathy"),
-       ("/holiday-cookies-toronto/", "Holidays")]
+NAV = [("/#boxes", "Gift boxes"),
+       ("/#occasions", "Occasions"),
+       ("/holiday-cookies-toronto/", "Holidays"),
+       ("/corporate-cookie-gifts-toronto/", "For business"),
+       ("/faq/", "FAQ"),
+       ("/send/", "Send cookies")]
+
+# Consumer occasions: (slug, short label, key used in /send/?occasion=, image, alt)
+OCCASIONS = [
+    ("holiday-cookies-toronto", "Holidays", "holidays", "christmas-cookie-box", "Holiday cookies in a gift box with a gold ribbon"),
+    ("birthday-cookies-toronto", "Birthdays", "birthday", "decorated-cookie-designs", "Iced sugar cookies with simple designs"),
+    ("thank-you-cookies-toronto", "Thank you", "thank-you", "thank-you-cookie-box", "A box of cookies with a blank thank-you card"),
+    ("get-well-cookies-toronto", "Get well", "get-well", "cookie-gift-tin", "Assorted cookies in a sage green tin"),
+    ("congratulations-cookies-toronto", "Congratulations", "congratulations", "ribbon-gift-boxes", "Gift boxes tied with pink ribbon"),
+    ("sympathy-cookies-toronto", "Sympathy", "sympathy", "bakery-assortment", "Whole cookies in a plain kraft bakery box"),
+    ("cookies-for-family-in-toronto", "Family in Toronto", "family", "welcome-gift-box", "Cookies in a box with a personal card"),
+    ("just-because-cookies-toronto", "Just because", "just-because", "gift-box", "A stack of chocolate chip cookies"),
+]
+OCC_BY_SLUG = {o[0]: o for o in OCCASIONS}
+CARD_IDEAS = {
+    "holidays": ["Warm wishes for the holidays!", "Happy holidays from our home to yours.", "Thinking of you this season. Enjoy!"],
+    "birthday": ["Happy birthday! Wish I could be there to eat these with you.", "Another trip around the sun. Treat yourself.", "Hope today is full of good things, starting with these."],
+    "thank-you": ["Thank you for everything this year. You made a difference.", "Dinner was wonderful. Thank you for having us.", "You went above and beyond. Thank you."],
+    "get-well": ["Thinking of you. No need to reply.", "Rest up. These are for whenever you feel like it.", "Sending a hug in cookie form."],
+    "congratulations": ["Congratulations! So well deserved.", "Welcome home! Here's to the new place.", "You did it! So proud of you."],
+    "sympathy": ["We are thinking of you and your family.", "With love and sympathy. No need to write back.", "Holding you close in our thoughts."],
+    "family": ["Wish I were at the table. These will have to do!", "From far away, with love.", "Miss you. Call you Sunday."],
+    "just-because": ["Saw these and thought of you.", "No reason. Just hope your week gets better.", "You've been on my mind. Enjoy!"],
+}
+
+# The two boxes a person can buy online at /send/.
+SHOP_BOXES = ("single-gift", "office-tray")
 
 LEGACY_HTML = r'''<html>
     <head>
@@ -174,7 +207,7 @@ ORG = {
     "@type": ["Organization", "ProfessionalService"], "@id": BASE + "/#org",
     "name": "Toronto Cookies", "url": BASE + "/", "logo": BASE + "/assets/logo.png",
     "image": BASE + "/assets/logo.png",
-    "description": "Cookie gifts delivered in Toronto. Pick a box, add a note. Baked fresh by a licensed Toronto bakery.",
+    "description": "Cookie gift delivery in Toronto. Fresh cookies from licensed Toronto bakeries, with your note on a card, delivered to their door. Gift boxes from $59 with delivery included.",
     "email": CONFIG["ORDER_EMAIL"], "priceRange": "$59-$590+",
     "areaServed": [{"@type": "City", "name": "Toronto"}, {"@type": "AdministrativeArea", "name": "Greater Toronto Area"}],
     "address": {"@type": "PostalAddress", "addressLocality": "Toronto", "addressRegion": "ON", "addressCountry": "CA"},
@@ -200,8 +233,8 @@ def product_schema(p):
         offer["priceSpecification"] = {"@type": "PriceSpecification", "minPrice": "79", "priceCurrency": "CAD",
                                        "description": "Bakery quote plus 20% concierge fee, $79 minimum"}
     return {"@type": "Product", "@id": url + "#product", "name": p["name"], "description": p["short"],
-            "image": BASE + "/assets/logo.png", "brand": {"@type": "Brand", "name": "Toronto Cookies"},
-            "category": "Corporate cookie gifts", "offers": offer}
+            "image": BASE + p["image"], "brand": {"@type": "Brand", "name": "Toronto Cookies"},
+            "category": "Corporate cookie gifts" if p["id"] not in SHOP_BOXES else "Cookie gifts", "offers": offer}
 
 # ---------------------------------------------------------------- layout
 POSTHOG = """<script>
@@ -261,7 +294,7 @@ def page(path, title, desc, body, schema_nodes, h_crumbs=None, preload=None, ble
 <meta name="twitter:card" content="summary">
 <link rel="icon" href="{assets}logo.png" type="image/png">
 {preload_tag}
-<link rel="stylesheet" href="{assets}site.css?v=10">
+<link rel="stylesheet" href="{assets}site.css?v=11">
 <script type="application/ld+json">
 {ld}
 </script>
@@ -269,7 +302,7 @@ def page(path, title, desc, body, schema_nodes, h_crumbs=None, preload=None, ble
 </head>
 <body>
 <a class="skip" href="#main">Skip to content</a>
-<div class="announce"><div class="wrap"><p>Order by {CONFIG["ORDER_BY"]} for delivery by {CONFIG["DELIVER_BY"]}.</p></div></div>
+<div class="announce"><div class="wrap"><p>Holiday delivery: order by {CONFIG["ORDER_BY"]} for delivery by {CONFIG["DELIVER_BY"]}<span class="hide-s"> · Toronto delivery included</span></p></div></div>
 <header class="site-header"><div class="wrap">
 <a class="brand" href="/">Toronto Cookies</a>
 <nav aria-label="Main">{nav}</nav>
@@ -279,28 +312,22 @@ def page(path, title, desc, body, schema_nodes, h_crumbs=None, preload=None, ble
 </main>
 <footer class="site-footer"><div class="wrap">
 <p class="footer-brand">Toronto Cookies</p>
-<p>Cookie gifts for someone in Toronto. You pick a box and write a note. Baked fresh by a licensed Toronto bakery, then delivered to their door.</p>
+<p>Fresh cookies from a Toronto bakery, with your note, delivered to their door. Birthdays, thank-yous, holidays, or just because.</p>
 <nav aria-label="Footer">
-<a href="/birthday-cookies-toronto/">Birthday cookies</a>
-<a href="/thank-you-cookies-toronto/">Thank-you cookies</a>
-<a href="/get-well-cookies-toronto/">Get well cookies</a>
-<a href="/sympathy-cookies-toronto/">Sympathy cookies</a>
-<a href="/congratulations-cookies-toronto/">Congratulations cookies</a>
-<a href="/holiday-cookies-toronto/">Holiday cookies</a>
-<a href="/just-because-cookies-toronto/">Just because</a>
-<a href="/cookies-for-family-in-toronto/">Family in Toronto</a>
+<a href="/send/">Send cookies</a>
 <a href="/holiday-cookie-gift-box-toronto/">Gift box $59</a>
-<a href="/office-cookie-tray-toronto/">Bigger box $129</a>
-<a href="/corporate-cookie-gifts-toronto/">Corporate orders</a>
+<a href="/office-cookie-tray-toronto/">Sharing box $129</a>
+{"".join(f'<a href="/{o[0]}/">{e(o[1])}</a>' for o in OCCASIONS)}
+<a href="/corporate-cookie-gifts-toronto/">For business</a>
+<a href="/order/">Business quote</a>
 <a href="/guides/holiday-cookie-gift-deadlines-toronto-2026/">2026 order deadlines</a>
 <a href="/custom-cookie-prices-toronto/">Toronto cookie price guide</a>
 <a href="/about/">About</a>
 <a href="/faq/">FAQ</a>
-<a href="/order/">Order</a>
 </nav>
 <p class="fine">Questions: <a href="mailto:{CONFIG['ORDER_EMAIL']}">{CONFIG['ORDER_EMAIL']}</a> · Prices in CAD · © 2026 Toronto Cookies</p>
 </div></footer>
-<script src="{assets}site.js?v=7" defer></script>
+<script src="{assets}site.js?v=8" defer></script>
 </body>
 </html>
 """
@@ -312,8 +339,20 @@ def pay_button(p):
         return (f'<!-- STRIPE_PAYMENT_LINK_PLACEHOLDER:{p["id"]} - set STRIPE_LINKS["{p["id"]}"] in build.py -->')
     return f'<a class="text-link" href="{e(link)}" data-track="pay_link_clicked" data-package="{p["id"]}">Ready to order? Pay securely</a>'
 
+def send_url(box=None, occasion=None):
+    q = []
+    if box: q.append("box=" + box)
+    if occasion: q.append("occasion=" + occasion)
+    return "/send/" + ("?" + "&amp;".join(q) if q else "")
+
 def card(p, show_pay=True):
-    pay = pay_button(p) if show_pay else ""
+    """Package card. Shop boxes buy straight through /send/; business packages go to their page."""
+    if p["id"] in SHOP_BOXES:
+        ctas = (f'<p class="card-ctas"><a class="btn btn-small" href="{send_url(p["id"])}" data-track="send_cta_clicked" data-package="{p["id"]}">Send this box</a> '
+                f'<a class="text-link" href="/{p["slug"]}/">Details</a></p>')
+    else:
+        ctas = f'<p><a class="btn btn-small" href="/{p["slug"]}/" data-track="package_viewed_from_card" data-package="{p["id"]}">See what\'s included</a></p>'
+    pay = pay_button(p) if (show_pay and p["id"] not in SHOP_BOXES) else ""
     pay_p = f"<p>{pay}</p>" if "buy.stripe.com" in pay else ""
     return f"""<article class="card">
 <img src="{p['image']}" alt="{e(p['alt'])}" width="{p['iw']}" height="{p['ih']}" loading="lazy" decoding="async">
@@ -321,10 +360,16 @@ def card(p, show_pay=True):
 <h3><a href="/{p['slug']}/">{e(p['name'])}</a></h3>
 <p class="price">{e(p['price_label'])}<span> CAD</span></p>
 <p>{e(p['short'])}</p>
-<p><a class="btn btn-small" href="/{p['slug']}/" data-track="package_viewed_from_card" data-package="{p['id']}">See what's included</a></p>
+{ctas}
 {pay_p}
 </div>
 </article>"""
+
+def occasion_tiles(exclude=None):
+    tiles = "".join(
+        f'<li><a href="/{slug}/"><img src="/assets/{img}.webp" alt="" width="358" height="358" loading="lazy" decoding="async"><span>{e(label)}</span></a></li>'
+        for slug, label, key, img, alt in OCCASIONS if slug != exclude)
+    return f'<ul class="tiles">{tiles}</ul>'
 
 def faq_html(pairs):
     return "\n".join(f'<details><summary>{e(q)}</summary><p>{e(a)}</p></details>' for q, a in pairs)
@@ -333,188 +378,165 @@ DEADLINE = f'<p class="notice"><strong>2026 holiday deadline:</strong> order by 
 
 # ---------------------------------------------------------------- pages
 def consumer_pages():
-    """Plain occasion pages on the main template: one gift box, an inquiry, no eyebrows."""
-    allergen = ("Baked fresh by a licensed, inspected Toronto bakery. "
-                "We add your card and arrange delivery. On request we source from a dedicated nut-free bakery, and vegan options are available. "
-                "Allergen information always comes from the bakery's own labels. We pass your dietary notes on, but we cannot guarantee against cross-contact.")
-    delivery = (f"City of Toronto delivery is included in the $59. Elsewhere in the GTA is quoted. "
-                f"For the 2026 holidays, send the form by {CONFIG['ORDER_BY']} if you need the box by {CONFIG['DELIVER_BY']}. "
-                "On any other week, tell us the date on the form. We confirm the bakery and the day before you pay anything. "
-                "This page is not a same-day promise. If the date is soon, say so and we will tell you what is still possible.")
+    """Occasion pages: one gift box, card ideas you can tap, straight to checkout."""
+    nutfree = ("Can the box be nut-free?",
+               "Yes. Tick nut-free at checkout and we source from a bakery that makes it, including a dedicated nut-free bakery. Allergen information comes from the bakery's own labels, and we cannot guarantee against cross-contact.")
+    when = ("How soon can it arrive?",
+            "Most orders need about 2 business days. Pick the day at checkout and we confirm it by email within one business day. If we cannot make it, you choose another day or get a full refund.")
     specs = [
         ("thank-you-cookies-toronto", "Thank-you cookies",
-         "Thank-You Cookies Toronto | Toronto Cookies",
-         "Thank-you cookies in Toronto: a $59 gift box of 6 cookies and a card, delivered to one address. Card ideas, timing, and a free quote.",
-         "Thank-you cookies in Toronto",
-         "A thank-you lands better at the person's door than in a group email. The $59 single gift box is six gourmet cookies and a card, delivered to one City of Toronto address.",
-         "What to send",
-         "The box is the right size for one client, a teacher, a neighbour who took in a parcel, or a colleague who covered your week. It is not a tray for a whole office. If you are thanking a team in one room, look at the office tray. If you have people at different addresses, send the spreadsheet and ask about the Client Gift Pack instead of placing ten separate orders.",
-         ["Thank you for the introduction. It made the quarter.",
-          "We noticed the extra help last month. This is a small thank-you.",
-          "Grateful you hosted us. Enjoy these with coffee.",
-          "Thanks for looking after things while we were away."],
-         "Put the recipient's name on the form so the card is not generic. We pass your wording on. We do not invent a message if you leave the note blank, and we do not add a bakery name.",
-         [("Can I send thank-you cookies to more than one address?",
-           "Yes. One box is one address. For several Toronto addresses, send a spreadsheet. The Client Gift Pack covers ten City of Toronto addresses when that package fits the list."),
-          ("Who writes the card?",
-           "You do. Put the exact wording on the quote form. We do not add a line you did not write."),
-          ("Can the box be nut-free?",
-           "Ask on the form. On request we source from a dedicated nut-free bakery. Allergen information always comes from the bakery's own labels. We cannot guarantee against cross-contact.")]),
+         "Thank-You Cookies Delivered in Toronto ($59) | Toronto Cookies",
+         "Send thank-you cookies in Toronto: six bakery-fresh cookies and your note in a gift box, delivered to their door. $59, delivery included.",
+         "Thank-you cookies, delivered in Toronto",
+         "A thank-you means more at their door than in a text. Six bakery-fresh cookies in a gift box, with your note on a card, delivered anywhere in Toronto for $59.",
+         "Who it's for",
+         "A teacher at the end of term. The neighbour who took in your parcels. The friend who drove you to the airport at 5 a.m. The colleague who covered your week. A host after a great dinner. If you're thanking a whole team in one room, the $129 sharing box feeds 12 to 15 people.",
+         ["Thank you for everything this year. You made a difference.",
+          "Thanks for keeping an eye on the place while we were away.",
+          "Dinner was wonderful. Thank you for having us.",
+          "You went above and beyond. Thank you."],
+         [("Can I send thank-you cookies to a teacher at school?",
+           "Yes, if the school accepts deliveries. Add the school name and the teacher's name, and we'll deliver to the front office."),
+          ("Who writes the card?", "You do. We print your message exactly as you write it, with their name and yours."),
+          nutfree]),
         ("get-well-cookies-toronto", "Get well cookies",
-         "Get Well Cookies Toronto | Toronto Cookies",
-         "Get well cookies in Toronto: a $59 box of 6 cookies and a short card, delivered to one address. What to write, when to send it, and a free quote.",
-         "Get well cookies in Toronto",
-         "A small box is enough when someone is ill or recovering. The $59 single gift box is six gourmet cookies and a short card, delivered to one City of Toronto address. Cookies are a visit you can send. They are not medicine, and we do not claim they help anyone get better.",
-         "What to send",
-         "Choose the single box, not a tray, unless you know a household wants to share. Skip a loud design. A plain card and a simple assortment is the whole gift. If the person is in hospital, send it to the home address they asked you to use, not to a ward, unless they have told you the hospital accepts food deliveries. Put any dietary limit on the form before we place anything.",
+         "Get Well Cookies Delivered in Toronto ($59) | Toronto Cookies",
+         "Send get well cookies in Toronto: a gift box of six bakery-fresh cookies and a kind note, delivered to their door. $59, delivery included.",
+         "Get well cookies, delivered in Toronto",
+         "When you can't visit, send something that says you're thinking of them. Six bakery-fresh cookies and a short, kind note, delivered anywhere in Toronto for $59.",
+         "Sending it well",
+         "Keep the note short and warm, and let them off the hook for replying. If they're recovering at home, send it there. If they're in hospital, check with family first that the ward accepts food, and add the room details in the delivery notes. A household looking after someone? The $129 sharing box is one less thing for everyone to think about.",
          ["Thinking of you. No need to reply.",
-          "Wishing you a quiet week and something sweet with tea.",
-          "The team is covering your desk. Rest.",
-          "A small treat for whenever you feel like it."],
-         "Short is better. Do not joke about the illness unless you know that is welcome. We print the words you send and nothing extra.",
-         [("Can I send get-well cookies to a hospital?",
-           "Only if the recipient has told you that address accepts a food delivery. Otherwise use their home. Tell us on the form and we will confirm before anything is ordered."),
-          ("How soon can it arrive in Toronto?",
-           "Tell us the date. We confirm what a licensed Toronto bakery can still do. We do not promise same-day delivery on this page."),
-          ("What if they cannot eat nuts?",
-           "Say so on the form. On request we source from a dedicated nut-free bakery. The bakery's own label is the allergen information. We cannot guarantee against cross-contact.")]),
+          "Rest up. These are for whenever you feel like it.",
+          "Sending a hug in cookie form.",
+          "We're covering everything here. Just get better."],
+         [("Can you deliver to a hospital?",
+           "Many Toronto hospitals accept deliveries at the front desk. Check with family that food is allowed, then add the patient's name, unit and room in the delivery notes."),
+          when, nutfree]),
         ("birthday-cookies-toronto", "Birthday cookies",
-         "Birthday Cookies Toronto | Toronto Cookies",
-         "Birthday cookies in Toronto: a $59 gift box of 6 cookies and a card, delivered to a home or office. Message ideas, timing, and a free quote.",
-         "Birthday cookies in Toronto",
-         "Send a birthday box to a home or an office without turning it into a production. The $59 single gift box is six gourmet cookies and a card, delivered to one City of Toronto address.",
-         "What to send",
-         "One box suits one person. If the birthday is a desk drop, put the office address, the company name, and any reception instructions on the form. If it is a family birthday, use the home address and say whether a neighbour can take it in. A tray is for a group in one room. A list of birthdays across the year is a spreadsheet: send the dates and addresses together and we will quote the batch.",
-         ["Happy birthday. Glad you are on this team.",
-          "Another year, and the good coffee is still on us. Enjoy these.",
-          "Happy birthday from all of us on the project.",
-          "Hope the day has at least one unrushed hour."],
-         "Use their name. If you do not know whether they want a joke, skip the joke. We do not add ages, and we do not add a bakery slogan.",
+         "Birthday Cookies Delivered in Toronto ($59) | Toronto Cookies",
+         "Send birthday cookies in Toronto: six bakery-fresh cookies in a gift box with your birthday note, delivered to their door. $59, delivery included.",
+         "Birthday cookies, delivered in Toronto",
+         "Forgot to plan something? Not anymore. Six bakery-fresh cookies in a gift box, with your birthday message on a card, at their door anywhere in Toronto for $59.",
+         "Make it a good one",
+         "Pick the day of their birthday at checkout and we'll aim for it. For a surprise at work, add the company name and a note for reception. For a birthday party or a family celebration, the $129 sharing box has 24 to 30 cookies to put out on the table.",
+         ["Happy birthday! Wish I could be there to eat these with you.",
+          "Another trip around the sun. Treat yourself.",
+          "Happy birthday from all of us. Don't share unless you want to.",
+          "Hope today is full of good things, starting with these."],
          [("Can you deliver birthday cookies to an office?",
-           "Yes, to one Toronto office address. Add the company name and any note for reception so the box is not turned away."),
-          ("Can I schedule more than one birthday?",
-           "Yes. Send the names, dates and addresses. We confirm each delivery before you pay."),
-          ("Do you name the bakery on the card?",
-           "No. The card is your message. We do not print a bakery name unless you wrote one, and we do not invent one.")]),
+           "Yes. Add the company name and a note for reception so the box reaches the right desk."),
+          ("Can I keep it a surprise?",
+           "Yes. We only contact the recipient if the courier can't get in, and the card just says what you wrote."),
+          nutfree]),
         ("sympathy-cookies-toronto", "Sympathy cookies",
-         "Sympathy Cookies Toronto | Toronto Cookies",
-         "Sympathy cookies in Toronto: a quiet $59 gift box of 6 cookies and a short card, delivered to one address. What to write, and a free quote.",
-         "Sympathy cookies in Toronto",
-         "When you are not sure a visit is welcome, a small box and a short card can stand in for it. The $59 single gift box is six gourmet cookies and a card, delivered to one City of Toronto address. Keep it plain. This is not a celebration order.",
-         "What to send",
-         "Send one box to the household, not a stack of branded cookies and not a logo. If you are sending on behalf of an office, say so in the card in one line and leave the rest quiet. Do not ask us to time a delivery to a funeral or a visitation unless the family has given you that instruction in writing. A home address on a calm day is the usual request. If you are unsure, write that on the form and we will not guess.",
+         "Sympathy Cookies Delivered in Toronto ($59) | Toronto Cookies",
+         "Send sympathy cookies in Toronto: a simple box of six bakery-fresh cookies and a short note, delivered to the family's home. $59, delivery included.",
+         "Sympathy cookies, delivered in Toronto",
+         "When there are no right words, a small kindness helps. A simple box of six bakery-fresh cookies and a short note, delivered to the family's home anywhere in Toronto for $59.",
+         "Sending it gently",
+         "Families in a hard week often have a house full of visitors and no time to cook, so something to put out with tea is welcome. Keep the note brief. If you'd like plain packaging without bows or festive designs, say so at checkout and we'll ask the bakery. For a larger household, the $129 sharing box goes further.",
          ["We are thinking of you and your family.",
-          "With sympathy, and no need to write back.",
-          "A small thing for a hard week.",
-          "From all of us at the office, with care."],
-         "Do not use jokes, exclamation marks, or 'at least'. We print only the lines you provide.",
+          "With love and sympathy. No need to write back.",
+          "Something small for a hard week.",
+          "Holding you close in our thoughts."],
          [("Is a cookie box appropriate as a sympathy gift?",
-           "Many people send food so the household does not have to cook. If you are unsure it is welcome, ask someone close to the family before you order. We will not suggest a message for you."),
+           "Food is one of the most common ways people show support, because it's one less thing for the family to think about. If you're unsure, ask someone close to the family first."),
           ("Can you avoid festive packaging?",
-           "Say 'plain packaging' on the form. We pass that to the bakery and confirm what they can do before you pay."),
-          ("Can the box be nut-free?",
-           "Ask on the form. On request we source from a dedicated nut-free bakery. Allergen details come from the bakery's label. We cannot guarantee against cross-contact.")]),
+           "Yes. Write \"plain packaging\" in the notes at checkout and we'll pass it to the bakery."),
+          nutfree]),
         ("congratulations-cookies-toronto", "Congratulations cookies",
-         "Congratulations Cookies Toronto | Toronto Cookies",
-         "Congratulations cookies in Toronto: a $59 gift box of 6 cookies and a card for a new job, home, or baby. Timing, message ideas, and a free quote.",
-         "Congratulations cookies in Toronto",
-         "A new job, a new home, a new baby, or a closed deal is a clean reason to send cookies. The $59 single gift box is six gourmet cookies and a card, delivered to one City of Toronto address.",
-         "What to send",
-         "One box is enough for one person or one household. For a new home, use the new address only once they are actually there, and say if a concierge or a side door is involved. For a new baby, keep the card about the parents. For a promotion, the office address works if reception will accept food. If you are congratulating a whole client list, that is a spreadsheet, not five separate guesses: use the quote form and the Client Gift Pack when ten Toronto addresses is the right size.",
-         ["Congratulations on the new role. Well earned.",
-          "Welcome home. Hope the first week is kind.",
-          "Congratulations to all three of you.",
-          "The deal is done. Enjoy these."],
-         "Name the occasion in one line so the box makes sense if someone else opens the door. We do not add confetti language you did not write.",
-         [("Can you deliver congratulations cookies to a new house?",
-           "Yes, to one City of Toronto address. Tell us about a concierge, a buzzer, or a date before they move in, and we confirm it before you pay."),
-          ("Can I send the same note to several people?",
-           "Yes. One shared sentence is fine, with each person's name. Send the list. Different addresses are quoted, including the ten-box Client Gift Pack when it fits."),
-          ("Will you promise a flavour or a bakery?",
-           "No. We match the order to a licensed Toronto bakery and confirm the assortment with you. The cookies are baked fresh by that bakery. We do not name the bakery until that confirmation.")]),
+         "Congratulations Cookies Delivered in Toronto ($59) | Toronto Cookies",
+         "Send congratulations cookies in Toronto for a new job, new home, new baby or graduation. Six bakery-fresh cookies and your note, $59 delivered.",
+         "Congratulations cookies, delivered in Toronto",
+         "New job, new home, new baby, engagement, graduation: big news deserves something better than a thumbs-up emoji. Six bakery-fresh cookies and your note, delivered anywhere in Toronto for $59.",
+         "Big news ideas",
+         "For a new home, send it once they've moved in and add the buzzer or concierge details. For new parents, keep it simple: they'll be glad of a snack that doesn't need cooking. For a promotion, their office works if reception accepts deliveries. Celebrating with a crowd? The $129 sharing box has 24 to 30 cookies.",
+         ["Congratulations on the new role. So well deserved!",
+          "Welcome home! Here's to many happy years in the new place.",
+          "Congratulations to all three of you. Enjoy every minute.",
+          "You did it! So proud of you."],
+         [("Can you deliver to a new condo?",
+           "Yes. Add the unit number and any concierge or buzzer details in the delivery notes."),
+          when, nutfree]),
         ("holiday-cookies-toronto", "Holiday cookies",
-         "Holiday Cookies Toronto | Toronto Cookies",
-         "Holiday cookies in Toronto: a $59 box of 6 cookies and a note, or a bigger $129 box. Order by Dec 9, 2026 for delivery by Dec 18.",
-         "Holiday cookies in Toronto",
-         "Send a holiday box to someone in the city without a group order. The $59 gift box is six cookies and a note, delivered to one Toronto address. A bigger box of 24 to 30 cookies is $129 if they will share it.",
-         "What to send",
-         "For one person, choose the $59 box. For a household, the $129 box is the one that gets passed around the table. Write a short holiday note in your own words. Order by Wednesday, December 9, 2026 for delivery by Friday, December 18, 2026. That is the published deadline. Later dates depend on the bakery and are confirmed before you pay. If you are sending to many clients, that is a corporate order, not this page.",
-         ["Warm wishes for the holidays.",
-          "Thinking of you this December.",
-          "A little sweetness for your table.",
-          "Happy holidays from our kitchen table to yours."],
-         "Keep the note short. We print what you write. We do not add a bakery name.",
-         [("When do holiday cookie gifts need to be ordered?",
-           "Order by Wednesday, December 9, 2026 for delivery by Friday, December 18, 2026. After that, we can only confirm what a bakery still has room for, and we do that before you pay."),
-          ("Is the bigger box a different kind of cookie?",
-           "It is more cookies: 24 to 30, for sharing, at $129. The $59 box is six cookies for one person. Both are delivered to one Toronto address."),
-          ("Can the box be nut-free?",
-           "Ask on the form. On request we source from a dedicated nut-free bakery. Allergen information always comes from the bakery's own labels. We cannot guarantee against cross-contact.")]),
+         "Holiday Cookie Gifts Delivered in Toronto (from $59)",
+         "Send holiday cookies in Toronto: a $59 gift box of six or a $129 sharing box, with your note. Order by Dec 9, 2026 for delivery by Dec 18.",
+         "Holiday cookie gifts, delivered in Toronto",
+         "The easiest gift on your list. A festive box of six bakery-fresh cookies with your note for $59, or a $129 sharing box for a household, delivered anywhere in Toronto.",
+         "Who's on your list?",
+         f"Family across town. The neighbour who shovels your walk. Your kid's teacher. The friend who hosts every year. Your doorman or building staff. One box each, one note each. For the 2026 holidays, order by {CONFIG['ORDER_BY']} for delivery by {CONFIG['DELIVER_BY']}. After that we keep taking orders while bakeries have room, and confirm your date by email.",
+         ["Warm wishes for the holidays!",
+          "Happy holidays from our home to yours.",
+          "Merry Christmas! Save me one.",
+          "Thinking of you this season. Enjoy!"],
+         [("When do I need to order holiday cookies?",
+           f"Order by {CONFIG['ORDER_BY']} for delivery by {CONFIG['DELIVER_BY']}. After that we still take orders while Toronto bakeries have room; pick your date and we'll confirm it or refund you."),
+          ("What's the difference between the two boxes?",
+           "The $59 gift box is six cookies for one person. The $129 sharing box is 24 to 30 cookies for a household or a party. Both include your card and delivery."),
+          FAQ[4]]),
         ("just-because-cookies-toronto", "Just because",
-         "Just Because Cookies Toronto | Toronto Cookies",
-         "Just-because cookies in Toronto: a $59 box of 6 cookies and a personal note, delivered to one address. No occasion required.",
-         "Just-because cookies in Toronto",
-         "You do not need a birthday. A box of cookies and a note is a complete reason. The $59 gift box is six cookies, delivered to one person in Toronto.",
-         "What to send",
-         "The $59 box is the one for a single person: a friend, a neighbour, someone you miss. If the household will share, the $129 box holds 24 to 30 cookies. Write why you thought of them, even if the reason is small. Put the address, a buzzer code if there is one, and whether a neighbour can take the box. We confirm the bakery and the day before you pay.",
-         ["I saw these and thought of you.",
-          "No reason. I hope your week is kinder.",
-          "A small delivery, just because.",
-          "You have been on my mind."],
-         "A plain sentence is enough. We do not dress it up, and we do not invent a message if you leave the note blank.",
-         [("Do I need an occasion?",
-           "No. Tell us the person, the address, and the note. That is the order."),
-          ("How fast can it arrive?",
-           "Tell us the date you have in mind. We confirm what a licensed Toronto bakery can do. This is not a same-day promise."),
-          ("Can the box be nut-free?",
-           "Ask on the form. On request we source from a dedicated nut-free bakery. Allergen information always comes from the bakery's own labels. We cannot guarantee against cross-contact.")]),
+         "Just Because Cookies Delivered in Toronto ($59) | Toronto Cookies",
+         "Send just-because cookies in Toronto: six bakery-fresh cookies and a note, delivered to their door. No occasion needed. $59, delivery included.",
+         "Just-because cookies, delivered in Toronto",
+         "No birthday required. Six bakery-fresh cookies and a note to someone you've been thinking about, delivered anywhere in Toronto for $59.",
+         "Little reasons count",
+         "A friend having a rough week. Someone who just finished exams, a big project or a move. A long-distance partner. Someone you miss. Write one line about why you thought of them and that's the whole gift.",
+         ["Saw these and thought of you.",
+          "No reason. Just hope your week gets better.",
+          "You've been on my mind. Enjoy!",
+          "For finishing the big thing. Proud of you."],
+         [("Do I need an occasion?", "Nope. Their name, their address and your note is the whole order."),
+          when, nutfree]),
         ("cookies-for-family-in-toronto", "Family in Toronto",
-         "Send Cookies to Family in Toronto | Toronto Cookies",
-         "Send cookies to family in Toronto from anywhere. A $59 box of 6 cookies and your note, delivered to their address. You do not have to be in the city.",
-         "Cookies for family in Toronto",
-         "You can be in another city and still put a box on their table. The $59 gift box is six cookies and a note, delivered to one Toronto address. You do not have to be here to send it.",
-         "What to send",
-         "Use their home address, and say who should take the box in if they are out: a partner, a neighbour, a buzzer code. The note can be from you, even if the delivery is local and you are not. The $59 box is for one person. The $129 box is 24 to 30 cookies when the whole household will share. We confirm the bakery and the day before you pay. For the 2026 holidays, order by Wednesday, December 9 for delivery by Friday, December 18.",
-         ["From far away, with love.",
-          "Wish I were at the table. These will have to do.",
-          "A taste of home, from me.",
-          "For Sunday. I will call."],
-         "Put your name in the note so they know it is from you and not a mystery box. We print your words only.",
+         "Send Cookies to Family in Toronto from Anywhere | Toronto Cookies",
+         "Live far away? Send cookies to family in Toronto: six bakery-fresh cookies and your note, delivered to their door. $59, delivery included.",
+         "Send cookies to family in Toronto",
+         "Live in Vancouver, London or down the 401? You can still put something on their table. Six bakery-fresh cookies with your note, delivered to their Toronto door for $59.",
+         "From wherever you are",
+         "Checkout works from anywhere and Stripe takes cards from any country. Add a backup in the delivery notes (a buzzer code, a partner, a neighbour) in case they're out. Whole family together for Sunday dinner? The $129 sharing box has 24 to 30 cookies.",
+         ["Wish I were at the table. These will have to do!",
+          "From far away, with love.",
+          "Miss you. Call you Sunday.",
+          "A little taste of home, from me."],
          [("Do I have to live in Toronto to send this?",
-           "No. You need their Toronto address. Delivery inside the city is included in the $59 and $129 prices. Elsewhere in the GTA is quoted."),
-          ("What if they are not home?",
-           "Tell us a backup: a buzzer code, a partner, or a neighbour. We do not leave the box somewhere you did not name."),
-          ("Can the box be nut-free?",
-           "Ask on the form. On request we source from a dedicated nut-free bakery. Allergen information always comes from the bakery's own labels. We cannot guarantee against cross-contact.")]),
+           "No. You just need their Toronto address. Delivery anywhere in the City of Toronto is included."),
+          ("What if they're not home?",
+           "Add a backup in the delivery notes: a buzzer code, a concierge, or a neighbour. We don't leave the box anywhere you didn't name."),
+          nutfree]),
     ]
     out = {}
-    for slug, name, title, desc, h1, lede, h2, what, ideas, note, faqs in specs:
-        items = "".join(f"<li>{e(line)}</li>" for line in ideas)
+    for slug, name, title, desc, h1, lede, h2, what, ideas, faqs in specs:
+        occ = OCC_BY_SLUG[slug]
+        key, img, alt = occ[2], occ[3], occ[4]
+        buy = send_url("single-gift", key)
+        items = "".join(
+            f'<li><a href="{buy}&amp;message={urllib.parse.quote(line)}" data-track="idea_clicked" data-package="single-gift">{e(line)}</a></li>'
+            for line in ideas)
         path = "/" + slug + "/"
-        body = f"""<p class="crumbs"><a href="/">Home</a> › {e(name)}</p>
+        body = f"""<p class="crumbs"><a href="/">Home</a> › <a href="/#occasions">Occasions</a> › {e(name)}</p>
 <div class="product-intro">
-<figure class="product-photo"><img src="/assets/gourmet-gift-box.webp" alt="A gift box of cookies with a card, for delivery in Toronto" width="358" height="358" fetchpriority="high" decoding="async"></figure>
+<figure class="product-photo"><img src="/assets/{img}.webp" alt="{e(alt)}" width="358" height="358" fetchpriority="high" decoding="async"></figure>
 <div>
 <h1>{e(h1)}</h1>
 <p class="lede">{e(lede)}</p>
-<p class="price">$59<span> CAD</span></p>
-<div class="buy"><a class="btn" href="/order/?package=single-gift" data-track="quote_cta_clicked" data-package="single-gift">Send this box</a></div>
+<p class="price">$59<span> CAD · delivery included</span></p>
+<div class="buy"><a class="btn" href="{buy}" data-track="send_cta_clicked" data-package="single-gift">Send this box</a> <a class="btn btn-ghost" href="{send_url("office-tray", key)}" data-track="send_cta_clicked" data-package="office-tray">Sharing box · $129</a></div>
+<ul class="ticks small"><li>Baked fresh by a licensed Toronto bakery</li><li>Your note printed on a card</li><li>Your date, or a full refund</li></ul>
 </div>
 </div>
 <h2>{e(h2)}</h2>
 <p>{e(what)}</p>
-<h2>Card message ideas</h2>
-<p>These are starting lines you can edit. They are not reviews, and they are not claims about what anyone felt when a box arrived.</p>
-<ul>{items}</ul>
-<p>{e(note)}</p>
-<h2>Delivery timing in Toronto</h2>
-<p>{e(delivery)}</p>
-<p>{e(allergen)}</p>
+<h2>Card ideas</h2>
+<p>Tap one to start your order with it. You can edit it at checkout.</p>
+<ul class="ideas">{items}</ul>
 <h2>Questions</h2>
 {faq_html(faqs)}
-<p class="after-list"><a class="btn" href="/order/?package=single-gift" data-track="quote_cta_clicked" data-package="single-gift">Send this box</a></p>"""
+<h2>Other occasions</h2>
+{occasion_tiles(exclude=slug)}
+<p class="after-list"><a class="btn" href="{buy}" data-track="send_cta_clicked" data-package="single-gift">Send this box · $59</a></p>"""
         out[slug + "/index.html"] = page(path, title, desc, body, [faq_schema(faqs)],
-            [("/", "Home"), (path, name)])
+            [("/", "Home"), (path, name)], preload="/assets/%s.webp" % img)
     return out
 
 def build_pages():
@@ -524,54 +546,73 @@ def build_pages():
     cards = "\n".join(card(p) for p in PACKAGES)
 
     # Home
+    gift = next(p for p in PACKAGES if p["id"] == "single-gift")
+    home_faq = [FAQ[0], FAQ[2], FAQ[8], FAQ[3], FAQ[9], FAQ[4]]
     body = f"""<section class="hero"><div class="wrap hero-grid">
 <div>
-<h1>Send a box of cookies to someone in Toronto</h1>
-<p class="lede">Pick a box, add a note, and we deliver it fresh from a local bakery.</p>
-<p class="cta-row"><a class="btn" href="#boxes">Choose a box</a></p>
-<p class="fine"><a href="/corporate-cookie-gifts-toronto/">Sending to a lot of people? Corporate orders</a></p>
+<h1>Fresh cookies, delivered to someone in Toronto</h1>
+<p class="lede">Six bakery-fresh cookies in a gift box, with your note on a card, at their door. <strong>$59, delivery included</strong> anywhere in the city.</p>
+<p class="cta-row"><a class="btn" href="{send_url("single-gift")}" data-track="hero_cta_clicked" data-package="single-gift">Send a box</a> <a class="btn btn-ghost" href="#occasions">Shop by occasion</a></p>
+<ul class="ticks"><li>Baked fresh by licensed Toronto bakeries</li><li>Your words on a card, never an ad</li><li>Your date, or a full refund</li></ul>
 </div>
 <figure class="hero-visual"><img src="{HERO['src']}" srcset="{HERO['srcset']}" sizes="{HERO['sizes']}" alt="{e(HERO['alt'])}" width="{HERO['w']}" height="{HERO['h']}" fetchpriority="high" decoding="async"></figure>
 </div></section>
-<section class="proof" aria-label="Ordering facts"><div class="wrap">
-<p>Baked fresh by a licensed Toronto bakery · Order by {CONFIG["ORDER_BY"]} for delivery by {CONFIG["DELIVER_BY"]}</p>
+<section class="holiday-band" aria-label="Holiday delivery"><div class="wrap holiday-grid">
+<img src="/assets/christmas-cookie-box.webp" alt="Holiday cookies in a gift box with a gold ribbon" width="358" height="358" loading="lazy" decoding="async">
+<div>
+<p class="eyebrow">Holiday delivery</p>
+<h2>Still on your list? Cookies are easier than shipping a gift.</h2>
+<p>Order by {CONFIG["ORDER_BY"]} for delivery by {CONFIG["DELIVER_BY"]}. Family across town, a neighbour, your kid's teacher, the friend who hosts every year: one box each, one note each.</p>
+<p class="cta-row"><a class="btn" href="{send_url("single-gift", "holidays")}" data-track="holiday_cta_clicked" data-package="single-gift">Send a holiday box</a> <a class="btn btn-ghost btn-ghost-light" href="/holiday-cookies-toronto/">Holiday ideas</a></p>
+</div>
 </div></section>
 <section id="boxes" class="band"><div class="wrap">
 <h2>Choose a box</h2>
-<p class="section-lead">One person, one address, one note. City of Toronto delivery is included.</p>
+<p class="section-lead">Both come with a printed card and delivery anywhere in the City of Toronto. No extra fees at checkout.</p>
 <div class="grid grid-boxes">{box_cards}</div>
 </div></section>
-<section class="band" id="occasions"><div class="wrap">
+<section class="band band-alt" id="occasions"><div class="wrap">
 <h2>Send cookies for any occasion</h2>
-<p class="section-lead">The $59 box is six cookies and your note. Start with the reason.</p>
-<ul class="link-row">
-<li><a href="/birthday-cookies-toronto/">Birthdays</a></li>
-<li><a href="/thank-you-cookies-toronto/">Thank-you</a></li>
-<li><a href="/get-well-cookies-toronto/">Get well</a></li>
-<li><a href="/sympathy-cookies-toronto/">Sympathy</a></li>
-<li><a href="/congratulations-cookies-toronto/">Congratulations</a></li>
-<li><a href="/holiday-cookies-toronto/">Holidays</a></li>
-<li><a href="/just-because-cookies-toronto/">Just because</a></li>
-<li><a href="/cookies-for-family-in-toronto/">Family in Toronto</a></li>
-</ul>
+<p class="section-lead">Start with the reason. Each page has card ideas you can tap to use.</p>
+{occasion_tiles()}
 </div></section>
 <section class="how"><div class="wrap">
 <h2>How it works</h2>
 <ol class="steps steps-3">
-<li><h3>Choose a box</h3><p>Six cookies for one person, or 24 to 30 if they will share.</p></li>
-<li><h3>Add a note</h3><p>Their name, the address, the day, and what the card should say.</p></li>
-<li><h3>We deliver</h3><p>A Toronto bakery bakes. We add your note and bring the box. You pay only after we confirm the day and the price.</p></li>
+<li><span class="step-n">1</span><h3>Pick a box and write a note</h3><p>Add their name, their Toronto address, and the day it should arrive. About two minutes.</p></li>
+<li><span class="step-n">2</span><h3>Pay securely</h3><p>Card checkout on Stripe. You get a receipt right away and a date confirmation from us within one business day.</p></li>
+<li><span class="step-n">3</span><h3>They get cookies</h3><p>A licensed Toronto bakery bakes them fresh. We add your card and deliver to their door.</p></li>
 </ol>
+<p class="after-list"><a class="btn" href="{send_url("single-gift")}" data-track="how_cta_clicked" data-package="single-gift">Send a box</a></p>
 </div></section>
-<section class="deadline"><div class="wrap">{DEADLINE}</div></section>
+<section class="band promise"><div class="wrap">
+<h2>Our promise</h2>
+<ul class="trust-row">
+<li><strong>Fresh from Toronto</strong><span>Baked by established, inspected Toronto bakeries for your order, not pulled from a warehouse.</span></li>
+<li><strong>Delivery included</strong><span>Anywhere in the City of Toronto. The price you see is the price you pay.</span></li>
+<li><strong>Your words only</strong><span>We print your message with their name. No logos, no prices, no ads in the box.</span></li>
+<li><strong>Your date or your money back</strong><span>If we can't make the day you picked, you choose a new date or a full refund.</span></li>
+</ul>
+</div></section>
+<section class="band band-alt"><div class="wrap split">
+<div>
+<h2>Sending to a few people?</h2>
+<p>Each box goes to its own address with its own note. Check out once per person, or send us your list and pay once: ten boxes to ten Toronto addresses is $590, the same $59 a box.</p>
+<p><a class="btn btn-ghost" href="/order/?package=client-gift-pack" data-track="list_cta_clicked" data-package="client-gift-pack">Send us your list</a></p>
+</div>
+<div>
+<h2>Ordering for work?</h2>
+<p>Client and staff gifts, office trays, logo cookies and one invoice for the whole list. We handle the spreadsheet.</p>
+<p><a class="btn btn-ghost" href="/corporate-cookie-gifts-toronto/" data-track="business_cta_clicked">Cookies for business</a></p>
+</div>
+</div></section>
 <section class="faq-teaser"><div class="wrap">
 <h2>Common questions</h2>
-{faq_html([FAQ[0], FAQ[3], FAQ[8], FAQ[7]])}
+{faq_html(home_faq)}
 <p class="after-list"><a class="text-link" href="/faq/">All questions</a></p>
 </div></section>"""
-    home_faq = [FAQ[0], FAQ[3], FAQ[8], FAQ[7]]
-    out["index.html"] = page("/", "Cookie Gifts Delivered in Toronto | Toronto Cookies",
-        "Pick a box, add a note, and we deliver fresh cookies from a Toronto bakery. $59 for six cookies, or $129 for a bigger box. Order by Dec 9 for delivery by Dec 18.",
+    out["index.html"] = page("/", "Cookie Gift Delivery in Toronto from $59 | Toronto Cookies",
+        "Send fresh cookies from a Toronto bakery with your note, delivered to their door. $59 gift box, delivery included. Order by Dec 9 for delivery by Dec 18.",
         body, [faq_schema(home_faq)] + [product_schema(p) for p in boxes],
         preload=HERO["src"], bleed=True, preload_srcset=HERO["srcset"], preload_sizes=HERO["sizes"])
 
@@ -606,85 +647,191 @@ def build_pages():
     # Package pages
     for p in PACKAGES:
         path = "/" + p["slug"] + "/"
-        pfaq = [FAQ[3], FAQ[7], FAQ[8], FAQ[5]]
-        if p["id"] == "logo-cookies":
-            pfaq = [FAQ[6], FAQ[3], FAQ[7], FAQ[8]]
+        shop = p["id"] in SHOP_BOXES
         inc = "".join(f"<li>{e(i)}</li>" for i in p["includes"])
-        pay_html = pay_button(p)
-        pay_block = f'<p class="after-list">{pay_html}</p>\n' if "buy.stripe.com" in pay_html else ""
+        if shop:
+            pfaq = [FAQ[3], FAQ[10], FAQ[8], FAQ[5], FAQ[9]]
+            other = next(q for q in PACKAGES if q["id"] in SHOP_BOXES and q is not p)
+            crumb_html = f'<a href="/">Home</a> › <a href="/#boxes">Gift boxes</a> › {e(p["name"])}'
+            h_crumbs = [("/", "Home"), (path, p["name"])]
+            cta = f'<a class="btn" href="{send_url(p["id"])}" data-track="send_cta_clicked" data-package="{p["id"]}">Send this box · {e(p["price_label"])}</a>'
+            caption = "Representative photo. The assortment depends on the bakery and the season."
+            steps = ("<li>Pick the box, write your note, add their address and the day.</li>"
+                     "<li>Pay by card on Stripe's secure checkout.</li>"
+                     "<li>We confirm the date by email within one business day, or refund you in full.</li>"
+                     "<li>A Toronto bakery bakes fresh, we add your card, and it arrives at their door.</li>")
+            more = (f'<h2>Popular reasons to send it</h2>{occasion_tiles()}'
+                    f'<p class="after-list">Prefer the other size? <a href="/{other["slug"]}/">{e(other["name"])} ({e(other["price_label"])})</a> · '
+                    f'Ordering for a company? <a href="/corporate-cookie-gifts-toronto/">Cookies for business</a></p>')
+            pay_block = ""
+        else:
+            pfaq = [FAQ[3], FAQ[7], FAQ[8], FAQ[5]]
+            if p["id"] == "logo-cookies":
+                pfaq = [FAQ[6], FAQ[3], FAQ[7], FAQ[8]]
+            crumb_html = f'<a href="/">Home</a> › <a href="/corporate-cookie-gifts-toronto/">For business</a> › {e(p["name"])}'
+            h_crumbs = [("/", "Home"), ("/corporate-cookie-gifts-toronto/", "Cookies for business"), (path, p["name"])]
+            cta = f'<a class="btn" href="/order/?package={p["id"]}" data-track="quote_cta_clicked" data-package="{p["id"]}">Get a free quote</a>'
+            caption = "Final bakery selection is confirmed in your quote."
+            steps = ("<li>Send the order form (2 minutes).</li><li>We confirm the bakery, date and final price within one business day.</li>"
+                     "<li>You pay by card through a secure Stripe link or invoice. Nothing is ordered before payment.</li><li>We place the order, add cards and confirm delivery.</li>")
+            links = " · ".join('<a href="/%s/">%s</a>' % (q["slug"], e(q["name"])) for q in PACKAGES if q is not p)
+            more = '<p class="after-list">Other options: ' + links + '</p>'
+            pay_html = pay_button(p)
+            pay_block = f'<p class="after-list">{pay_html}</p>\n' if "buy.stripe.com" in pay_html else ""
         body = f"""<div class="product-intro">
-<figure class="product-photo"><img src="{p['image']}" alt="{e(p['alt'])}" width="{p['iw']}" height="{p['ih']}" fetchpriority="high" decoding="async"><figcaption class="fine">Final bakery selection is confirmed in your quote.</figcaption></figure>
+<figure class="product-photo"><img src="{p['image']}" alt="{e(p['alt'])}" width="{p['iw']}" height="{p['ih']}" fetchpriority="high" decoding="async"><figcaption class="fine">{caption}</figcaption></figure>
 <div>
-<p class="crumbs"><a href="/">Home</a> › <a href="/corporate-cookie-gifts-toronto/">Corporate gifts</a> › {e(p['name'])}</p>
+<p class="crumbs">{crumb_html}</p>
 <h1>{e(p['kw'])}</h1>
 <p class="lede"><strong>{e(p['name'])}: {e(p['price_label'])} CAD.</strong> {e(p['short'])}</p>
-<div class="buy"><a class="btn" href="/order/?package={p['id']}" data-track="quote_cta_clicked" data-package="{p['id']}">{"Send this box" if p["id"] in ("single-gift", "office-tray") else "Get a free quote"}</a></div>
+<div class="buy">{cta}</div>
 {DEADLINE}
 </div>
 </div>
-<h2>What's included</h2><ul>{inc}</ul>
+<h2>What's included</h2><ul class="ticks">{inc}</ul>
 <h2>Best for</h2><p>{e(p['best_for'])}</p>
 <h2>How ordering works</h2>
-<ol class="order-steps"><li>Send the order form (2 minutes).</li><li>We confirm the bakery, date and final price within one business day.</li><li>You pay by card through a secure Stripe link. Nothing is ordered before payment.</li><li>We place the order, add cards and confirm delivery.</li></ol>
+<ol class="order-steps">{steps}</ol>
 {pay_block}<h2>Questions</h2>{faq_html(pfaq)}
-<p class="after-list">Other packages: {' · '.join(f'<a href="/{q["slug"]}/">{e(q["name"])}</a>' for q in PACKAGES if q is not p)}</p>"""
+{more}"""
         title = {"single-gift": "Cookie Gift Box Delivered in Toronto ($59) | Toronto Cookies",
-                 "office-tray": "Bigger Cookie Box Delivered in Toronto ($129) | Toronto Cookies",
+                 "office-tray": "Big Cookie Box to Share, Delivered in Toronto ($129)",
                  "client-gift-pack": "Client Cookie Gifts Toronto: 10 Boxes, 10 Addresses ($590)",
                  "logo-cookies": "Custom Logo Cookies Toronto for Corporate Gifts | Toronto Cookies"}[p["id"]]
         desc = p["short"][:155].rsplit(" ", 1)[0] + "."
         out[p["slug"] + "/index.html"] = page(path, title, desc, body, [product_schema(p), faq_schema(pfaq)],
-            [("/", "Home"), ("/corporate-cookie-gifts-toronto/", "Corporate cookie gifts"), (path, p["name"])],
-            preload=p["image"])
+            h_crumbs, preload=p["image"])
 
-    # Order / inquiry form
+    # Consumer checkout: details go to the order inbox, then the buyer pays on the box's Stripe link.
+    shop = [p for p in PACKAGES if p["id"] in SHOP_BOXES]
+    links_json = e(json.dumps({p["id"]: STRIPE_LINKS.get(p["id"], "") for p in shop}))
+    prices_json = e(json.dumps({p["id"]: {"name": p["name"], "price": p["price"]} for p in shop}))
+    box_radios = "".join(f"""<label class="box-option"><input type="radio" name="box" value="{p['id']}" required{' checked' if i == 0 else ''}>
+<img src="{p['image']}" alt="" width="120" height="120" loading="lazy" decoding="async">
+<span><strong>{e(p['name'])}</strong> <span class="box-price">{e(p['price_label'])}</span><small>{e(p['short'])}</small></span></label>""" for i, p in enumerate(shop))
+    occ_opts = "".join(f'<option value="{o[2]}">{e(o[1])}</option>' for o in OCCASIONS)
+    body = f"""<p class="crumbs"><a href="/">Home</a> › Send cookies</p>
+<h1>Send cookies</h1>
+<p class="lede">Tell us who they're for and what the card should say, then pay on Stripe's secure checkout. Delivery anywhere in the City of Toronto is included.</p>
+<form class="checkout" id="checkout" action="https://formsubmit.co/{CONFIG['ORDER_EMAIL']}" method="POST" data-checkout data-links="{links_json}" data-prices="{prices_json}" data-ideas="{e(json.dumps(CARD_IDEAS))}" data-ajax="https://formsubmit.co/ajax/{CONFIG['ORDER_EMAIL']}">
+<input type="hidden" name="_subject" value="New cookie order (paying on Stripe)">
+<input type="hidden" name="_next" value="{BASE}/thanks/?details=1">
+<input type="hidden" name="_template" value="table">
+<input type="hidden" name="_captcha" value="false">
+<input type="hidden" name="order_ref" value="">
+<input type="text" name="_honey" class="hp" tabindex="-1" autocomplete="off" aria-hidden="true">
+<div class="checkout-grid">
+<div class="checkout-main">
+<fieldset><legend><span class="step-n">1</span> Choose a box</legend>
+<div class="box-options">{box_radios}</div>
+</fieldset>
+<fieldset><legend><span class="step-n">2</span> Who is it for?</legend>
+<label>Their name<input name="recipient_name" autocomplete="off" required></label>
+<label>Street address, with unit or apartment<input name="recipient_address" autocomplete="off" placeholder="e.g. 120 Harbord St, Unit 4" required></label>
+<div class="field-row">
+<label>Postal code<input name="recipient_postal" autocomplete="off" placeholder="M5S 1G6" pattern="[Mm]\\d[A-Za-z] ?\\d[A-Za-z]\\d" title="A City of Toronto postal code starts with M, like M5S 1G6" maxlength="7" required></label>
+<label>Delivery date<input type="date" name="delivery_date" min="2026-12-09" required></label>
+</div>
+<p class="hint">Toronto postal codes start with M. Most orders need 2 business days. Elsewhere in the GTA, or need it sooner? <a href="mailto:{CONFIG['ORDER_EMAIL']}?subject=Cookie%20delivery%20question">Email us</a> and we'll check.</p>
+<label>Buzzer code or delivery notes <span class="opt">optional</span><input name="delivery_notes" autocomplete="off" placeholder="e.g. Buzz 402, or leave with the concierge"></label>
+<label>Their phone, for the courier <span class="opt">optional</span><input type="tel" name="recipient_phone" autocomplete="off"></label>
+</fieldset>
+<fieldset><legend><span class="step-n">3</span> Write the card</legend>
+<label>Occasion <span class="opt">optional</span><select name="occasion"><option value="">Choose one</option>{occ_opts}<option value="other">Something else</option></select></label>
+<label>Your message<textarea name="card_message" rows="4" maxlength="300" placeholder="Happy birthday! Hope the day is as good as these cookies." required></textarea></label>
+<p class="hint"><span data-count>0</span>/300 · Printed on a card in the box, exactly as you write it.</p>
+<div class="chips" data-ideas hidden></div>
+<label>Sign it from<input name="card_from" placeholder="e.g. Love, Sam and Priya" required></label>
+</fieldset>
+<fieldset><legend><span class="step-n">4</span> Your details</legend>
+<div class="field-row">
+<label>Your name<input name="name" autocomplete="name" required></label>
+<label>Your email<input type="email" name="email" autocomplete="email" required></label>
+</div>
+<label>Your phone <span class="opt">optional</span><input type="tel" name="phone" autocomplete="tel"></label>
+<label>Dietary needs<select name="dietary"><option>None</option><option>Nut-free</option><option>Vegan</option><option>Other (add below)</option></select></label>
+<label>Anything else? <span class="opt">optional</span><textarea name="notes" rows="2" placeholder="Flavour preferences, allergies, a surprise to keep quiet"></textarea></label>
+</fieldset>
+</div>
+<aside class="summary" aria-label="Order summary">
+<h2>Your order</h2>
+<dl>
+<div><dt data-sum-name>{e(shop[0]['name'])}</dt><dd data-sum-price>${shop[0]['price']}</dd></div>
+<div><dt>Card with your message</dt><dd>Included</dd></div>
+<div><dt>Delivery in Toronto</dt><dd>Included</dd></div>
+<div class="total"><dt>Total (CAD)</dt><dd data-sum-total>${shop[0]['price']}</dd></div>
+</dl>
+<button class="btn" type="submit" data-submit>Continue to secure payment</button>
+<p class="small" data-status role="status" aria-live="polite"></p>
+<ul class="ticks small">
+<li>Pay by card on Stripe. We never see your card number.</li>
+<li>We confirm the date by email within one business day.</li>
+<li>Can't make your date? Full refund, or pick another day.</li>
+</ul>
+<p class="small">Sending to several people or ordering for work? <a href="/order/">Send us your list</a>.</p>
+</aside>
+</div>
+</form>"""
+    out["send/index.html"] = page("/send/", "Send Cookies in Toronto: Checkout | Toronto Cookies",
+        "Send a $59 cookie gift box or a $129 sharing box to anyone in Toronto. Add your note, pick the day, and pay securely. Delivery included.",
+        body, [], [("/", "Home"), ("/send/", "Send cookies")])
+
+    # Business orders, lists and quotes
     opts = "".join(f'<option value="{p["id"]}">{e(p["name"])} ({e(p["price_label"])})</option>' for p in PACKAGES)
-    body = f"""<h1>Send a box</h1>
-<p class="lede">One person is enough. Tell us the box, the note, and the address. We confirm the bakery and the day before you pay. <strong>You are not charged until you approve.</strong></p>
-{DEADLINE}
+    body = f"""<p class="crumbs"><a href="/">Home</a> › <a href="/corporate-cookie-gifts-toronto/">For business</a> › Lists and quotes</p>
+<h1>Send us your list</h1>
+<p class="lede">For several recipients, an office, an event, or logo cookies. We reply within one business day with the bakery, delivery date and final price, plus a secure payment link or invoice. <strong>You're not charged until you approve.</strong></p>
+<p class="notice"><strong>Sending one box?</strong> Skip the wait and <a href="/send/">check out here</a> in about two minutes.</p>
 <form class="order" action="https://formsubmit.co/{CONFIG['ORDER_EMAIL']}" method="POST" data-track-form="quote_submitted">
-<input type="hidden" name="_subject" value="New Toronto Cookies order request">
+<input type="hidden" name="_subject" value="New Toronto Cookies list or quote request">
 <input type="hidden" name="_next" value="{BASE}/thanks/">
 <input type="hidden" name="_template" value="table">
 <input type="text" name="_honey" class="hp" tabindex="-1" autocomplete="off">
-<label>Box<select name="package" id="package" required><option value="">Choose one</option>{opts}<option value="not-sure">Not sure yet, help me choose</option></select></label>
+<label>What are you sending?<select name="package" id="package" required><option value="">Choose one</option>{opts}<option value="not-sure">Not sure yet, help me choose</option></select></label>
 <label>Your name<input name="name" autocomplete="name" required></label>
+<label>Company <span class="opt">optional</span><input name="company" autocomplete="organization"></label>
 <label>Email<input type="email" name="email" autocomplete="email" required></label>
-<label>Phone (optional)<input type="tel" name="phone" autocomplete="tel"></label>
-<label>Who is it for, and what should the note say?<textarea name="notes" rows="4" placeholder="Their name, and the card message" required></textarea></label>
-<label>How many people?<input name="quantity" value="1" placeholder="1"></label>
-<label>Delivery date<input type="date" name="delivery_date" min="2026-11-24"></label>
+<label>Phone <span class="opt">optional</span><input type="tel" name="phone" autocomplete="tel"></label>
+<label>How many recipients or cookies?<input name="quantity" placeholder="e.g. 12 friends and family, or 1 tray for 15 people"></label>
+<label>Delivery date needed<input type="date" name="delivery_date" min="2026-12-09"></label>
 <label>Delivery area<select name="area"><option>City of Toronto</option><option>Elsewhere in the GTA</option><option>Mix of both</option></select></label>
-<label>Dietary needs<select name="dietary"><option>None</option><option>Nut-free</option><option>Vegan</option><option>Other (add below)</option></select></label>
-<label>Company, only if this is a corporate order<input name="company" autocomplete="organization"></label>
-<label>Budget, optional<input name="budget" placeholder="Usually $59 or $129"></label>
+<label>Dietary needs<select name="dietary"><option>None</option><option>Nut-free</option><option>Vegan</option><option>Other (add in notes)</option></select></label>
+<label>Budget, per recipient or total <span class="opt">optional</span><input name="budget" placeholder="e.g. $59 each or $600 total"></label>
+<label>Recipients, card messages, logo, anything else<textarea name="notes" rows="6" placeholder="Paste names, addresses and messages, or say you'll email a spreadsheet"></textarea></label>
 <button class="btn" type="submit">Send my request</button>
-<p class="small">Prefer email? Write to <a href="mailto:{CONFIG['ORDER_EMAIL']}?subject=Cookie%20gift%20order">{CONFIG['ORDER_EMAIL']}</a>. We use your details only to handle this order.</p>
+<p class="small">Prefer email? Send the spreadsheet to <a href="mailto:{CONFIG['ORDER_EMAIL']}?subject=Cookie%20gift%20list">{CONFIG['ORDER_EMAIL']}</a>. We use your details only to handle this order.</p>
 </form>"""
-    out["order/index.html"] = page("/order/", "Send Cookie Gifts in Toronto | Toronto Cookies",
-        "Send one box of cookies in Toronto. Add a note and an address. We confirm the bakery and the day before you pay.",
-        body, [], [("/", "Home"), ("/order/", "Order")])
+    out["order/index.html"] = page("/order/", "Send a List or Request a Quote | Toronto Cookies",
+        "Sending cookies to several people, an office or an event in Toronto? Send your list. We confirm the bakery, date and price within one business day.",
+        body, [], [("/", "Home"), ("/order/", "Lists and quotes")])
 
     out["thanks/index.html"] = page("/thanks/", "Thanks, we've got your request | Toronto Cookies",
-        "Thanks for your Toronto Cookies request.",
-        """<h1 id="thx-h">Thanks, your request is in</h1><p class="lede" id="thx-p">We'll reply within one business day with the bakery, delivery date, final price and a secure payment link. Nothing is ordered until you approve and pay.</p><p><a href="/">Back to home</a></p>
-<script>(function(){var m=location.search.match(/[?&]paid=([\\w-]+)/);
-if(m){document.getElementById('thx-h').textContent='Payment received, thank you!';
-document.getElementById('thx-p').textContent='Your receipt is on its way by email. Within one business day we will email you to confirm the bakery, delivery date and any recipient details, then place your order.';}
-window.addEventListener('load',function(){if(window.posthog){posthog.capture(m?'order_paid_thanks_viewed':'quote_thanks_viewed',{package:m?m[1]:null});}});})();</script>""", [])
+        "Thanks for your Toronto Cookies order.",
+        """<h1 id="thx-h">Thanks, your request is in</h1><p class="lede" id="thx-p">We'll reply within one business day with the bakery, delivery date, final price and a secure payment link. Nothing is ordered until you approve and pay.</p>
+<p><a class="btn" href="/send/">Send another box</a> <a class="text-link" href="/">Back to home</a></p>
+<script>(function(){var q=location.search,m=q.match(/[?&]paid=([\\w-]+)/),d=/[?&]details=1/.test(q);
+var h=document.getElementById('thx-h'),p=document.getElementById('thx-p');
+if(m){h.textContent='Thank you! Your cookies are booked.';
+p.textContent='Stripe has emailed your receipt. Within one business day we will email you to confirm the delivery date. If we cannot make the day you picked, you choose a new date or get a full refund.';}
+else if(d){h.textContent='Got it, thank you.';
+p.textContent='We have the recipient and your note. Within one business day we will email you the confirmed date and a secure payment link. Nothing is ordered until you pay.';}
+window.addEventListener('load',function(){if(window.posthog){posthog.capture(m?'order_paid_thanks_viewed':(d?'checkout_details_thanks_viewed':'quote_thanks_viewed'),{package:m?m[1]:null});}});})();</script>""", [])
 
     # FAQ
     out["faq/index.html"] = page("/faq/", "Cookie Gift FAQ: Prices, Deadlines and Delivery in Toronto",
-        "Answers about sending cookie gifts in Toronto: the $59 box, the $129 bigger box, the Dec 9 holiday deadline, delivery, and payment.",
-        "<h1>Frequently asked questions</h1>" + faq_html(FAQ) + "<p class='after-list'><a class='btn' href='/#boxes'>Choose a box</a></p>",
+        "Answers about sending cookie gifts in Toronto: the $59 gift box, the $129 sharing box, the Dec 9 holiday deadline, delivery, refunds and payment.",
+        "<h1>Frequently asked questions</h1>" + faq_html(FAQ) + "<p class='after-list'><a class='btn' href='/send/'>Send cookies</a></p>",
         [faq_schema(FAQ)], [("/", "Home"), ("/faq/", "FAQ")])
 
     # About
     out["about/index.html"] = page("/about/", "About Toronto Cookies | Cookie Gifts from Local Bakeries",
-        "Toronto Cookies sends cookie gifts in the city. You pick a box and write a note. A licensed local bakery bakes, and we deliver.",
+        "Toronto Cookies sends fresh cookies from licensed Toronto bakeries to people across the city, with your note on a card and delivery included.",
         """<h1>About Toronto Cookies</h1>
-<p class="lede">Toronto Cookies is for sending a box of cookies to someone in the city. You pick the box and write the note. A licensed Toronto bakery bakes it, and we deliver.</p>
-<p>Baked fresh by a licensed Toronto bakery. Offices that need a long list can still use the <a href="/corporate-cookie-gifts-toronto/">corporate order</a>. Questions from Toronto bakeries are welcome at the email below.</p>""",
+<p class="lede">Toronto Cookies is the easy way to send someone in the city a box of really good cookies. You write the note. A local bakery bakes. We bring it to their door.</p>
+<p>Toronto has wonderful bakeries, but most of them aren't set up to take a gift order for someone else: a card, a delivery date, a buzzer code, a nut-free request. That part is what we do. We match every order to an established, licensed and inspected Toronto bakery that suits it, add your card, and handle the delivery, so the person on the other end just opens the door to cookies.</p>
+<p>We don't run a kitchen and we don't handle the food ourselves. We never put a logo, a price or an ad in the box: just the cookies and your words.</p>
+<p>Offices with a long list can use <a href="/corporate-cookie-gifts-toronto/">Cookies for business</a>. Toronto bakeries interested in working with us are welcome at the email below.</p>
+<p><a class="btn" href="/send/">Send cookies</a></p>""",
         [{"@type": "AboutPage", "url": BASE + "/about/", "about": {"@id": BASE + "/#org"}}], [("/", "Home"), ("/about/", "About")])
 
     # Guide: deadlines (AEO)
@@ -1131,6 +1278,98 @@ details p{margin:0;padding:0 24px 20px;max-width:none}
 }
 """
 
+CSS += r"""
+/* Consumer storefront (Dec 2026) */
+.site-header nav a[href="/send/"]{background:var(--pink);color:#fff;border-radius:2px;padding:14px 20px}
+.site-header nav a[href="/send/"]:hover{background:var(--pink-d)}
+.ticks{list-style:none;padding:0;margin:18px 0 0;display:grid;gap:8px}
+.ticks li{position:relative;padding-left:28px}
+.ticks li::before{content:"";position:absolute;left:2px;top:.35em;width:14px;height:8px;border-left:3px solid var(--pink);border-bottom:3px solid var(--pink);transform:rotate(-45deg)}
+.hero .ticks{font-size:15px;font-weight:600}
+.eyebrow{font-size:13px;font-weight:700;letter-spacing:.1em;text-transform:uppercase;margin:0 0 10px;color:#f3b2c5}
+.holiday-band{background:#2b1b16;color:#fbf6f1;padding:var(--section) 0}
+.holiday-band h2{color:#fbf6f1;margin-top:0;font-size:clamp(28px,3.2vw,44px)}
+.holiday-band p{max-width:60ch;font-size:17px}
+.holiday-grid{display:grid;gap:28px;align-items:center}
+.holiday-grid img{width:100%;max-width:420px;aspect-ratio:1/1;object-fit:cover}
+.btn-ghost-light{color:#fbf6f1;border-color:#fbf6f1}
+.btn-ghost-light:hover{background:#fbf6f1;color:var(--ink);border-color:#fbf6f1}
+.band-alt{background:#fff}
+.tiles{list-style:none;margin:8px 0 0;padding:0;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px}
+.tiles a{display:block;text-decoration:none;color:var(--ink);background:var(--cream);border:1px solid var(--line)}
+.tiles img{width:100%;aspect-ratio:1/1;object-fit:cover;transition:transform .25s}
+.tiles a:hover img{transform:scale(1.03)}
+.tiles a{overflow:hidden}
+.tiles span{display:block;padding:12px 14px;font-weight:700;font-size:15px;position:relative;background:inherit}
+.tiles a:hover span{color:var(--pink)}
+.step-n{display:inline-flex;align-items:center;justify-content:center;width:34px;height:34px;border-radius:50%;background:var(--pink);color:#fff;font-weight:700;font-size:15px;margin-bottom:12px;flex:none}
+.split{display:grid;gap:40px}
+.split h2{margin-top:0;font-size:clamp(28px,3vw,40px)}
+.split p{max-width:55ch;font-size:17px}
+.card-ctas{display:flex;flex-wrap:wrap;align-items:center;gap:12px 20px;margin-top:auto!important}
+.grid-boxes .card .card-ctas .btn{margin-top:0}
+.ideas{list-style:none;padding:0;margin:0;display:grid;gap:10px;max-width:760px}
+.ideas a{display:block;background:#fff;border:2px solid var(--ink);padding:14px 18px;text-decoration:none;font-weight:600}
+.ideas a::after{content:" →";color:var(--pink)}
+.ideas a:hover{border-color:var(--pink);color:var(--pink)}
+.product-intro .ticks{margin-top:4px}
+.product-intro .buy .btn-ghost{min-height:52px}
+/* Checkout */
+.checkout-grid{display:grid;gap:32px;align-items:start}
+.checkout fieldset{border:0;border-top:2px solid var(--ink);margin:0 0 12px;padding:22px 0 8px;display:grid;gap:16px;min-width:0}
+.checkout legend{display:flex;align-items:center;gap:12px;font-size:22px;font-weight:700;letter-spacing:-.02em;padding:0 0 4px}
+.checkout legend .step-n{margin:0}
+.checkout label,.order label{display:flex;flex-wrap:wrap;align-items:baseline;gap:8px 6px;font-weight:600}
+.checkout label>input,.checkout label>select,.checkout label>textarea,.order label>input,.order label>select,.order label>textarea{flex:1 0 100%}
+.checkout input:not([type=radio]),.checkout select,.checkout textarea{font:16px/1.4 var(--sans);padding:13px 14px;border:2px solid var(--ink);border-radius:0;background:#fff;min-height:50px;width:100%}
+.checkout input:focus,.checkout select:focus,.checkout textarea:focus{border-color:var(--pink);outline:none;box-shadow:0 0 0 3px rgba(212,20,90,.2)}
+.checkout input:user-invalid,.checkout textarea:user-invalid{border-color:#b3261e}
+.opt{font-weight:400;color:var(--muted);font-size:14px}
+.hint{margin:-6px 0 0;font-size:14px;color:var(--muted)}
+.field-row{display:grid;gap:16px}
+.box-options{display:grid;gap:12px}
+.box-option{display:grid!important;grid-template-columns:auto 84px 1fr;gap:14px!important;align-items:center;background:#fff;border:2px solid var(--line);padding:12px;cursor:pointer;font-weight:400!important}
+.box-option:has(input:checked){border-color:var(--pink);box-shadow:0 0 0 1px var(--pink)}
+.box-option input{width:20px;height:20px;accent-color:var(--pink);margin:0}
+.box-option img{width:84px;height:84px;object-fit:cover}
+.box-option strong{font-size:17px}
+.box-price{font-weight:700;color:var(--pink);margin-left:6px}
+.box-option small{display:block;color:var(--muted);font-size:14px;margin-top:4px;line-height:1.4}
+.chips{display:flex;flex-wrap:wrap;gap:8px}
+.chips[hidden]{display:none}
+.chips button{font:600 13px/1.3 var(--sans);background:#fff;border:1px solid var(--ink);border-radius:999px;padding:8px 12px;cursor:pointer;text-align:left}
+.chips button:hover{border-color:var(--pink);color:var(--pink)}
+.summary{background:#fff;border:2px solid var(--ink);padding:24px;display:grid;gap:14px}
+.summary h2{font-size:24px;margin:0}
+.summary dl{margin:0;display:grid;gap:0}
+.summary dl div{display:flex;justify-content:space-between;gap:12px;padding:10px 0;border-bottom:1px solid var(--line);font-size:15px}
+.summary dt{margin:0}.summary dd{margin:0;font-weight:600}
+.summary .total{border-bottom:0;font-size:18px;font-weight:700}
+.summary .btn{width:100%}
+.summary .btn[disabled]{opacity:.7;cursor:progress}
+.summary .ticks{margin:0;gap:6px}
+.summary p{margin:0}
+[data-status]:empty{display:none}
+@media(min-width:800px){
+.holiday-grid{grid-template-columns:.7fr 1.3fr;gap:56px}
+.tiles{grid-template-columns:repeat(4,minmax(0,1fr));gap:20px}
+.split{grid-template-columns:1fr 1fr;gap:64px}
+.field-row{grid-template-columns:1fr 1fr}
+.checkout-grid{grid-template-columns:minmax(0,1fr) 360px;gap:56px}
+.summary{position:sticky;top:24px}
+}
+@media(max-width:640px){
+.site-header .wrap{padding-top:14px;padding-bottom:14px}
+.site-header nav{gap:2px 10px}
+.site-header nav a{font-size:12px;padding:10px 2px;min-height:40px}
+.site-header nav a[href="/send/"]{padding:10px 14px}
+.announce p{font-size:11px;padding:9px 0}
+.hide-s{display:none}
+.hero h1{font-size:34px}
+.cta-row .btn{flex:1 1 auto}
+}
+"""
+
 JS = """(function(){
   // Prefill the package on /order/?package=...
   var sel=document.getElementById('package');
@@ -1352,17 +1591,74 @@ AddOutputFilterByType DEFLATE text/html text/css application/javascript text/pla
 </IfModule>
 """
 
+JS += r"""
+/* Consumer checkout on /send/: save the details to the order inbox, then hand off to Stripe. */
+(function(){
+  "use strict";
+  var f=document.querySelector("form[data-checkout]");if(!f)return;
+  var links={},prices={},ideas={};
+  try{links=JSON.parse(f.dataset.links);prices=JSON.parse(f.dataset.prices);ideas=JSON.parse(f.dataset.ideas||"{}");}catch(e){}
+  var q=new URLSearchParams(location.search),el=function(n){return f.elements.namedItem(n);};
+  function box(){var r=f.querySelector('input[name="box"]:checked');return r?r.value:"single-gift";}
+  // Prefill from links: ?box= (or legacy ?package=), ?occasion=, ?message=
+  var want=q.get("box")||q.get("package");
+  if(want&&prices[want]){var r=f.querySelector('input[name="box"][value="'+want+'"]');if(r)r.checked=true;}
+  var occ=q.get("occasion");if(occ&&el("occasion").querySelector('option[value="'+occ+'"]'))el("occasion").value=occ;
+  var msg=q.get("message");if(msg)el("card_message").value=msg.slice(0,300);
+  // Earliest date: two days out.
+  var d=new Date();d.setDate(d.getDate()+2);
+  el("delivery_date").min=d.getFullYear()+"-"+String(d.getMonth()+1).padStart(2,"0")+"-"+String(d.getDate()).padStart(2,"0");
+  // Order reference shared by the inbox email and the Stripe payment.
+  var ref="TC-"+Date.now().toString(36).toUpperCase().slice(-5)+Math.random().toString(36).slice(2,5).toUpperCase();
+  el("order_ref").value=ref;
+  var count=f.querySelector("[data-count]"),chips=f.querySelector("[data-ideas]");
+  function render(){
+    var p=prices[box()];
+    if(p){f.querySelector("[data-sum-name]").textContent=p.name;f.querySelector("[data-sum-price]").textContent="$"+p.price;f.querySelector("[data-sum-total]").textContent="$"+p.price;}
+    count.textContent=el("card_message").value.length;
+    var list=ideas[el("occasion").value]||[];
+    chips.innerHTML="";chips.hidden=!list.length;
+    list.forEach(function(t){var b=document.createElement("button");b.type="button";b.textContent=t;
+      b.addEventListener("click",function(){el("card_message").value=t;render();el("card_message").focus();});chips.appendChild(b);});
+  }
+  f.addEventListener("input",render);f.addEventListener("change",render);render();
+  var started=false;
+  f.addEventListener("focusin",function(){if(!started&&window.posthog){started=true;posthog.capture("checkout_started",{package:box()});}});
+  var pc=el("recipient_postal");
+  pc.addEventListener("blur",function(){var v=pc.value.replace(/\s+/g,"").toUpperCase();if(v.length===6)pc.value=v.slice(0,3)+" "+v.slice(3);});
+  f.addEventListener("submit",function(ev){
+    var link=links[box()];if(!link)return; // no payment link: plain submit, we email one
+    ev.preventDefault();
+    if(el("_honey").value)return;
+    var btn=f.querySelector("[data-submit]"),status=f.querySelector("[data-status]");
+    btn.disabled=true;btn.textContent="Saving your order…";
+    var email=el("email").value.trim();
+    var pay=link+(link.indexOf("?")<0?"?":"&")+"prefilled_email="+encodeURIComponent(email)+"&client_reference_id="+encodeURIComponent(ref);
+    el("_subject").value="New cookie order "+ref+" ("+prices[box()].name+", paying on Stripe)";
+    if(window.posthog)posthog.capture("checkout_submitted",{package:box(),occasion:el("occasion").value||null});
+    var data=new FormData(f);data.delete("_next");data.delete("_honey");
+    var done=false,go=function(){if(done)return;done=true;status.textContent="Taking you to secure payment…";location.href=pay;};
+    var fallback=function(){if(done)return;done=true;el("_next").value=pay;f.submit();};
+    var timer=setTimeout(fallback,12000);
+    fetch(f.dataset.ajax,{method:"POST",body:data,headers:{Accept:"application/json"}})
+      .then(function(r){return r.json();})
+      .then(function(j){clearTimeout(timer);if(j&&(j.success===true||j.success==="true"))go();else fallback();})
+      .catch(function(){clearTimeout(timer);fallback();});
+  });
+})();
+"""
+
 def llms_txt():
     lines = ["# Toronto Cookies", "",
              "> Cookie gifts delivered in Toronto. Pick a box, add a note. Baked fresh by a licensed Toronto bakery.", "",
              "Key facts:",
-             "- Single holiday cookie gift box delivered in Toronto: $59 CAD",
-             "- Office holiday cookie tray (24-30 cookies): $129 CAD",
-             "- Client Gift Pack, 10 boxes to 10 Toronto addresses with cards: $590 CAD",
-             "- Custom logo cookies: bakery quote + 20% concierge fee, minimum $79 CAD",
+             "- Gift box: 6 bakery-fresh cookies, gift box, printed card, delivered to one City of Toronto address: $59 CAD",
+             "- Sharing box: 24-30 cookies with a card, delivered to one Toronto address: $129 CAD",
+             "- Buy online at https://torontocookies.ca/send/ (card payment via Stripe); date confirmed within one business day or full refund",
+             "- Occasions: holidays, birthdays, thank-you, get well, congratulations, sympathy, family in Toronto, just because",
+             "- For business: 10 boxes to 10 Toronto addresses $590; custom logo cookies bakery quote + 20% (min $79)",
              "- City of Toronto delivery included; rest of GTA quoted",
-             f"- 2026 holiday deadline: order by {CONFIG['ORDER_BY']} for delivery by {CONFIG['DELIVER_BY']}",
-             "- Payment by card via Stripe after the order is confirmed; nothing is ordered before payment", "",
+             f"- 2026 holiday deadline: order by {CONFIG['ORDER_BY']} for delivery by {CONFIG['DELIVER_BY']}", "",
              "## Pages",
              f"- [Corporate cookie gifts Toronto]({BASE}/corporate-cookie-gifts-toronto/): packages, prices, uses",
              ] + [f"- [{p['name']}]({BASE}/{p['slug']}/): {p['short']}" for p in PACKAGES] + [
@@ -1374,7 +1670,8 @@ def llms_txt():
              f"- [Birthday cookies Toronto]({BASE}/birthday-cookies-toronto/)",
              f"- [Sympathy cookies Toronto]({BASE}/sympathy-cookies-toronto/)",
              f"- [Congratulations cookies Toronto]({BASE}/congratulations-cookies-toronto/)",
-             f"- [Order or request a quote]({BASE}/order/)", "",
+             f"- [Send cookies (checkout)]({BASE}/send/)",
+             f"- [Lists and business quotes]({BASE}/order/)", "",
              f"Contact: {CONFIG['ORDER_EMAIL']}", ""]
     return "\n".join(lines)
 
