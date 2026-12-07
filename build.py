@@ -157,6 +157,71 @@ CARD_IDEAS = {
     "just-because": ["Saw these and thought of you.", "No reason. Just hope your week gets better.", "You've been on my mind. Enjoy!"],
 }
 
+ICONS = {
+ "heart": '<path d="M12 20s-7-4.4-7-10a4 4 0 0 1 7-2.6A4 4 0 0 1 19 10c0 5.6-7 10-7 10z"/>',
+ "star": '<path d="M12 3l2.7 5.6 6.1.9-4.4 4.3 1 6.1L12 17l-5.4 2.9 1-6.1L3.2 9.5l6.1-.9z"/>',
+ "sparkle": '<path d="M12 3c.6 4.4 2.6 6.4 7 7-4.4.6-6.4 2.6-7 7-.6-4.4-2.6-6.4-7-7 4.4-.6 6.4-2.6 7-7z"/><path d="M19 16v4M17 18h4"/>',
+ "house": '<path d="M4 11l8-7 8 7"/><path d="M6 9.5V20h12V9.5"/><path d="M10 20v-5h4v5"/>',
+ "utensils": '<path d="M7 3v8M5 3v5a2 2 0 0 0 4 0V3M7 11v10"/><path d="M17 21V3c-2 1.5-3 4-3 7v3h3"/>',
+ "moon": '<path d="M20 14.5A8 8 0 1 1 9.5 4a6.5 6.5 0 0 0 10.5 10.5z"/>',
+ "cookie": '<circle cx="12" cy="12" r="9"/><circle cx="9" cy="9" r="1"/><circle cx="15" cy="10" r="1"/><circle cx="10" cy="15" r="1"/><circle cx="15.5" cy="15" r="1"/>',
+ "sun": '<circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M2 12h2M20 12h2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/>',
+ "cake": '<path d="M4 21h16"/><path d="M5 21v-7a2 2 0 0 1 2-2h10a2 2 0 0 1 2 2v7"/><path d="M5 16c1.2 1 2.3 1 3.5 0s2.3-1 3.5 0 2.3 1 3.5 0 2.3-1 3.5 0"/><path d="M12 12V8"/><path d="M12 4.5c.8.8.8 1.7 0 2.5-.8-.8-.8-1.7 0-2.5z"/>',
+ "balloon": '<path d="M12 3a5.5 5.5 0 0 0-5.5 5.5c0 3.6 3 6.5 5.5 6.5s5.5-2.9 5.5-6.5A5.5 5.5 0 0 0 12 3z"/><path d="M11 15l1 1.5 1-1.5"/><path d="M12 16.5c-1.5 1.5 1 2.5 0 4.5"/>',
+ "gift": '<rect x="3.5" y="8" width="17" height="4" rx="1"/><path d="M5 12v8h14v-8M12 8v12"/><path d="M12 8C10.5 4.5 7 4.5 7 6.5S10 8 12 8zM12 8c1.5-3.5 5-3.5 5-1.5S14 8 12 8z"/>',
+ "leaf": '<path d="M5 19c0-8 5-14 15-14 0 10-6 15-14 15"/><path d="M5 19l7-7"/>',
+ "mug": '<path d="M5 8h11v8a4 4 0 0 1-4 4H9a4 4 0 0 1-4-4z"/><path d="M16 10h1.5a2.5 2.5 0 0 1 0 5H16"/><path d="M9 3c-.6 1 .6 2 0 3M12.5 3c-.6 1 .6 2 0 3"/>',
+ "flower": '<path d="M12 21v-9"/><path d="M7 4c0 4.5 2.2 8 5 8s5-3.5 5-8l-2.5 2.2L12 3 9.5 6.2z"/><path d="M12 18c-2-2.2-4.2-2.5-5.5-2 1.2 2 3.5 2.6 5.5 2zM12 16c2-2.2 4.2-2.5 5.5-2-1.2 2-3.5 2.6-5.5 2z"/>',
+ "briefcase": '<rect x="3" y="7" width="18" height="13" rx="2"/><path d="M9 7V5a1 1 0 0 1 1-1h4a1 1 0 0 1 1 1v2"/><path d="M3 12h18"/>',
+ "key": '<circle cx="8" cy="15" r="4"/><path d="M11 12l8-8M16 7l2 2M14 9l1.5 1.5"/>',
+ "confetti": '<path d="M4 20l4.5-11 6.5 6.5z"/><path d="M14 4c0 1.5 1 2 2 2M19 9c-1 0-2 .5-2 2M20 4l-3 3M11 3v2M21 13h-2"/>',
+ "snowflake": '<path d="M12 2v20M3.3 7l17.4 10M3.3 17L20.7 7"/><path d="M9.5 3.5L12 6l2.5-2.5M9.5 20.5L12 18l2.5 2.5"/>',
+ "tree": '<path d="M12 3l5 6h-3l4 5h-3.5L19 18H5l3.5-4H5l4-5H6z"/><path d="M12 18v3"/>',
+ "trophy": '<path d="M8 4h8v5a4 4 0 0 1-8 0z"/><path d="M8 6H5a3 3 0 0 0 3 4M16 6h3a3 3 0 0 1-3 4"/><path d="M12 13v4M8.5 20h7M10 17h4v3h-4z"/>',
+ "plane": '<path d="M21 4L3 11l6 2.5L11.5 20 21 4z"/><path d="M9 13.5L21 4"/>',
+ "phone": '<rect x="7" y="2.5" width="10" height="19" rx="2"/><path d="M11 18.5h2"/>',
+}
+def icon(name, cls="icon"):
+    return ('<svg class="%s" viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" '
+            'stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false">%s</svg>'
+            % (cls, ICONS[name]))
+
+# Icon for each card idea on the occasion pages (names from ICONS).
+IDEA_ICONS = {
+    "Thank you for everything this year. You made a difference.": "star",
+    "Thanks for keeping an eye on the place while we were away.": "house",
+    "Dinner was wonderful. Thank you for having us.": "utensils",
+    "You went above and beyond. Thank you.": "sparkle",
+    "Thinking of you. No need to reply.": "heart",
+    "Rest up. These are for whenever you feel like it.": "moon",
+    "Sending a hug in cookie form.": "cookie",
+    "We're covering everything here. Just get better.": "sun",
+    "Happy birthday! Wish I could be there to eat these with you.": "cake",
+    "Another trip around the sun. Treat yourself.": "sun",
+    "Happy birthday from all of us. Don't share unless you want to.": "balloon",
+    "Hope today is full of good things, starting with these.": "gift",
+    "We are thinking of you and your family.": "leaf",
+    "With love and sympathy. No need to write back.": "heart",
+    "Something small for a hard week.": "mug",
+    "Holding you close in our thoughts.": "flower",
+    "Congratulations on the new role. So well deserved!": "briefcase",
+    "Welcome home! Here's to many happy years in the new place.": "key",
+    "Congratulations to all three of you. Enjoy every minute.": "star",
+    "You did it! So proud of you.": "confetti",
+    "Warm wishes for the holidays!": "snowflake",
+    "Happy holidays from our home to yours.": "house",
+    "Merry Christmas! Save me one.": "tree",
+    "Thinking of you this season. Enjoy!": "star",
+    "Saw these and thought of you.": "cookie",
+    "No reason. Just hope your week gets better.": "sun",
+    "You've been on my mind. Enjoy!": "heart",
+    "For finishing the big thing. Proud of you.": "trophy",
+    "Wish I were at the table. These will have to do!": "utensils",
+    "From far away, with love.": "plane",
+    "Miss you. Call you Sunday.": "phone",
+    "A little taste of home, from me.": "house",
+}
+
 # The two boxes a person can buy online at /send/.
 SHOP_BOXES = ("single-gift", "office-tray")
 
@@ -294,7 +359,7 @@ def page(path, title, desc, body, schema_nodes, h_crumbs=None, preload=None, ble
 <meta name="twitter:card" content="summary">
 <link rel="icon" href="{assets}logo.png" type="image/png">
 {preload_tag}
-<link rel="stylesheet" href="{assets}site.css?v=15">
+<link rel="stylesheet" href="{assets}site.css?v=17">
 <script type="application/ld+json">
 {ld}
 </script>
@@ -526,7 +591,7 @@ def consumer_pages():
         key, img, alt = occ[2], occ[3], occ[4]
         buy = send_url("single-gift", key)
         items = "".join(
-            f'<li><a href="{buy}&amp;message={urllib.parse.quote(line)}" data-track="idea_clicked" data-package="single-gift"><span class="idea-text">{e(line)}</span><span class="idea-cta">Use this card →</span></a></li>'
+            f'<li><a href="{buy}&amp;message={urllib.parse.quote(line)}" data-track="idea_clicked" data-package="single-gift"><span class="idea-icon">{icon(IDEA_ICONS.get(line, "heart"))}</span><span class="idea-text">{e(line)}</span><span class="idea-cta">Use this card →</span></a></li>'
             for line in ideas)
         path = "/" + slug + "/"
         body = f"""<p class="crumbs"><a href="/">Home</a> › <a href="/#occasions">Occasions</a> › {e(name)}</p>
@@ -1336,15 +1401,18 @@ CSS += r"""
 .card-ctas{display:flex;flex-wrap:wrap;align-items:center;gap:12px 20px;margin-top:auto!important}
 .grid-boxes .card .card-ctas .btn{margin-top:0}
 .ideas{list-style:none;padding:0;margin:8px 0 0;display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,230px),1fr));gap:20px}
-.ideas a{position:relative;display:flex;flex-direction:column;justify-content:space-between;gap:20px;height:100%;min-height:210px;background:#fff;padding:30px 26px 22px;text-decoration:none;color:var(--ink);box-shadow:0 1px 2px rgba(22,22,22,.06),0 10px 28px rgba(22,22,22,.07);transition:transform .2s,box-shadow .2s}
+.ideas a{position:relative;display:flex;flex-direction:column;justify-content:flex-start;gap:0;height:100%;min-height:210px;background:#fff;padding:30px 26px 22px;text-decoration:none;color:var(--ink);box-shadow:0 1px 2px rgba(22,22,22,.06),0 10px 28px rgba(22,22,22,.07);transition:transform .2s,box-shadow .2s}
 .ideas a::before{content:"";position:absolute;inset:9px;border:1px solid var(--line);pointer-events:none}
 .ideas a::after{content:"";position:absolute;top:0;left:26px;width:36px;height:4px;background:var(--pink)}
 .ideas li:nth-child(odd) a:hover{transform:translateY(-4px) rotate(-1deg)}
 .ideas li:nth-child(even) a:hover{transform:translateY(-4px) rotate(1deg)}
 .ideas a:hover{box-shadow:0 2px 4px rgba(22,22,22,.08),0 18px 40px rgba(22,22,22,.12)}
 .idea-text{font-size:19px;font-weight:600;line-height:1.35;letter-spacing:-.01em}
-.idea-text::before{content:"\201C";display:block;font-size:44px;line-height:.6;color:var(--pink);margin-bottom:10px}
-.idea-cta{font-size:12px;font-weight:700;letter-spacing:.1em;text-transform:uppercase;color:var(--pink)}
+.idea-icon{display:inline-flex;align-items:center;justify-content:center;width:52px;height:52px;border-radius:50%;background:#fde7ee;color:var(--pink);margin-bottom:16px;transition:transform .25s,background .25s,color .25s}
+.idea-icon svg{width:28px;height:28px}
+.ideas a:hover .idea-icon{background:var(--pink);color:#fff;transform:rotate(-8deg) scale(1.06)}
+.idea-text{display:block}
+.idea-cta{margin-top:auto;padding-top:22px;font-size:12px;font-weight:700;letter-spacing:.1em;text-transform:uppercase;color:var(--pink)}
 .ideas a:hover .idea-cta{text-decoration:underline;text-underline-offset:4px}
 .product-intro .ticks{margin-top:4px}
 .product-intro .buy .btn-ghost{min-height:52px}

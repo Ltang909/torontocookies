@@ -161,15 +161,18 @@ details p{margin:0;padding:0 24px 20px;max-width:none}
 .card-ctas{display:flex;flex-wrap:wrap;align-items:center;gap:12px 20px;margin-top:auto!important}
 .grid-boxes .card .card-ctas .btn{margin-top:0}
 .ideas{list-style:none;padding:0;margin:8px 0 0;display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,230px),1fr));gap:20px}
-.ideas a{position:relative;display:flex;flex-direction:column;justify-content:space-between;gap:20px;height:100%;min-height:210px;background:#fff;padding:30px 26px 22px;text-decoration:none;color:var(--ink);box-shadow:0 1px 2px rgba(22,22,22,.06),0 10px 28px rgba(22,22,22,.07);transition:transform .2s,box-shadow .2s}
+.ideas a{position:relative;display:flex;flex-direction:column;justify-content:flex-start;gap:0;height:100%;min-height:210px;background:#fff;padding:30px 26px 22px;text-decoration:none;color:var(--ink);box-shadow:0 1px 2px rgba(22,22,22,.06),0 10px 28px rgba(22,22,22,.07);transition:transform .2s,box-shadow .2s}
 .ideas a::before{content:"";position:absolute;inset:9px;border:1px solid var(--line);pointer-events:none}
 .ideas a::after{content:"";position:absolute;top:0;left:26px;width:36px;height:4px;background:var(--pink)}
 .ideas li:nth-child(odd) a:hover{transform:translateY(-4px) rotate(-1deg)}
 .ideas li:nth-child(even) a:hover{transform:translateY(-4px) rotate(1deg)}
 .ideas a:hover{box-shadow:0 2px 4px rgba(22,22,22,.08),0 18px 40px rgba(22,22,22,.12)}
 .idea-text{font-size:19px;font-weight:600;line-height:1.35;letter-spacing:-.01em}
-.idea-text::before{content:"\201C";display:block;font-size:44px;line-height:.6;color:var(--pink);margin-bottom:10px}
-.idea-cta{font-size:12px;font-weight:700;letter-spacing:.1em;text-transform:uppercase;color:var(--pink)}
+.idea-icon{display:inline-flex;align-items:center;justify-content:center;width:52px;height:52px;border-radius:50%;background:#fde7ee;color:var(--pink);margin-bottom:16px;transition:transform .25s,background .25s,color .25s}
+.idea-icon svg{width:28px;height:28px}
+.ideas a:hover .idea-icon{background:var(--pink);color:#fff;transform:rotate(-8deg) scale(1.06)}
+.idea-text{display:block}
+.idea-cta{margin-top:auto;padding-top:22px;font-size:12px;font-weight:700;letter-spacing:.1em;text-transform:uppercase;color:var(--pink)}
 .ideas a:hover .idea-cta{text-decoration:underline;text-underline-offset:4px}
 .product-intro .ticks{margin-top:4px}
 .product-intro .buy .btn-ghost{min-height:52px}
