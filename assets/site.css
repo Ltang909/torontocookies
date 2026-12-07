@@ -212,6 +212,8 @@ details p{margin:0;padding:0 24px 20px;max-width:none}
 .summary .ticks{margin:0;gap:6px}
 .summary p{margin:0}
 [data-status]:empty{display:none}
+.status-error{background:#fdecef;border-left:4px solid var(--pink);padding:12px 14px!important;color:var(--ink)}
+.status-error .text-link{display:inline-block;margin-top:6px}
 @media(min-width:800px){
 .hero{padding:clamp(64px,7vw,112px) 0}
 .hero-visual img{height:auto;aspect-ratio:1/1;max-height:520px}

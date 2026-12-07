@@ -359,7 +359,7 @@ def page(path, title, desc, body, schema_nodes, h_crumbs=None, preload=None, ble
 <meta name="twitter:card" content="summary">
 <link rel="icon" href="{assets}logo.png" type="image/png">
 {preload_tag}
-<link rel="stylesheet" href="{assets}site.css?v=17">
+<link rel="stylesheet" href="{assets}site.css?v=18">
 <script type="application/ld+json">
 {ld}
 </script>
@@ -407,7 +407,7 @@ def page(path, title, desc, body, schema_nodes, h_crumbs=None, preload=None, ble
 </div>
 <div class="footer-bottom"><p>Prices in CAD · Delivery included anywhere in the City of Toronto · {CONFIG['ORDER_EMAIL']}</p><p>© 2026 Toronto Cookies</p></div>
 </div></footer>
-<script src="{assets}site.js?v=8" defer></script>
+<script src="{assets}site.js?v=9" defer></script>
 </body>
 </html>
 """
@@ -1452,6 +1452,8 @@ CSS += r"""
 .summary .ticks{margin:0;gap:6px}
 .summary p{margin:0}
 [data-status]:empty{display:none}
+.status-error{background:#fdecef;border-left:4px solid var(--pink);padding:12px 14px!important;color:var(--ink)}
+.status-error .text-link{display:inline-block;margin-top:6px}
 @media(min-width:800px){
 .hero{padding:clamp(64px,7vw,112px) 0}
 .hero-visual img{height:auto;aspect-ratio:1/1;max-height:520px}
@@ -1698,6 +1700,40 @@ AddOutputFilterByType DEFLATE text/html text/css application/javascript text/pla
 """
 
 JS += r"""
+/* Order inbox (FormSubmit) helpers: save in the background; if it fails, keep the buyer on our page. */
+function inboxOf(f){return decodeURIComponent((f.getAttribute("action")||"").split("/").pop());}
+function saveOrder(f,data,ok,fail){
+  var url=f.dataset.ajax||f.getAttribute("action").replace("formsubmit.co/","formsubmit.co/ajax/");
+  var done=false,finish=function(good){if(done)return;done=true;clearTimeout(t);(good?ok:fail)();};
+  var t=setTimeout(function(){finish(false);},12000);
+  fetch(url,{method:"POST",body:data,headers:{Accept:"application/json"}})
+    .then(function(r){return r.json();})
+    .then(function(j){finish(!!(j&&(j.success===true||j.success==="true")));})
+    .catch(function(){finish(false);});
+}
+function showFailure(status,f,subject,extra){
+  var lines=[];new FormData(f).forEach(function(v,k){v=String(v).trim();if(k.charAt(0)!=="_"&&k!=="box"&&v)lines.push(k.replace(/_/g," ")+": "+v);});
+  var box=f.querySelector('input[name="box"]:checked');if(box)lines.unshift("box: "+box.value);
+  var mail="mailto:"+inboxOf(f)+"?subject="+encodeURIComponent(subject)+"&body="+encodeURIComponent(lines.join("\n"));
+  status.innerHTML="";
+  var p=document.createElement("span");p.textContent="We couldn't save your order just now: our order inbox isn't responding. "+(extra?extra+" ":"")+"Try again in a minute, or email it to us and we'll reply within one business day. ";
+  var a=document.createElement("a");a.href=mail;a.textContent="Email us this order";a.className="text-link";
+  status.appendChild(p);status.appendChild(a);status.classList.add("status-error");
+  if(window.posthog)posthog.capture("order_save_failed",{form:f.id||f.getAttribute("data-track-form")});
+}
+/* Business list / quote form on /order/ */
+(function(){
+  var f=document.querySelector("form.order[data-track-form]");if(!f||!window.fetch)return;
+  var btn=f.querySelector('button[type="submit"]'),status=document.createElement("p");
+  status.className="small";status.setAttribute("role","status");status.setAttribute("aria-live","polite");btn.insertAdjacentElement("afterend",status);
+  f.addEventListener("submit",function(ev){
+    ev.preventDefault();if(f.elements.namedItem("_honey").value)return;
+    btn.disabled=true;btn.textContent="Sending…";status.textContent="";status.classList.remove("status-error");
+    var data=new FormData(f);data.delete("_next");data.delete("_honey");
+    saveOrder(f,data,function(){location.href="/thanks/";},function(){btn.disabled=false;btn.textContent="Try again";showFailure(status,f,"Cookie list or quote request","");});
+  });
+})();
+
 /* Consumer checkout on /send/: save the details to the order inbox, then hand off to Stripe. */
 (function(){
   "use strict";
@@ -1742,14 +1778,11 @@ JS += r"""
     var pay=link+(link.indexOf("?")<0?"?":"&")+"prefilled_email="+encodeURIComponent(email)+"&client_reference_id="+encodeURIComponent(ref);
     el("_subject").value="New cookie order "+ref+" ("+prices[box()].name+", paying on Stripe)";
     if(window.posthog)posthog.capture("checkout_submitted",{package:box(),occasion:el("occasion").value||null});
-    var data=new FormData(f);data.delete("_next");data.delete("_honey");
-    var done=false,go=function(){if(done)return;done=true;status.textContent="Taking you to secure payment…";location.href=pay;};
-    var fallback=function(){if(done)return;done=true;el("_next").value=pay;f.submit();};
-    var timer=setTimeout(fallback,12000);
-    fetch(f.dataset.ajax,{method:"POST",body:data,headers:{Accept:"application/json"}})
-      .then(function(r){return r.json();})
-      .then(function(j){clearTimeout(timer);if(j&&(j.success===true||j.success==="true"))go();else fallback();})
-      .catch(function(){clearTimeout(timer);fallback();});
+    var data=new FormData(f);data.delete("_next");data.delete("_honey");status.classList.remove("status-error");
+    saveOrder(f,data,function(){status.textContent="Taking you to secure payment…";location.href=pay;},function(){
+      btn.disabled=false;btn.textContent="Try again";
+      showFailure(status,f,"Cookie order "+ref,"Nothing has been charged.");
+    });
   });
 })();
 """
