@@ -17,7 +17,7 @@
 <meta name="twitter:card" content="summary">
 <link rel="icon" href="../assets/logo.png" type="image/png">
 <link rel="preload" as="image" href="/assets/welcome-gift-box.webp" fetchpriority="high">
-<link rel="stylesheet" href="../assets/site.css?v=13">
+<link rel="stylesheet" href="../assets/site.css?v=15">
 <script type="application/ld+json">
 {
  "@context": "https://schema.org",
@@ -144,8 +144,8 @@ posthog.register({site:'torontocookies.ca',site_env:(location.hostname.indexOf('
 <h2>From wherever you are</h2>
 <p>Checkout works from anywhere and Stripe takes cards from any country. Add a backup in the delivery notes (a buzzer code, a partner, a neighbour) in case they&#x27;re out. Whole family together for Sunday dinner? The $129 sharing box has 24 to 30 cookies.</p>
 <h2>Card ideas</h2>
-<p>Tap one to start your order with it. You can edit it at checkout.</p>
-<ul class="ideas"><li><a href="/send/?box=single-gift&amp;occasion=family&amp;message=Wish%20I%20were%20at%20the%20table.%20These%20will%20have%20to%20do%21" data-track="idea_clicked" data-package="single-gift">Wish I were at the table. These will have to do!</a></li><li><a href="/send/?box=single-gift&amp;occasion=family&amp;message=From%20far%20away%2C%20with%20love." data-track="idea_clicked" data-package="single-gift">From far away, with love.</a></li><li><a href="/send/?box=single-gift&amp;occasion=family&amp;message=Miss%20you.%20Call%20you%20Sunday." data-track="idea_clicked" data-package="single-gift">Miss you. Call you Sunday.</a></li><li><a href="/send/?box=single-gift&amp;occasion=family&amp;message=A%20little%20taste%20of%20home%2C%20from%20me." data-track="idea_clicked" data-package="single-gift">A little taste of home, from me.</a></li></ul>
+<p>Pick one to start your order with it. You can edit the words at checkout.</p>
+<ul class="ideas"><li><a href="/send/?box=single-gift&amp;occasion=family&amp;message=Wish%20I%20were%20at%20the%20table.%20These%20will%20have%20to%20do%21" data-track="idea_clicked" data-package="single-gift"><span class="idea-text">Wish I were at the table. These will have to do!</span><span class="idea-cta">Use this card →</span></a></li><li><a href="/send/?box=single-gift&amp;occasion=family&amp;message=From%20far%20away%2C%20with%20love." data-track="idea_clicked" data-package="single-gift"><span class="idea-text">From far away, with love.</span><span class="idea-cta">Use this card →</span></a></li><li><a href="/send/?box=single-gift&amp;occasion=family&amp;message=Miss%20you.%20Call%20you%20Sunday." data-track="idea_clicked" data-package="single-gift"><span class="idea-text">Miss you. Call you Sunday.</span><span class="idea-cta">Use this card →</span></a></li><li><a href="/send/?box=single-gift&amp;occasion=family&amp;message=A%20little%20taste%20of%20home%2C%20from%20me." data-track="idea_clicked" data-package="single-gift"><span class="idea-text">A little taste of home, from me.</span><span class="idea-cta">Use this card →</span></a></li></ul>
 <h2>Questions</h2>
 <details><summary>Do I have to live in Toronto to send this?</summary><p>No. You just need their Toronto address. Delivery anywhere in the City of Toronto is included.</p></details>
 <details><summary>What if they&#x27;re not home?</summary><p>Add a backup in the delivery notes: a buzzer code, a concierge, or a neighbour. We don&#x27;t leave the box anywhere you didn&#x27;t name.</p></details>
@@ -155,21 +155,36 @@ posthog.register({site:'torontocookies.ca',site_env:(location.hostname.indexOf('
 <p class="after-list"><a class="btn" href="/send/?box=single-gift&amp;occasion=family" data-track="send_cta_clicked" data-package="single-gift">Send this box · $59</a></p>
 </main>
 <footer class="site-footer"><div class="wrap">
+<div class="footer-grid">
+<div class="footer-about">
 <p class="footer-brand">Toronto Cookies</p>
-<p>Fresh cookies from a Toronto bakery, with your note, delivered to their door. Birthdays, thank-yous, holidays, or just because.</p>
-<nav aria-label="Footer">
-<a href="/send/">Send cookies</a>
-<a href="/holiday-cookie-gift-box-toronto/">Gift box $59</a>
-<a href="/office-cookie-tray-toronto/">Sharing box $129</a>
-<a href="/holiday-cookies-toronto/">Holidays</a><a href="/birthday-cookies-toronto/">Birthdays</a><a href="/thank-you-cookies-toronto/">Thank you</a><a href="/get-well-cookies-toronto/">Get well</a><a href="/congratulations-cookies-toronto/">Congratulations</a><a href="/sympathy-cookies-toronto/">Sympathy</a><a href="/cookies-for-family-in-toronto/">Family in Toronto</a><a href="/just-because-cookies-toronto/">Just because</a>
-<a href="/corporate-cookie-gifts-toronto/">For business</a>
-<a href="/order/">Business quote</a>
-<a href="/guides/holiday-cookie-gift-deadlines-toronto-2026/">2026 order deadlines</a>
-<a href="/custom-cookie-prices-toronto/">Toronto cookie price guide</a>
-<a href="/about/">About</a>
-<a href="/faq/">FAQ</a>
-</nav>
-<p class="fine">Questions: <a href="mailto:orders@torontocookies.ca">orders@torontocookies.ca</a> · Prices in CAD · © 2026 Toronto Cookies</p>
+<p>Fresh cookies from a Toronto bakery, with your note, delivered to their door.</p>
+<p><a class="btn" href="/send/">Send cookies</a></p>
+</div>
+<nav class="footer-col" aria-label="Shop"><p class="footer-h">Shop</p><ul>
+<li><a href="/send/">Send cookies</a></li>
+<li><a href="/holiday-cookie-gift-box-toronto/">Gift box · $59</a></li>
+<li><a href="/office-cookie-tray-toronto/">Sharing box · $129</a></li>
+<li><a href="/holiday-cookies-toronto/">Holiday cookies</a></li>
+</ul></nav>
+<nav class="footer-col" aria-label="Occasions"><p class="footer-h">Occasions</p><ul>
+<li><a href="/birthday-cookies-toronto/">Birthdays</a></li><li><a href="/thank-you-cookies-toronto/">Thank you</a></li><li><a href="/get-well-cookies-toronto/">Get well</a></li><li><a href="/congratulations-cookies-toronto/">Congratulations</a></li><li><a href="/sympathy-cookies-toronto/">Sympathy</a></li><li><a href="/cookies-for-family-in-toronto/">Family in Toronto</a></li><li><a href="/just-because-cookies-toronto/">Just because</a></li>
+</ul></nav>
+<nav class="footer-col" aria-label="For business"><p class="footer-h">For business</p><ul>
+<li><a href="/corporate-cookie-gifts-toronto/">Cookies for business</a></li>
+<li><a href="/client-cookie-gift-pack-toronto/">10 boxes, 10 addresses</a></li>
+<li><a href="/logo-cookies-toronto/">Logo cookies</a></li>
+<li><a href="/order/">Send us your list</a></li>
+</ul></nav>
+<nav class="footer-col" aria-label="Help"><p class="footer-h">Help</p><ul>
+<li><a href="/faq/">FAQ</a></li>
+<li><a href="/about/">About us</a></li>
+<li><a href="/guides/holiday-cookie-gift-deadlines-toronto-2026/">2026 order deadlines</a></li>
+<li><a href="/custom-cookie-prices-toronto/">Toronto cookie prices</a></li>
+<li><a href="mailto:orders@torontocookies.ca" title="orders@torontocookies.ca">Email us</a></li>
+</ul></nav>
+</div>
+<div class="footer-bottom"><p>Prices in CAD · Delivery included anywhere in the City of Toronto · orders@torontocookies.ca</p><p>© 2026 Toronto Cookies</p></div>
 </div></footer>
 <script src="../assets/site.js?v=8" defer></script>
 </body>

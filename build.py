@@ -294,7 +294,7 @@ def page(path, title, desc, body, schema_nodes, h_crumbs=None, preload=None, ble
 <meta name="twitter:card" content="summary">
 <link rel="icon" href="{assets}logo.png" type="image/png">
 {preload_tag}
-<link rel="stylesheet" href="{assets}site.css?v=13">
+<link rel="stylesheet" href="{assets}site.css?v=15">
 <script type="application/ld+json">
 {ld}
 </script>
@@ -311,21 +311,36 @@ def page(path, title, desc, body, schema_nodes, h_crumbs=None, preload=None, ble
 {body}
 </main>
 <footer class="site-footer"><div class="wrap">
+<div class="footer-grid">
+<div class="footer-about">
 <p class="footer-brand">Toronto Cookies</p>
-<p>Fresh cookies from a Toronto bakery, with your note, delivered to their door. Birthdays, thank-yous, holidays, or just because.</p>
-<nav aria-label="Footer">
-<a href="/send/">Send cookies</a>
-<a href="/holiday-cookie-gift-box-toronto/">Gift box $59</a>
-<a href="/office-cookie-tray-toronto/">Sharing box $129</a>
-{"".join(f'<a href="/{o[0]}/">{e(o[1])}</a>' for o in OCCASIONS)}
-<a href="/corporate-cookie-gifts-toronto/">For business</a>
-<a href="/order/">Business quote</a>
-<a href="/guides/holiday-cookie-gift-deadlines-toronto-2026/">2026 order deadlines</a>
-<a href="/custom-cookie-prices-toronto/">Toronto cookie price guide</a>
-<a href="/about/">About</a>
-<a href="/faq/">FAQ</a>
-</nav>
-<p class="fine">Questions: <a href="mailto:{CONFIG['ORDER_EMAIL']}">{CONFIG['ORDER_EMAIL']}</a> · Prices in CAD · © 2026 Toronto Cookies</p>
+<p>Fresh cookies from a Toronto bakery, with your note, delivered to their door.</p>
+<p><a class="btn" href="/send/">Send cookies</a></p>
+</div>
+<nav class="footer-col" aria-label="Shop"><p class="footer-h">Shop</p><ul>
+<li><a href="/send/">Send cookies</a></li>
+<li><a href="/holiday-cookie-gift-box-toronto/">Gift box · $59</a></li>
+<li><a href="/office-cookie-tray-toronto/">Sharing box · $129</a></li>
+<li><a href="/holiday-cookies-toronto/">Holiday cookies</a></li>
+</ul></nav>
+<nav class="footer-col" aria-label="Occasions"><p class="footer-h">Occasions</p><ul>
+{"".join(f'<li><a href="/{o[0]}/">{e(o[1])}</a></li>' for o in OCCASIONS if o[2] != "holidays")}
+</ul></nav>
+<nav class="footer-col" aria-label="For business"><p class="footer-h">For business</p><ul>
+<li><a href="/corporate-cookie-gifts-toronto/">Cookies for business</a></li>
+<li><a href="/client-cookie-gift-pack-toronto/">10 boxes, 10 addresses</a></li>
+<li><a href="/logo-cookies-toronto/">Logo cookies</a></li>
+<li><a href="/order/">Send us your list</a></li>
+</ul></nav>
+<nav class="footer-col" aria-label="Help"><p class="footer-h">Help</p><ul>
+<li><a href="/faq/">FAQ</a></li>
+<li><a href="/about/">About us</a></li>
+<li><a href="/guides/holiday-cookie-gift-deadlines-toronto-2026/">2026 order deadlines</a></li>
+<li><a href="/custom-cookie-prices-toronto/">Toronto cookie prices</a></li>
+<li><a href="mailto:{CONFIG['ORDER_EMAIL']}" title="{CONFIG['ORDER_EMAIL']}">Email us</a></li>
+</ul></nav>
+</div>
+<div class="footer-bottom"><p>Prices in CAD · Delivery included anywhere in the City of Toronto · {CONFIG['ORDER_EMAIL']}</p><p>© 2026 Toronto Cookies</p></div>
 </div></footer>
 <script src="{assets}site.js?v=8" defer></script>
 </body>
@@ -511,7 +526,7 @@ def consumer_pages():
         key, img, alt = occ[2], occ[3], occ[4]
         buy = send_url("single-gift", key)
         items = "".join(
-            f'<li><a href="{buy}&amp;message={urllib.parse.quote(line)}" data-track="idea_clicked" data-package="single-gift">{e(line)}</a></li>'
+            f'<li><a href="{buy}&amp;message={urllib.parse.quote(line)}" data-track="idea_clicked" data-package="single-gift"><span class="idea-text">{e(line)}</span><span class="idea-cta">Use this card →</span></a></li>'
             for line in ideas)
         path = "/" + slug + "/"
         body = f"""<p class="crumbs"><a href="/">Home</a> › <a href="/#occasions">Occasions</a> › {e(name)}</p>
@@ -528,7 +543,7 @@ def consumer_pages():
 <h2>{e(h2)}</h2>
 <p>{e(what)}</p>
 <h2>Card ideas</h2>
-<p>Tap one to start your order with it. You can edit it at checkout.</p>
+<p>Pick one to start your order with it. You can edit the words at checkout.</p>
 <ul class="ideas">{items}</ul>
 <h2>Questions</h2>
 {faq_html(faqs)}
@@ -1252,12 +1267,20 @@ details p{margin:0;padding:0 24px 20px;max-width:none}
 .small,.fine{font-size:14px}
 .crumbs{font-size:13px;letter-spacing:.06em;text-transform:uppercase}
 .buy{display:flex;flex-wrap:wrap;gap:10px;margin:18px 0}
-.site-footer{background:#111;color:#fbf6f1;padding:64px 0 40px}
+.site-footer{background:#111;color:#fbf6f1;padding:72px 0 32px}
 .site-footer a{color:#fbf6f1}
-.footer-brand{font-family:var(--sans);font-size:36px;font-weight:700;margin:0 0 8px;letter-spacing:-.03em}
-.site-footer nav{display:flex;flex-wrap:wrap;gap:10px 18px;margin:18px 0}
-.site-footer nav a{font-size:13px;font-weight:600;letter-spacing:.08em;text-transform:uppercase;text-underline-offset:4px}
-.site-footer .fine{color:#fbf6f1}
+.footer-brand{font-family:var(--sans);font-size:32px;font-weight:700;margin:0 0 10px;letter-spacing:-.03em;line-height:1.05}
+.footer-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:40px 24px}
+.footer-about{grid-column:1/-1}
+.footer-about p{margin:0 0 18px;max-width:34ch;color:#d9d0c8}
+.footer-about .footer-brand{color:#fbf6f1}
+.footer-h{font-size:12px;font-weight:700;letter-spacing:.12em;text-transform:uppercase;color:#f3b2c5;margin:0 0 14px}
+.footer-col ul{list-style:none;margin:0;padding:0;display:grid;gap:10px}
+.footer-col a{text-decoration:none;font-size:15px;color:#e9e1d9;overflow-wrap:anywhere}
+.footer-col a:hover{color:#fff;text-decoration:underline;text-underline-offset:4px}
+.footer-bottom{display:flex;flex-wrap:wrap;justify-content:space-between;gap:8px 24px;margin-top:56px;padding-top:20px;border-top:1px solid #333;font-size:13px;color:#a8a097}
+.footer-bottom p{margin:0}
+@media(min-width:900px){.footer-grid{grid-template-columns:1.6fr 1fr 1fr 1fr 1.2fr;gap:40px}.footer-about{grid-column:auto}}
 .order-steps li{margin:8px 0}
 @media(min-width:800px){
 .site-header nav{gap:10px 32px}
@@ -1312,10 +1335,17 @@ CSS += r"""
 .split p{max-width:55ch;font-size:17px}
 .card-ctas{display:flex;flex-wrap:wrap;align-items:center;gap:12px 20px;margin-top:auto!important}
 .grid-boxes .card .card-ctas .btn{margin-top:0}
-.ideas{list-style:none;padding:0;margin:0;display:grid;gap:10px;max-width:760px}
-.ideas a{display:block;background:#fff;border:2px solid var(--ink);padding:14px 18px;text-decoration:none;font-weight:600}
-.ideas a::after{content:" →";color:var(--pink)}
-.ideas a:hover{border-color:var(--pink);color:var(--pink)}
+.ideas{list-style:none;padding:0;margin:8px 0 0;display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,230px),1fr));gap:20px}
+.ideas a{position:relative;display:flex;flex-direction:column;justify-content:space-between;gap:20px;height:100%;min-height:210px;background:#fff;padding:30px 26px 22px;text-decoration:none;color:var(--ink);box-shadow:0 1px 2px rgba(22,22,22,.06),0 10px 28px rgba(22,22,22,.07);transition:transform .2s,box-shadow .2s}
+.ideas a::before{content:"";position:absolute;inset:9px;border:1px solid var(--line);pointer-events:none}
+.ideas a::after{content:"";position:absolute;top:0;left:26px;width:36px;height:4px;background:var(--pink)}
+.ideas li:nth-child(odd) a:hover{transform:translateY(-4px) rotate(-1deg)}
+.ideas li:nth-child(even) a:hover{transform:translateY(-4px) rotate(1deg)}
+.ideas a:hover{box-shadow:0 2px 4px rgba(22,22,22,.08),0 18px 40px rgba(22,22,22,.12)}
+.idea-text{font-size:19px;font-weight:600;line-height:1.35;letter-spacing:-.01em}
+.idea-text::before{content:"\201C";display:block;font-size:44px;line-height:.6;color:var(--pink);margin-bottom:10px}
+.idea-cta{font-size:12px;font-weight:700;letter-spacing:.1em;text-transform:uppercase;color:var(--pink)}
+.ideas a:hover .idea-cta{text-decoration:underline;text-underline-offset:4px}
 .product-intro .ticks{margin-top:4px}
 .product-intro .buy .btn-ghost{min-height:52px}
 /* Checkout */
