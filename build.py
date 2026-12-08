@@ -2236,7 +2236,6 @@ def build():
     write("robots-staging.txt", ROBOTS_STAGING)
     write(".htaccess", HTACCESS)
     write("api/order.php", ORDER_PHP.replace("__ORDER_EMAIL__", CONFIG["ORDER_EMAIL"]))
-    write("api/ping.php", "<?php\n// TEMPORARY diagnostic for the order mailer. Remove before merging to main.\nheader('Content-Type: text/plain');\nheader('X-Robots-Tag: noindex');\necho 'php ' . PHP_VERSION . \"\\n\";\necho 'mbstring ' . (extension_loaded('mbstring') ? 'yes' : 'no') . \"\\n\";\necho 'mail ' . (function_exists('mail') ? 'yes' : 'no') . \"\\n\";\n")
     write("llms.txt", llms_txt())
     paths = ["/" + (r[:-len("index.html")] if r.endswith("index.html") else r) for r in pages
              if r not in ("404.html", "thanks/index.html")]
