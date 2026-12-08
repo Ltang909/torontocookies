@@ -77,15 +77,15 @@
   document.querySelectorAll("[data-occasion-planner]").forEach(init);prefill();
 })();
 
-/* Order inbox (FormSubmit) helpers: save in the background; if it fails, keep the buyer on our page. */
-function inboxOf(f){return decodeURIComponent((f.getAttribute("action")||"").split("/").pop());}
+/* Order inbox (/api/order.php emails orders@): save in the background; if it fails, keep the buyer on our page. */
+function inboxOf(f){return f.dataset.inbox||"";}
 function saveOrder(f,data,ok,fail){
-  var url=f.dataset.ajax||f.getAttribute("action").replace("formsubmit.co/","formsubmit.co/ajax/");
+  var url=f.getAttribute("action");
   var done=false,finish=function(good){if(done)return;done=true;clearTimeout(t);(good?ok:fail)();};
   var t=setTimeout(function(){finish(false);},12000);
   fetch(url,{method:"POST",body:data,headers:{Accept:"application/json"}})
     .then(function(r){return r.json();})
-    .then(function(j){finish(!!(j&&(j.success===true||j.success==="true")));})
+    .then(function(j){finish(!!(j&&j.ok===true));})
     .catch(function(){finish(false);});
 }
 function showFailure(status,f,subject,extra){
@@ -153,7 +153,6 @@ function showFailure(status,f,subject,extra){
     btn.disabled=true;btn.textContent="Saving your order…";
     var email=el("email").value.trim();
     var pay=link+(link.indexOf("?")<0?"?":"&")+"prefilled_email="+encodeURIComponent(email)+"&client_reference_id="+encodeURIComponent(ref);
-    el("_subject").value="New cookie order "+ref+" ("+prices[box()].name+", paying on Stripe)";
     if(window.posthog)posthog.capture("checkout_submitted",{package:box(),occasion:el("occasion").value||null});
     var data=new FormData(f);data.delete("_next");data.delete("_honey");status.classList.remove("status-error");
     saveOrder(f,data,function(){status.textContent="Taking you to secure payment…";location.href=pay;},function(){

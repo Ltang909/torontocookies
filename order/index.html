@@ -105,10 +105,9 @@ posthog.register({site:'torontocookies.ca',site_env:(location.hostname.indexOf('
 <h1>Send us your list</h1>
 <p class="lede">For several recipients, an office, an event, or logo cookies. We reply within one business day with the bakery, delivery date and final price, plus a secure payment link or invoice. <strong>You're not charged until you approve.</strong></p>
 <p class="notice"><strong>Sending one box?</strong> Skip the wait and <a href="/send/">check out here</a> in about two minutes.</p>
-<form class="order" action="https://formsubmit.co/orders@torontocookies.ca" method="POST" data-track-form="quote_submitted">
-<input type="hidden" name="_subject" value="New Toronto Cookies list or quote request">
-<input type="hidden" name="_next" value="https://torontocookies.ca/thanks/">
-<input type="hidden" name="_template" value="table">
+<form class="order" action="/api/order.php" method="POST" data-track-form="quote_submitted" data-inbox="orders@torontocookies.ca">
+<input type="hidden" name="form" value="quote">
+<input type="hidden" name="_next" value="/thanks/">
 <input type="text" name="_honey" class="hp" tabindex="-1" autocomplete="off">
 <label>What are you sending?<select name="package" id="package" required><option value="">Choose one</option><option value="client-gift-pack">Client Gift Pack (10 boxes) ($590)</option><option value="single-gift">The gift box ($59)</option><option value="office-tray">The sharing box ($129)</option><option value="logo-cookies">Custom Logo Cookies (Bakery cost + 20% (from $79))</option><option value="not-sure">Not sure yet, help me choose</option></select></label>
 <label>Your name<input name="name" autocomplete="name" required></label>
@@ -157,6 +156,6 @@ posthog.register({site:'torontocookies.ca',site_env:(location.hostname.indexOf('
 </div>
 <div class="footer-bottom"><p>Prices in CAD · Delivery included anywhere in the City of Toronto · orders@torontocookies.ca</p><p>© 2026 Toronto Cookies</p></div>
 </div></footer>
-<script src="../assets/site.js?v=9" defer></script>
+<script src="../assets/site.js?v=10" defer></script>
 </body>
 </html>

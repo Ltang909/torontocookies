@@ -16,7 +16,7 @@ BASE = "https://torontocookies.ca"
 TODAY = "2026-11-23"
 
 CONFIG = {
-    # Where order/inquiry form submissions go (FormSubmit.co, free, no account).
+    # Where order/inquiry form submissions go (emailed by api/order.php on our own Hostinger hosting).
     # The first submission triggers a one-time activation email to this address.
     "ORDER_EMAIL": "orders@torontocookies.ca",
     # PostHog project "Default project" (593979). Public client token, safe in HTML.
@@ -407,7 +407,7 @@ def page(path, title, desc, body, schema_nodes, h_crumbs=None, preload=None, ble
 </div>
 <div class="footer-bottom"><p>Prices in CAD · Delivery included anywhere in the City of Toronto · {CONFIG['ORDER_EMAIL']}</p><p>© 2026 Toronto Cookies</p></div>
 </div></footer>
-<script src="{assets}site.js?v=9" defer></script>
+<script src="{assets}site.js?v=10" defer></script>
 </body>
 </html>
 """
@@ -793,11 +793,9 @@ def build_pages():
     body = f"""<p class="crumbs"><a href="/">Home</a> › Send cookies</p>
 <h1>Send cookies</h1>
 <p class="lede">Tell us who they're for and what the card should say, then pay on Stripe's secure checkout. Delivery anywhere in the City of Toronto is included.</p>
-<form class="checkout" id="checkout" action="https://formsubmit.co/{CONFIG['ORDER_EMAIL']}" method="POST" data-checkout data-links="{links_json}" data-prices="{prices_json}" data-ideas="{e(json.dumps(CARD_IDEAS))}" data-ajax="https://formsubmit.co/ajax/{CONFIG['ORDER_EMAIL']}">
-<input type="hidden" name="_subject" value="New cookie order (paying on Stripe)">
-<input type="hidden" name="_next" value="{BASE}/thanks/?details=1">
-<input type="hidden" name="_template" value="table">
-<input type="hidden" name="_captcha" value="false">
+<form class="checkout" id="checkout" action="/api/order.php" method="POST" data-checkout data-inbox="{CONFIG['ORDER_EMAIL']}" data-links="{links_json}" data-prices="{prices_json}" data-ideas="{e(json.dumps(CARD_IDEAS))}">
+<input type="hidden" name="form" value="checkout">
+<input type="hidden" name="_next" value="/thanks/?details=1">
 <input type="hidden" name="order_ref" value="">
 <input type="text" name="_honey" class="hp" tabindex="-1" autocomplete="off" aria-hidden="true">
 <div class="checkout-grid">
@@ -862,10 +860,9 @@ def build_pages():
 <h1>Send us your list</h1>
 <p class="lede">For several recipients, an office, an event, or logo cookies. We reply within one business day with the bakery, delivery date and final price, plus a secure payment link or invoice. <strong>You're not charged until you approve.</strong></p>
 <p class="notice"><strong>Sending one box?</strong> Skip the wait and <a href="/send/">check out here</a> in about two minutes.</p>
-<form class="order" action="https://formsubmit.co/{CONFIG['ORDER_EMAIL']}" method="POST" data-track-form="quote_submitted">
-<input type="hidden" name="_subject" value="New Toronto Cookies list or quote request">
-<input type="hidden" name="_next" value="{BASE}/thanks/">
-<input type="hidden" name="_template" value="table">
+<form class="order" action="/api/order.php" method="POST" data-track-form="quote_submitted" data-inbox="{CONFIG['ORDER_EMAIL']}">
+<input type="hidden" name="form" value="quote">
+<input type="hidden" name="_next" value="/thanks/">
 <input type="text" name="_honey" class="hp" tabindex="-1" autocomplete="off">
 <label>What are you sending?<select name="package" id="package" required><option value="">Choose one</option>{opts}<option value="not-sure">Not sure yet, help me choose</option></select></label>
 <label>Your name<input name="name" autocomplete="name" required></label>
@@ -1700,15 +1697,15 @@ AddOutputFilterByType DEFLATE text/html text/css application/javascript text/pla
 """
 
 JS += r"""
-/* Order inbox (FormSubmit) helpers: save in the background; if it fails, keep the buyer on our page. */
-function inboxOf(f){return decodeURIComponent((f.getAttribute("action")||"").split("/").pop());}
+/* Order inbox (/api/order.php emails orders@): save in the background; if it fails, keep the buyer on our page. */
+function inboxOf(f){return f.dataset.inbox||"";}
 function saveOrder(f,data,ok,fail){
-  var url=f.dataset.ajax||f.getAttribute("action").replace("formsubmit.co/","formsubmit.co/ajax/");
+  var url=f.getAttribute("action");
   var done=false,finish=function(good){if(done)return;done=true;clearTimeout(t);(good?ok:fail)();};
   var t=setTimeout(function(){finish(false);},12000);
   fetch(url,{method:"POST",body:data,headers:{Accept:"application/json"}})
     .then(function(r){return r.json();})
-    .then(function(j){finish(!!(j&&(j.success===true||j.success==="true")));})
+    .then(function(j){finish(!!(j&&j.ok===true));})
     .catch(function(){finish(false);});
 }
 function showFailure(status,f,subject,extra){
@@ -1776,7 +1773,6 @@ function showFailure(status,f,subject,extra){
     btn.disabled=true;btn.textContent="Saving your order…";
     var email=el("email").value.trim();
     var pay=link+(link.indexOf("?")<0?"?":"&")+"prefilled_email="+encodeURIComponent(email)+"&client_reference_id="+encodeURIComponent(ref);
-    el("_subject").value="New cookie order "+ref+" ("+prices[box()].name+", paying on Stripe)";
     if(window.posthog)posthog.capture("checkout_submitted",{package:box(),occasion:el("occasion").value||null});
     var data=new FormData(f);data.delete("_next");data.delete("_honey");status.classList.remove("status-error");
     saveOrder(f,data,function(){status.textContent="Taking you to secure payment…";location.href=pay;},function(){
@@ -1785,6 +1781,194 @@ function showFailure(status,f,subject,extra){
     });
   });
 })();
+"""
+
+ORDER_PHP = r"""<?php
+// torontocookies.ca order inbox.
+// The checkout (/send/) and the list/quote form (/order/) post here. We email the order to
+// ORDER_TO from our own domain, then the browser goes on to Stripe (checkout) or /thanks/.
+// Generated by build.py: edit it there, not here.
+declare(strict_types=1);
+
+const ORDER_TO = '__ORDER_EMAIL__';
+const ORDER_FROM = '__ORDER_EMAIL__';
+const ALLOWED_HOSTS = ['torontocookies.ca', 'www.torontocookies.ca', 'staging.torontocookies.ca'];
+const RATE_MAX = 8;          // submissions per visitor...
+const RATE_WINDOW = 600;     // ...per 10 minutes
+const MAX_BYTES = 30000;
+
+header('X-Robots-Tag: noindex');
+header('Cache-Control: no-store');
+
+$WANTS_JSON = stripos($_SERVER['HTTP_ACCEPT'] ?? '', 'application/json') !== false;
+
+function reply(bool $ok, string $message, int $status, string $next = '/thanks/'): void {
+    global $WANTS_JSON;
+    http_response_code($status);
+    if ($WANTS_JSON) {
+        header('Content-Type: application/json; charset=utf-8');
+        echo json_encode(['ok' => $ok, 'message' => $message]);
+    } elseif ($ok) {
+        header('Location: ' . $next, true, 303);
+    } else {
+        header('Content-Type: text/html; charset=utf-8');
+        $to = htmlspecialchars(ORDER_TO);
+        echo '<!doctype html><html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">'
+           . '<title>Your order was not sent</title><body style="font:18px/1.5 system-ui,sans-serif;max-width:560px;margin:60px auto;padding:0 20px">'
+           . '<h1>Your order was not sent</h1><p>' . htmlspecialchars($message) . '</p>'
+           . '<p>Nothing has been charged. Go back to try again, or email <a href="mailto:' . $to . '">' . $to . '</a>.</p></body></html>';
+    }
+    exit;
+}
+
+// One line, no control characters (stops header injection), capped.
+function one_line(string $v, int $max): string {
+    $v = preg_replace('/[\x00-\x1F\x7F]+/u', ' ', $v) ?? '';
+    return mb_substr(trim($v), 0, $max);
+}
+// Multi-line text: keep line breaks, drop other control characters, capped.
+function multi_line(string $v, int $max): string {
+    $v = str_replace(["\r\n", "\r"], "\n", $v);
+    $v = preg_replace('/[\x00-\x09\x0B-\x1F\x7F]+/u', ' ', $v) ?? '';
+    return mb_substr(trim($v), 0, $max);
+}
+
+if (($_SERVER['REQUEST_METHOD'] ?? '') !== 'POST') {
+    header('Allow: POST');
+    reply(false, 'This address only accepts orders from the website.', 405);
+}
+if ((int)($_SERVER['CONTENT_LENGTH'] ?? 0) > MAX_BYTES) {
+    reply(false, 'That order is too long to send. Please shorten the notes.', 413);
+}
+$origin = $_SERVER['HTTP_ORIGIN'] ?? '';
+$originHost = strtolower((string)parse_url($origin, PHP_URL_HOST));
+$selfHost = strtolower((string)preg_replace('/:\d+$/', '', (string)($_SERVER['HTTP_HOST'] ?? '')));
+if ($origin !== '' && $originHost !== $selfHost && !in_array($originHost, ALLOWED_HOSTS, true)) {
+    reply(false, 'Orders can only be sent from torontocookies.ca.', 403);
+}
+
+$next = (string)($_POST['_next'] ?? '/thanks/');
+if (!preg_match('#^/(?!/)[A-Za-z0-9/_\-?=&.]*$#', $next)) { $next = '/thanks/'; }
+
+// Bots fill the hidden field. Tell them it worked and send nothing.
+if (trim((string)($_POST['_honey'] ?? '')) !== '') { reply(true, 'Thanks.', 200, $next); }
+
+// Simple per-visitor rate limit, kept in the server's temp folder.
+$ip = (string)($_SERVER['REMOTE_ADDR'] ?? 'unknown');
+$rateFile = rtrim(sys_get_temp_dir(), '/') . '/tc-orders-' . hash('sha256', 'torontocookies|' . $ip);
+$now = time();
+$hits = [];
+if (is_readable($rateFile)) {
+    $hits = array_values(array_filter((array)json_decode((string)file_get_contents($rateFile), true),
+        fn($t) => is_int($t) && $t > $now - RATE_WINDOW));
+}
+if (count($hits) >= RATE_MAX) {
+    reply(false, 'Too many orders from your connection in the last few minutes. Please wait a little and try again.', 429);
+}
+
+$kind = ($_POST['form'] ?? '') === 'checkout' ? 'checkout' : 'quote';
+$BOXES = ['single-gift' => 'Gift box ($59)', 'office-tray' => 'Sharing box ($129)'];
+
+// [field => [label, max length, required, multi-line]]
+$FIELDS = $kind === 'checkout' ? [
+    'order_ref'         => ['Order reference', 24, false, false],
+    'box'               => ['Box', 24, true, false],
+    'recipient_name'    => ['Recipient', 100, true, false],
+    'recipient_address' => ['Address', 200, true, false],
+    'recipient_postal'  => ['Postal code', 8, true, false],
+    'delivery_date'     => ['Delivery date', 10, true, false],
+    'delivery_notes'    => ['Buzzer / delivery notes', 300, false, true],
+    'recipient_phone'   => ["Recipient's phone", 30, false, false],
+    'occasion'          => ['Occasion', 30, false, false],
+    'card_message'      => ['Card message', 300, true, true],
+    'card_from'         => ['Signed from', 100, true, false],
+    'name'              => ['Buyer', 100, true, false],
+    'email'             => ['Buyer email', 150, true, false],
+    'phone'             => ['Buyer phone', 30, false, false],
+    'dietary'           => ['Dietary', 40, false, false],
+    'notes'             => ['Notes', 1000, false, true],
+] : [
+    'package'       => ['Sending', 40, true, false],
+    'name'          => ['Name', 100, true, false],
+    'company'       => ['Company', 120, false, false],
+    'email'         => ['Email', 150, true, false],
+    'phone'         => ['Phone', 30, false, false],
+    'quantity'      => ['Recipients / quantity', 200, false, false],
+    'delivery_date' => ['Delivery date', 10, false, false],
+    'area'          => ['Delivery area', 40, false, false],
+    'dietary'       => ['Dietary', 40, false, false],
+    'budget'        => ['Budget', 100, false, false],
+    'notes'         => ['Recipients, messages, notes', 6000, false, true],
+];
+
+$data = [];
+foreach ($FIELDS as $key => [$label, $max, $required, $multi]) {
+    $raw = (string)($_POST[$key] ?? '');
+    $val = $multi ? multi_line($raw, $max) : one_line($raw, $max);
+    if ($required && $val === '') { reply(false, "Please fill in: $label.", 422); }
+    $data[$key] = $val;
+}
+if (!filter_var($data['email'], FILTER_VALIDATE_EMAIL)) { reply(false, 'Please check your email address.', 422); }
+if ($data['delivery_date'] !== '' && !preg_match('/^\d{4}-\d{2}-\d{2}$/', $data['delivery_date'])) {
+    reply(false, 'Please pick a delivery date.', 422);
+}
+if ($kind === 'checkout') {
+    if (!isset($BOXES[$data['box']])) { reply(false, 'Please choose a box.', 422); }
+    if (!preg_match('/^[Mm]\d[A-Za-z] ?\d[A-Za-z]\d$/', $data['recipient_postal'])) {
+        reply(false, 'Please use a City of Toronto postal code (it starts with M).', 422);
+    }
+    if (!preg_match('/^TC-[A-Z0-9]{4,12}$/', $data['order_ref'])) { $data['order_ref'] = 'TC-' . strtoupper(bin2hex(random_bytes(3))); }
+    $data['box'] = $BOXES[$data['box']];
+    $pc = strtoupper(str_replace(' ', '', $data['recipient_postal']));
+    $data['recipient_postal'] = substr($pc, 0, 3) . ' ' . substr($pc, 3);
+}
+
+if ($data['delivery_date'] !== '') {
+    $d = DateTime::createFromFormat('!Y-m-d', $data['delivery_date']);
+    if ($d) { $data['delivery_date'] = $d->format('D M j, Y'); }
+}
+
+$staging = stripos((string)($_SERVER['HTTP_HOST'] ?? ''), 'staging.') === 0;
+$subject = ($staging ? '[STAGING] ' : '') . ($kind === 'checkout'
+    ? "New order {$data['order_ref']}: {$data['box']} for {$data['recipient_name']}, {$data['delivery_date']}"
+    : "New list/quote request: {$data['package']} from {$data['name']}");
+$subject = one_line($subject, 180);
+
+$tz = new DateTimeZone('America/Toronto');
+$lines = [];
+$lines[] = $kind === 'checkout'
+    ? "New cookie order. The buyer is now paying on Stripe; match it by the reference below (Stripe: Payments > client reference ID)."
+    : "New list or quote request from the website. Reply with the bakery, date, price and a payment link.";
+$lines[] = '';
+foreach ($FIELDS as $key => [$label, , , $multi]) {
+    if ($data[$key] === '') { continue; }
+    $lines[] = $multi
+        ? $label . ":\n    " . str_replace("\n", "\n    ", $data[$key])
+        : str_pad($label . ':', 26) . $data[$key];
+}
+$lines[] = '';
+$lines[] = 'Received ' . (new DateTime('now', $tz))->format('D M j, Y g:i A T') . ($staging ? ' on STAGING (test)' : '') . '.';
+$body = implode("\n", $lines) . "\n";
+
+$headers = [
+    'From: Toronto Cookies orders <' . ORDER_FROM . '>',
+    'Reply-To: "' . str_replace(['"', '\\', '<', '>'], '', one_line($data['name'], 80)) . '" <' . $data['email'] . '>',
+    'MIME-Version: 1.0',
+    'Content-Type: text/plain; charset=UTF-8',
+    'Content-Transfer-Encoding: 8bit',
+    'X-Mailer: torontocookies.ca order form',
+];
+$encodedSubject = '=?UTF-8?B?' . base64_encode($subject) . '?=';
+
+$sent = @mail(ORDER_TO, $encodedSubject, $body, implode("\r\n", $headers), '-f' . ORDER_FROM);
+if (!$sent) {
+    error_log('torontocookies order mail() failed for ' . ($data['order_ref'] ?? $kind));
+    reply(false, "We couldn't send your order just now.", 502);
+}
+
+$hits[] = $now;
+@file_put_contents($rateFile, json_encode($hits), LOCK_EX);
+reply(true, 'Order received.', 200, $next);
 """
 
 def llms_txt():
@@ -1870,7 +2054,7 @@ jobs:
         uses: lycheeverse/lychee-action@v2
         continue-on-error: true
         with:
-          args: --no-progress --max-retries 2 --timeout 20 --accept 200,201,204,301,302,403,429 --exclude 'formsubmit\.co' --exclude 'posthog\.com' --exclude 'torontocookies\.ca' --exclude-path _legacy-2022 './**/*.html'
+          args: --no-progress --max-retries 2 --timeout 20 --accept 200,201,204,301,302,403,429 --exclude 'posthog\.com' --exclude 'torontocookies\.ca' --exclude-path _legacy-2022 './**/*.html'
           fail: false
 
   lighthouse:
@@ -1969,7 +2153,7 @@ PR_TEMPLATE = """## What changed
 ### Manual
 - [ ] Home, corporate hub, 4 package pages, order, FAQ, guides load on desktop and mobile
 - [ ] Prices match the plan: $59 / $129 / $590 / bakery cost + 20% (min $79)
-- [ ] Order form submits and lands on /thanks/ (FormSubmit activated for the order inbox)
+- [ ] Checkout email arrives in the order inbox and the buyer lands on Stripe; list form email arrives and lands on /thanks/
 - [ ] Pay buttons: Stripe links only where approved; otherwise "Request this package" goes to /order/
 - [ ] Staging only: response has `X-Robots-Tag: noindex, nofollow` and `/robots.txt` is `Disallow: /`
 - [ ] Production robots.txt allows crawlers and lists the sitemap
@@ -1990,7 +2174,7 @@ Static site for **Toronto Cookies**, a corporate and holiday cookie gifting conc
 * `python3 build.py --check` runs the same structure checks as CI.
 * Branches: work on `staging` (deploys to staging.torontocookies.ca, noindex). Open a PR to `main`; merging deploys production via Hostinger Git auto-deploy.
 * Stripe: set `STRIPE_LINKS` in `build.py` once payment links are approved. Empty = buttons go to the order form.
-* Form: FormSubmit.co posts to `CONFIG["ORDER_EMAIL"]` (first submission needs a one-time activation click).
+* Forms: `/send/` and `/order/` post to `api/order.php` (generated by build.py), which emails `CONFIG["ORDER_EMAIL"]` with PHP `mail()` on Hostinger. Staging emails are tagged `[STAGING]`.
 * Analytics: PostHog project 593979, events `package_cta_clicked`, `pay_link_clicked`, `quote_submitted`, `quote_thanks_viewed`; property `site_env` = production|staging.
 * `_legacy-2022/` is the backup of the 2022 page (blocked from the web by `.htaccess`).
 * Photo and type credits are in `CREDITS.md`, also blocked by the markdown rule.
@@ -2048,6 +2232,7 @@ def build():
     write("robots.txt", ROBOTS)
     write("robots-staging.txt", ROBOTS_STAGING)
     write(".htaccess", HTACCESS)
+    write("api/order.php", ORDER_PHP.replace("__ORDER_EMAIL__", CONFIG["ORDER_EMAIL"]))
     write("llms.txt", llms_txt())
     paths = ["/" + (r[:-len("index.html")] if r.endswith("index.html") else r) for r in pages
              if r not in ("404.html", "thanks/index.html")]
@@ -2065,7 +2250,7 @@ def build():
 def check():
     errors = []
     req = ["index.html", "404.html", ".htaccess", "robots.txt", "robots-staging.txt", "sitemap.xml", "llms.txt",
-           "CREDITS.md", "assets/site.css", "assets/site.js", "assets/logo.png",
+           "CREDITS.md", "api/order.php", "assets/site.css", "assets/site.js", "assets/logo.png",
            "assets/hero.webp", "assets/hero-800.webp", "assets/gift-box.webp", "assets/office-tray.webp", "assets/client-gifts.webp", "assets/gourmet-gift-box.webp", "assets/assorted-cookie-tray.webp", "assets/ribbon-gift-boxes.webp", "assets/printed-logo-cookies.webp", "assets/decorated-cookie-designs.webp", "assets/welcome-gift-box.webp", "assets/realtor-house-key.webp", "assets/christmas-cookie-box.webp", "assets/wrapped-event-cookies.webp", "assets/thank-you-cookie-box.webp", "assets/bakery-assortment.webp", "assets/cookie-gift-tin.webp",
            "assets/fonts/poppins-400.woff2", "assets/fonts/poppins-600.woff2", "assets/fonts/poppins-700.woff2",
            "_legacy-2022/index.html", "_legacy-2022/assets/torontocookies.jpg"]

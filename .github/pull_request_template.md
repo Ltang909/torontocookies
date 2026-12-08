@@ -11,7 +11,7 @@
 ### Manual
 - [ ] Home, corporate hub, 4 package pages, order, FAQ, guides load on desktop and mobile
 - [ ] Prices match the plan: $59 / $129 / $590 / bakery cost + 20% (min $79)
-- [ ] Order form submits and lands on /thanks/ (FormSubmit activated for the order inbox)
+- [ ] Checkout email arrives in the order inbox and the buyer lands on Stripe; list form email arrives and lands on /thanks/
 - [ ] Pay buttons: Stripe links only where approved; otherwise "Request this package" goes to /order/
 - [ ] Staging only: response has `X-Robots-Tag: noindex, nofollow` and `/robots.txt` is `Disallow: /`
 - [ ] Production robots.txt allows crawlers and lists the sitemap
