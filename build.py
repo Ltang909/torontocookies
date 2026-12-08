@@ -1653,9 +1653,14 @@ RewriteEngine On
 RewriteRule ^(\.git|\.github|_legacy-2022)(/|$) - [F,L,NC]
 RewriteRule ^(build\.py|README\.md|.*\.md)$ - [F,L,NC]
 
-# The staging subdomain's folder may sit inside public_html: hide it on the production host
+# The staging subdomain's folder sits inside public_html: hide it on the production host.
+# The staging folder carries its own copy of this file, and the server applies that copy (not this one)
+# to /staging/..., so the second rule is the one that matters there. It is a no-op at the site root.
 RewriteCond %{HTTP_HOST} !^staging\. [NC]
 RewriteRule ^staging(/|$) - [R=404,L,NC]
+RewriteCond %{HTTP_HOST} !^staging\. [NC]
+RewriteCond %{REQUEST_URI} ^/staging(/|$) [NC]
+RewriteRule ^ - [R=404,L]
 
 # Staging subdomain gets its own robots.txt (Disallow everything)
 RewriteCond %{HTTP_HOST} ^staging\. [NC]
@@ -1676,8 +1681,8 @@ Header always set X-Content-Type-Options "nosniff"
 Header always set Referrer-Policy "strict-origin-when-cross-origin"
 Header always set X-Frame-Options "SAMEORIGIN"
 Header always set Permissions-Policy "camera=(), microphone=(), geolocation=()"
-# Staging must never be indexed
-<If "%{HTTP_HOST} =~ /^staging\./i">
+# Staging must never be indexed, by subdomain or by path
+<If "%{HTTP_HOST} =~ /^staging\./i || %{REQUEST_URI} =~ m#^/staging(/|$)#i">
 Header always set X-Robots-Tag "noindex, nofollow"
 </If>
 <FilesMatch "^robots-staging\.txt$">
