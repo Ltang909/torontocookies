@@ -76,3 +76,88 @@
   }
   document.querySelectorAll("[data-occasion-planner]").forEach(init);prefill();
 })();
+
+/* Order inbox (/api/order.php emails orders@): save in the background; if it fails, keep the buyer on our page. */
+function inboxOf(f){return f.dataset.inbox||"";}
+function saveOrder(f,data,ok,fail){
+  var url=f.getAttribute("action");
+  var done=false,finish=function(good){if(done)return;done=true;clearTimeout(t);(good?ok:fail)();};
+  var t=setTimeout(function(){finish(false);},12000);
+  fetch(url,{method:"POST",body:data,headers:{Accept:"application/json"}})
+    .then(function(r){return r.json();})
+    .then(function(j){finish(!!(j&&j.ok===true));})
+    .catch(function(){finish(false);});
+}
+function showFailure(status,f,subject,extra){
+  var lines=[];new FormData(f).forEach(function(v,k){v=String(v).trim();if(k.charAt(0)!=="_"&&k!=="box"&&v)lines.push(k.replace(/_/g," ")+": "+v);});
+  var box=f.querySelector('input[name="box"]:checked');if(box)lines.unshift("box: "+box.value);
+  var mail="mailto:"+inboxOf(f)+"?subject="+encodeURIComponent(subject)+"&body="+encodeURIComponent(lines.join("\n"));
+  status.innerHTML="";
+  var p=document.createElement("span");p.textContent="We couldn't save your order just now: our order inbox isn't responding. "+(extra?extra+" ":"")+"Try again in a minute, or email it to us and we'll reply within one business day. ";
+  var a=document.createElement("a");a.href=mail;a.textContent="Email us this order";a.className="text-link";
+  status.appendChild(p);status.appendChild(a);status.classList.add("status-error");
+  if(window.posthog)posthog.capture("order_save_failed",{form:f.id||f.getAttribute("data-track-form")});
+}
+/* Business list / quote form on /order/ */
+(function(){
+  var f=document.querySelector("form.order[data-track-form]");if(!f||!window.fetch)return;
+  var btn=f.querySelector('button[type="submit"]'),status=document.createElement("p");
+  status.className="small";status.setAttribute("role","status");status.setAttribute("aria-live","polite");btn.insertAdjacentElement("afterend",status);
+  f.addEventListener("submit",function(ev){
+    ev.preventDefault();if(f.elements.namedItem("_honey").value)return;
+    btn.disabled=true;btn.textContent="Sending…";status.textContent="";status.classList.remove("status-error");
+    var data=new FormData(f);data.delete("_next");data.delete("_honey");
+    saveOrder(f,data,function(){location.href="/thanks/";},function(){btn.disabled=false;btn.textContent="Try again";showFailure(status,f,"Cookie list or quote request","");});
+  });
+})();
+
+/* Consumer checkout on /send/: save the details to the order inbox, then hand off to Stripe. */
+(function(){
+  "use strict";
+  var f=document.querySelector("form[data-checkout]");if(!f)return;
+  var links={},prices={},ideas={};
+  try{links=JSON.parse(f.dataset.links);prices=JSON.parse(f.dataset.prices);ideas=JSON.parse(f.dataset.ideas||"{}");}catch(e){}
+  var q=new URLSearchParams(location.search),el=function(n){return f.elements.namedItem(n);};
+  function box(){var r=f.querySelector('input[name="box"]:checked');return r?r.value:"single-gift";}
+  // Prefill from links: ?box= (or legacy ?package=), ?occasion=, ?message=
+  var want=q.get("box")||q.get("package");
+  if(want&&prices[want]){var r=f.querySelector('input[name="box"][value="'+want+'"]');if(r)r.checked=true;}
+  var occ=q.get("occasion");if(occ&&el("occasion").querySelector('option[value="'+occ+'"]'))el("occasion").value=occ;
+  var msg=q.get("message");if(msg)el("card_message").value=msg.slice(0,300);
+  // Earliest date: two days out.
+  var d=new Date();d.setDate(d.getDate()+2);
+  el("delivery_date").min=d.getFullYear()+"-"+String(d.getMonth()+1).padStart(2,"0")+"-"+String(d.getDate()).padStart(2,"0");
+  // Order reference shared by the inbox email and the Stripe payment.
+  var ref="TC-"+Date.now().toString(36).toUpperCase().slice(-5)+Math.random().toString(36).slice(2,5).toUpperCase();
+  el("order_ref").value=ref;
+  var count=f.querySelector("[data-count]"),chips=f.querySelector("[data-ideas]");
+  function render(){
+    var p=prices[box()];
+    if(p){f.querySelector("[data-sum-name]").textContent=p.name;f.querySelector("[data-sum-price]").textContent="$"+p.price;f.querySelector("[data-sum-total]").textContent="$"+p.price;}
+    count.textContent=el("card_message").value.length;
+    var list=ideas[el("occasion").value]||[];
+    chips.innerHTML="";chips.hidden=!list.length;
+    list.forEach(function(t){var b=document.createElement("button");b.type="button";b.textContent=t;
+      b.addEventListener("click",function(){el("card_message").value=t;render();el("card_message").focus();});chips.appendChild(b);});
+  }
+  f.addEventListener("input",render);f.addEventListener("change",render);render();
+  var started=false;
+  f.addEventListener("focusin",function(){if(!started&&window.posthog){started=true;posthog.capture("checkout_started",{package:box()});}});
+  var pc=el("recipient_postal");
+  pc.addEventListener("blur",function(){var v=pc.value.replace(/\s+/g,"").toUpperCase();if(v.length===6)pc.value=v.slice(0,3)+" "+v.slice(3);});
+  f.addEventListener("submit",function(ev){
+    var link=links[box()];if(!link)return; // no payment link: plain submit, we email one
+    ev.preventDefault();
+    if(el("_honey").value)return;
+    var btn=f.querySelector("[data-submit]"),status=f.querySelector("[data-status]");
+    btn.disabled=true;btn.textContent="Saving your order…";
+    var email=el("email").value.trim();
+    var pay=link+(link.indexOf("?")<0?"?":"&")+"prefilled_email="+encodeURIComponent(email)+"&client_reference_id="+encodeURIComponent(ref);
+    if(window.posthog)posthog.capture("checkout_submitted",{package:box(),occasion:el("occasion").value||null});
+    var data=new FormData(f);data.delete("_next");data.delete("_honey");status.classList.remove("status-error");
+    saveOrder(f,data,function(){status.textContent="Taking you to secure payment…";location.href=pay;},function(){
+      btn.disabled=false;btn.textContent="Try again";
+      showFailure(status,f,"Cookie order "+ref,"Nothing has been charged.");
+    });
+  });
+})();
