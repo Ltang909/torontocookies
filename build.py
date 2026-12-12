@@ -22,8 +22,6 @@ CONFIG = {
     # PostHog project "Default project" (593979). Public client token, safe in HTML.
     "POSTHOG_KEY": "phc_sKd9PxBNJ2WvbEzjkErxoSaaoBCikwiSHFm4xSyjnF9r",
     "POSTHOG_HOST": "https://us.i.posthog.com",
-    "ORDER_BY": "Wednesday, December 9, 2026",
-    "DELIVER_BY": "Friday, December 18, 2026",
 }
 
 # >>> STRIPE PAYMENT LINK PLACEHOLDERS <<<
@@ -100,6 +98,9 @@ HERO = {"src": "/assets/gourmet-gift-box.webp", "w": 358, "h": 358,
         "sizes": "(min-width: 800px) 42vw, 100vw",
         "alt": "A box of whole cookies with a ribbon, ready to give"}
 
+HOLIDAY_AVAILABILITY = "Holiday delivery subject to availability."
+HOLIDAY_CONFIRMATION = HOLIDAY_AVAILABILITY + " Choose a date and we’ll confirm it by email, or refund you in full if we can’t make it."
+
 FAQ = [
     ("How does Toronto Cookies work?",
      "Pick a box, write your note, and tell us who it is for and when it should arrive. You pay by card at checkout. A licensed Toronto bakery bakes the cookies fresh, we add your card, and the box is delivered to their door. We email you to confirm the delivery date within one business day."),
@@ -107,8 +108,8 @@ FAQ = [
      "Established, licensed and inspected Toronto bakeries. We match each order to the right one, for example a dedicated nut-free bakery when you ask for nut-free, and coordinate the card and delivery so you do not have to."),
     ("How much does it cost?",
      "The gift box (6 cookies) is $59 and the sharing box (24 to 30 cookies) is $129, both with delivery anywhere in the City of Toronto and a printed card included. There is no extra delivery or service fee. Prices are in Canadian dollars. For businesses, ten boxes to ten addresses is $590, and logo cookies are quoted."),
-    ("What's the deadline to order holiday cookie gifts for 2026?",
-     "Order by " + CONFIG["ORDER_BY"] + " for delivery by " + CONFIG["DELIVER_BY"] + ". After that we still take orders while bakeries have room. Pick your date at checkout and we will confirm it, or refund you in full if we cannot make it."),
+    ("Can I still order holiday cookie gifts for 2026?",
+     HOLIDAY_CONFIRMATION),
     ("Can I send cookies to more than one person?",
      "Yes. Each box goes to one address, so check out once per person, or send us the list and we will set it up for you in one payment: ten boxes to ten Toronto addresses is $590, the same $59 per box. Businesses with longer lists can use the business quote form."),
     ("Do you have nut-free or allergy-friendly options?",
@@ -367,7 +368,7 @@ def page(path, title, desc, body, schema_nodes, h_crumbs=None, preload=None, ble
 </head>
 <body>
 <a class="skip" href="#main">Skip to content</a>
-<div class="announce"><div class="wrap"><p>Holiday delivery: order by {CONFIG["ORDER_BY"]} for delivery by {CONFIG["DELIVER_BY"]}<span class="hide-s"> · Toronto delivery included</span></p></div></div>
+<div class="announce"><div class="wrap"><p>{HOLIDAY_AVAILABILITY[:-1]}<span class="hide-s"> · Toronto delivery included</span></p></div></div>
 <header class="site-header"><div class="wrap">
 <a class="brand" href="/">Toronto Cookies</a>
 <nav aria-label="Main">{nav}</nav>
@@ -407,7 +408,7 @@ def page(path, title, desc, body, schema_nodes, h_crumbs=None, preload=None, ble
 </div>
 <div class="footer-bottom"><p>Prices in CAD · Delivery included anywhere in the City of Toronto · {CONFIG['ORDER_EMAIL']}</p><p>© 2026 Toronto Cookies</p></div>
 </div></footer>
-<script src="{assets}site.js?v=10" defer></script>
+<script src="{assets}site.js?v=11" defer></script>
 </body>
 </html>
 """
@@ -454,7 +455,7 @@ def occasion_tiles(exclude=None):
 def faq_html(pairs):
     return "\n".join(f'<details><summary>{e(q)}</summary><p>{e(a)}</p></details>' for q, a in pairs)
 
-DEADLINE = f'<p class="notice"><strong>2026 holiday deadline:</strong> order by {CONFIG["ORDER_BY"]} for delivery by {CONFIG["DELIVER_BY"]}.</p>'
+DEADLINE = f'<p class="notice"><strong>{HOLIDAY_AVAILABILITY}</strong> We’ll confirm your date by email.</p>'
 
 # ---------------------------------------------------------------- pages
 def consumer_pages():
@@ -541,17 +542,17 @@ def consumer_pages():
           when, nutfree]),
         ("holiday-cookies-toronto", "Holiday cookies",
          "Holiday Cookie Gifts Delivered in Toronto (from $59)",
-         "Send holiday cookies in Toronto: a $59 gift box of six or a $129 sharing box, with your note. Order by Dec 9, 2026 for delivery by Dec 18.",
+         "Send holiday cookies in Toronto: a $59 gift box of six or a $129 sharing box, with your note. Holiday delivery subject to availability.",
          "Holiday cookie gifts, delivered in Toronto",
          "The easiest gift on your list. A festive box of six bakery-fresh cookies with your note for $59, or a $129 sharing box for a household, delivered anywhere in Toronto.",
          "Who's on your list?",
-         f"Family across town. The neighbour who shovels your walk. Your kid's teacher. The friend who hosts every year. Your doorman or building staff. One box each, one note each. For the 2026 holidays, order by {CONFIG['ORDER_BY']} for delivery by {CONFIG['DELIVER_BY']}. After that we keep taking orders while bakeries have room, and confirm your date by email.",
+         f"Family across town. The neighbour who shovels your walk. Your kid's teacher. The friend who hosts every year. Your doorman or building staff. One box each, one note each. {HOLIDAY_CONFIRMATION}",
          ["Warm wishes for the holidays!",
           "Happy holidays from our home to yours.",
           "Merry Christmas! Save me one.",
           "Thinking of you this season. Enjoy!"],
-         [("When do I need to order holiday cookies?",
-           f"Order by {CONFIG['ORDER_BY']} for delivery by {CONFIG['DELIVER_BY']}. After that we still take orders while Toronto bakeries have room; pick your date and we'll confirm it or refund you."),
+         [("Can I still order holiday cookies?",
+           HOLIDAY_CONFIRMATION),
           ("What's the difference between the two boxes?",
            "The $59 gift box is six cookies for one person. The $129 sharing box is 24 to 30 cookies for a household or a party. Both include your card and delivery."),
           FAQ[4]]),
@@ -642,7 +643,7 @@ def build_pages():
 <div>
 <p class="eyebrow">Holiday delivery</p>
 <h2>Still on your list? Cookies are easier than shipping a gift.</h2>
-<p>Order by {CONFIG["ORDER_BY"]} for delivery by {CONFIG["DELIVER_BY"]}. Family across town, a neighbour, your kid's teacher, the friend who hosts every year: one box each, one note each.</p>
+<p>{HOLIDAY_AVAILABILITY} We’ll confirm your date by email. Family across town, a neighbour, your kid's teacher, the friend who hosts every year: one box each, one note each.</p>
 <p class="cta-row"><a class="btn" href="{send_url("single-gift", "holidays")}" data-track="holiday_cta_clicked" data-package="single-gift">Send a holiday box</a> <a class="btn btn-ghost btn-ghost-light" href="/holiday-cookies-toronto/">Holiday ideas</a></p>
 </div>
 </div></section>
@@ -692,7 +693,7 @@ def build_pages():
 <p class="after-list"><a class="text-link" href="/faq/">All questions</a></p>
 </div></section>"""
     out["index.html"] = page("/", "Cookie Gift Delivery in Toronto from $59 | Toronto Cookies",
-        "Send fresh cookies from a Toronto bakery with your note, delivered to their door. $59 gift box, delivery included. Order by Dec 9 for delivery by Dec 18.",
+        "Send fresh cookies from a Toronto bakery with your note, delivered to their door. $59 gift box, delivery included. Holiday delivery subject to availability.",
         body, [faq_schema(home_faq)] + [product_schema(p) for p in boxes],
         preload=HERO["src"], bleed=True, preload_srcset=HERO["srcset"], preload_sizes=HERO["sizes"])
 
@@ -808,7 +809,7 @@ def build_pages():
 <label>Street address, with unit or apartment<input name="recipient_address" autocomplete="off" placeholder="e.g. 120 Harbord St, Unit 4" required></label>
 <div class="field-row">
 <label>Postal code<input name="recipient_postal" autocomplete="off" placeholder="M5S 1G6" pattern="[Mm]\\d[A-Za-z] ?\\d[A-Za-z]\\d" title="A City of Toronto postal code starts with M, like M5S 1G6" maxlength="7" required></label>
-<label>Delivery date<input type="date" name="delivery_date" min="2026-12-09" required></label>
+<label>Delivery date<input type="date" name="delivery_date" required></label>
 </div>
 <p class="hint">Toronto postal codes start with M. Most orders need 2 business days. Elsewhere in the GTA, or need it sooner? <a href="mailto:{CONFIG['ORDER_EMAIL']}?subject=Cookie%20delivery%20question">Email us</a> and we'll check.</p>
 <label>Buzzer code or delivery notes <span class="opt">optional</span><input name="delivery_notes" autocomplete="off" placeholder="e.g. Buzz 402, or leave with the concierge"></label>
@@ -870,7 +871,7 @@ def build_pages():
 <label>Email<input type="email" name="email" autocomplete="email" required></label>
 <label>Phone <span class="opt">optional</span><input type="tel" name="phone" autocomplete="tel"></label>
 <label>How many recipients or cookies?<input name="quantity" placeholder="e.g. 12 friends and family, or 1 tray for 15 people"></label>
-<label>Delivery date needed<input type="date" name="delivery_date" min="2026-12-09"></label>
+<label>Delivery date needed<input type="date" name="delivery_date"></label>
 <label>Delivery area<select name="area"><option>City of Toronto</option><option>Elsewhere in the GTA</option><option>Mix of both</option></select></label>
 <label>Dietary needs<select name="dietary"><option>None</option><option>Nut-free</option><option>Vegan</option><option>Other (add in notes)</option></select></label>
 <label>Budget, per recipient or total <span class="opt">optional</span><input name="budget" placeholder="e.g. $59 each or $600 total"></label>
@@ -896,7 +897,7 @@ window.addEventListener('load',function(){if(window.posthog){posthog.capture(m?'
 
     # FAQ
     out["faq/index.html"] = page("/faq/", "Cookie Gift FAQ: Prices, Deadlines and Delivery in Toronto",
-        "Answers about sending cookie gifts in Toronto: the $59 gift box, the $129 sharing box, the Dec 9 holiday deadline, delivery, refunds and payment.",
+        "Answers about sending cookie gifts in Toronto: the $59 gift box, the $129 sharing box, holiday availability, delivery, refunds and payment.",
         "<h1>Frequently asked questions</h1>" + faq_html(FAQ) + "<p class='after-list'><a class='btn' href='/send/'>Send cookies</a></p>",
         [faq_schema(FAQ)], [("/", "Home"), ("/faq/", "FAQ")])
 
@@ -915,12 +916,12 @@ window.addEventListener('load',function(){if(window.posthog){posthog.capture(m?'
     g = "/guides/holiday-cookie-gift-deadlines-toronto-2026/"
     body = f"""<p class="crumbs"><a href="/">Home</a> › Guides › 2026 holiday deadlines</p>
 <h1>When to order holiday cookie gifts in Toronto (2026 deadlines)</h1>
-<p class="lede"><strong>Short answer:</strong> for corporate cookie gifts in Toronto, order by {CONFIG['ORDER_BY']} to have them delivered by {CONFIG['DELIVER_BY']}, before most offices close for the holidays. Custom logo cookies need more lead time: aim for 2 weeks, although some Toronto bakeries offer 48-hour rush printing for a fee of about 20%.</p>
-<table><thead><tr><th>What you're sending</th><th>Typical lead time</th><th>Order by (for Dec 18 delivery)</th></tr></thead><tbody>
-<tr><td>Gourmet cookie gift boxes</td><td>2–5 business days</td><td>Dec 9–11</td></tr>
+<p class="lede"><strong>Short answer:</strong> {HOLIDAY_AVAILABILITY} For a specific date, ask us to confirm bakery and courier capacity before making plans. Custom logo cookies need more lead time: aim for 2 weeks, although some Toronto bakeries offer 48-hour rush printing for a fee of about 20%.</p>
+<table><thead><tr><th>What you're sending</th><th>Typical lead time</th><th>Planning guidance</th></tr></thead><tbody>
+<tr><td>Gourmet cookie gift boxes</td><td>2–5 business days</td><td>Ask about remaining dates</td></tr>
 <tr><td>Office trays for a party</td><td>3–5 business days</td><td>3–5 days before the event</td></tr>
-<tr><td>10+ boxes to different addresses</td><td>5–7 business days</td><td>Dec 9</td></tr>
-<tr><td>Printed logo cookies</td><td>3–9 business days (48h rush at some bakeries)</td><td>Dec 4–8</td></tr>
+<tr><td>10+ boxes to different addresses</td><td>5–7 business days</td><td>Confirm capacity before sending your list</td></tr>
+<tr><td>Printed logo cookies</td><td>3–9 business days (48h rush at some bakeries)</td><td>Ask about rush capacity</td></tr>
 <tr><td>Hand-iced custom designs</td><td>1–3 weeks</td><td>As early as possible</td></tr>
 </tbody></table>
 <h2>Why December fills up fast</h2>
@@ -931,7 +932,7 @@ window.addEventListener('load',function(){if(window.posthog){posthog.capture(m?'
 <p class="small">Lead times are based on Toronto bakeries' published policies, checked November 23, 2026.</p>"""
     out["guides/holiday-cookie-gift-deadlines-toronto-2026/index.html"] = page(g,
         "When to Order Holiday Cookie Gifts in Toronto: 2026 Deadlines",
-        "Order corporate cookie gifts in Toronto by Dec 9, 2026 for delivery by Dec 18. Lead times for gift boxes, office trays, multi-address and logo cookies.",
+        "Check typical lead times and holiday availability for Toronto gift boxes, office trays, multi-address orders and logo cookies.",
         body, [{"@type": "Article", "headline": "When to order holiday cookie gifts in Toronto (2026 deadlines)",
                 "datePublished": TODAY, "dateModified": TODAY, "author": {"@id": BASE + "/#org"},
                 "publisher": {"@id": BASE + "/#org"}, "mainEntityOfPage": BASE + g, "image": BASE + "/assets/logo.png"},
@@ -1128,7 +1129,7 @@ window.addEventListener('load',function(){if(window.posthog){posthog.capture(m?'
       "Corporate Christmas cookies",
       "Corporate Christmas cookies in Toronto | Toronto Cookies",
       "Shop our 2026 holiday gift formats for clients and staff, with personalized cards and City of Toronto delivery included.",
-      "<div class=\"occasion-page\" data-occasion-planner>\n<script type=\"application/json\" data-planner-config>{\"slug\":\"corporate-christmas-cookies-toronto\",\"name\":\"Corporate Christmas cookies\",\"holiday\":true,\"countLabel\":\"Recipients / guests\",\"start\":10,\"formats\":[{\"label\":\"Holiday cookie gift box\",\"model\":\"box\",\"pic\":7,\"detail\":\"6 cookies, ribbon and card\",\"usage\":\"$59 existing package, delivered to one Toronto address.\"},{\"label\":\"Office holiday tray\",\"model\":\"tray\",\"pic\":1,\"detail\":\"24–30 cookies per tray\",\"usage\":\"$129 existing package, delivered to one Toronto office.\"},{\"label\":\"Ten-client gift pack\",\"model\":\"campaign\",\"pic\":2,\"detail\":\"10 boxes, 60 cookies total\",\"usage\":\"$590 existing package, ten Toronto addresses.\"}],\"personal\":[\"Seasonal greeting\",\"Individual recipient cards\",\"Logo artwork request\"],\"delivery\":[\"City of Toronto addresses\",\"One Toronto office\",\"Elsewhere in GTA (quote)\"]}</script>\n<p class=\"crumbs\"><a href=\"/\">Home</a> › <a href=\"/corporate-cookie-gifts-toronto/\">Cookie gifts</a> › Corporate Christmas cookies</p>\n<section class=\"occasion-hero\"><div><span class=\"occasion-eyebrow\">Toronto &amp; GTA · Order by quote</span><h1>Corporate Christmas cookies in Toronto</h1><p class=\"lede\">Shop our 2026 holiday gift formats for clients and staff, with personalized cards and City of Toronto delivery included.</p><div class=\"occasion-benefits\"><span>Personalized cards &amp; designs</span><span>One or multiple addresses</span><span>No charge until you approve</span></div><div class=\"cta-row\"><a class=\"btn\" href=\"#plan-budget\">Build your order</a><a class=\"btn btn-ghost\" href=\"/order/?package=not-sure\" data-track=\"package_cta_clicked\" data-package=\"not-sure\">Request a quote</a></div></div><figure class=\"occasion-hero-media\"><img class=\"occasion-photo\" src=\"/assets/christmas-cookie-box.webp\" alt=\"Christmas cookies in a gold ribbon gift box\" width=\"358\" height=\"358\" fetchpriority=\"high\" decoding=\"async\"><figcaption>Actual products are confirmed with your bakery quote.</figcaption></figure></section>\n<section class=\"occasion-section\"><h2>Choose a cookie format</h2><div class=\"occasion-cards\"><article class=\"occasion-card\"><img class=\"occasion-photo\" src=\"/assets/christmas-cookie-box.webp\" alt=\"Christmas cookies in a gold ribbon gift box\" width=\"358\" height=\"358\" loading=\"lazy\" decoding=\"async\"><div class=\"occasion-card-copy\"><span class=\"occasion-eyebrow\">Order format 01</span><h3>Holiday cookie gift box</h3><p>6 cookies, ribbon and card</p><p class=\"occasion-card-price\">$59 CAD / box</p><p class=\"occasion-muted\">$59 existing package, delivered to one Toronto address.</p><a class=\"btn btn-small btn-ghost\" href=\"#plan-budget\" data-choose-format=\"0\">Configure this option</a></div></article><article class=\"occasion-card\"><img class=\"occasion-photo\" src=\"/assets/assorted-cookie-tray.webp\" alt=\"Assorted whole gourmet cookies on a platter\" width=\"358\" height=\"358\" loading=\"lazy\" decoding=\"async\"><div class=\"occasion-card-copy\"><span class=\"occasion-eyebrow\">Alternative format</span><h3>Office holiday tray</h3><p>24–30 cookies per tray</p><p class=\"occasion-card-price\">$129 CAD / tray</p><p class=\"occasion-muted\">$129 existing package, delivered to one Toronto office.</p><a class=\"btn btn-small btn-ghost\" href=\"#plan-budget\" data-choose-format=\"1\">Configure this option</a></div></article><article class=\"occasion-card\"><img class=\"occasion-photo\" src=\"/assets/ribbon-gift-boxes.webp\" alt=\"Individual gift boxes with satin ribbon\" width=\"358\" height=\"358\" loading=\"lazy\" decoding=\"async\"><div class=\"occasion-card-copy\"><span class=\"occasion-eyebrow\">Alternative format</span><h3>Ten-client gift pack</h3><p>10 boxes, 60 cookies total</p><p class=\"occasion-card-price\">$590 CAD / 10 boxes</p><p class=\"occasion-muted\">$590 existing package, ten Toronto addresses.</p><a class=\"btn btn-small btn-ghost\" href=\"#plan-budget\" data-choose-format=\"2\">Configure this option</a></div></article></div></section>\n<section class=\"occasion-section\" id=\"plan-budget\"><div class=\"occasion-section-head\"><div><span class=\"occasion-eyebrow\">01 / Budget planner</span><h2>How much will your order cost?</h2><p>Compare formats, quantities and a target budget for an instant planning estimate.</p></div></div>\n<div class=\"occasion-tool\"><div class=\"occasion-controls\">\n<label>Cookie format<select data-field=\"format\"><option value=\"0\">Holiday cookie gift box</option><option value=\"1\">Office holiday tray</option><option value=\"2\">Ten-client gift pack</option></select></label>\n<div class=\"occasion-field-grid\"><label>Recipients / guests<input data-field=\"count\" type=\"number\" inputmode=\"numeric\" min=\"1\" max=\"5000\" step=\"1\" value=\"10\"></label><label data-servings-field>Cookies per person<select data-field=\"servings\"><option value=\"1\">1</option><option value=\"2\" selected>2</option><option value=\"3\">3</option><option value=\"4\">4</option></select></label></div>\n<div data-custom-price hidden><p class=\"occasion-muted\">Edit assumed bakery unit costs. These are planning inputs, not quoted prices.</p><div class=\"occasion-field-grid\"><label>Low cost / cookie ($)<input data-field=\"low\" type=\"number\" inputmode=\"decimal\" min=\"0.5\" max=\"100\" step=\".25\" value=\"3.5\"></label><label>High cost / cookie ($)<input data-field=\"high\" type=\"number\" inputmode=\"decimal\" min=\"0.5\" max=\"100\" step=\".25\" value=\"6\"></label></div><label>Planning minimum per design<input data-field=\"minimum\" type=\"number\" inputmode=\"numeric\" min=\"1\" max=\"5000\" step=\"1\" value=\"50\"></label></div>\n<label data-allowance-field>Extra packaging / delivery allowance ($)<input data-field=\"allowance\" type=\"number\" inputmode=\"decimal\" min=\"0\" max=\"50000\" step=\"1\" value=\"0\"></label>\n<label>Target total budget ($, optional)<input data-field=\"target\" type=\"number\" inputmode=\"decimal\" min=\"0\" max=\"1000000\" step=\"1\" placeholder=\"e.g. 500\" ></label>\n<p class=\"occasion-muted\">All figures in CAD, before tax. Existing holiday package prices include City of Toronto delivery. Custom options, extra delivery and packaging may change the final price.</p>\n</div><aside class=\"occasion-result\" aria-label=\"Budget result\"><span class=\"occasion-eyebrow\">Your estimated order</span><output class=\"occasion-total\" data-out=\"total\" aria-live=\"polite\">Select your format</output><p data-out=\"unit\"></p><dl class=\"occasion-breakdown\"><div><dt>Cookies needed</dt><dd data-out=\"cookies\">–</dd></div><div><dt>Order format</dt><dd data-out=\"units\">–</dd></div><div><dt>Included allowance</dt><dd data-out=\"allowance\">–</dd></div></dl><p class=\"occasion-status\" data-out=\"status\" aria-live=\"polite\"></p><p class=\"occasion-muted\" data-out=\"note\"></p><p class=\"occasion-status occasion-recommendation\" data-out=\"recommendation\" hidden></p><a class=\"btn\" href=\"#customize-order\">Customize this order</a></aside></div></section>\n<section class=\"occasion-section\" id=\"customize-order\"><span class=\"occasion-eyebrow\">02 / Order configurator</span><h2>Customize your cookie order</h2><p>Choose packaging, artwork or card details and delivery preferences. Your request will include the configuration below. Changes to packaging or artwork are quoted; use the budget allowance to plan for extras.</p><div class=\"occasion-tool\"><div class=\"occasion-controls\">\n<label>Packaging<select data-field=\"packaging\"><option value=\"Recommended for selected format\">Recommended for selected format</option><option>Individually wrapped</option><option>Gift box with ribbon</option><option>Shared tray</option><option>Custom label or branded packaging</option></select></label><label>Personalization<select data-field=\"personal\"><option value=\"No personalization\">No personalization</option><option>Seasonal greeting</option><option>Individual recipient cards</option><option>Logo artwork request</option></select></label>\n<label>Delivery preference<select data-field=\"delivery\"><option>City of Toronto addresses</option><option>One Toronto office</option><option>Elsewhere in GTA (quote)</option></select></label>\n<div class=\"occasion-field-grid\"><label>Delivery date<input data-field=\"date\" type=\"date\"></label><label>Delivery area<select data-field=\"area\"><option>City of Toronto</option><option>Elsewhere in the GTA</option><option>Mix of both</option></select></label></div>\n<label>Card message / artwork notes (optional)<textarea data-field=\"message\" rows=\"3\" maxlength=\"300\" placeholder=\"e.g. A thank-you message, logo artwork or preferred colours\"></textarea></label>\n<label>Dietary needs<select data-field=\"dietary\"><option>None</option><option>Nut-free</option><option>Vegan</option><option>Other (add in notes)</option></select></label>\n</div><aside class=\"occasion-preview\" aria-label=\"Your customized order\"><img class=\"occasion-photo occasion-preview-photo\" src=\"/assets/christmas-cookie-box.webp\" alt=\"Christmas cookies in a gold ribbon gift box\" width=\"358\" height=\"358\" loading=\"lazy\" decoding=\"async\"><div class=\"occasion-preview-copy\"><span class=\"occasion-eyebrow\">Your order brief · live preview</span><h3 data-out=\"preview-title\">Holiday cookie gift box</h3><p data-out=\"preview-details\"></p><p data-out=\"preview-personal\"></p><p data-out=\"preview-date\"></p><strong data-out=\"preview-price\"></strong><p class=\"occasion-muted\">Actual design, packaging and price require confirmation.</p><a class=\"btn\" data-planner-quote href=\"/order/?package=not-sure\" data-track=\"package_cta_clicked\" data-package=\"not-sure\">Request this order</a><p class=\"occasion-muted\">Your selections carry into the quote form. No payment required.</p></div></aside></div></section>\n<section class=\"occasion-section\"><h2>Useful planning scenarios</h2><div class=\"occasion-tips\"><article><h3>2026 holiday deadline</h3><p>Order by Wednesday, December 9 for delivery by Friday, December 18.</p></article><article><h3>Ten recipients</h3><p>The ten-box pack costs $590, including City of Toronto delivery. Larger campaigns can be quoted.</p></article><article><h3>Dietary requirements</h3><p>Confirm nut-free, vegan or other requirements with the bakery before approval.</p></article></div></section>\n<section class=\"occasion-section\"><h2>Order questions</h2><details><summary>What&#x27;s included in the package price?</summary><p>City of Toronto delivery, cookies and the stated packaging; single gifts and client packs include cards.</p></details>\n<details><summary>Can we deliver outside Toronto?</summary><p>Yes, GTA locations are quoted separately.</p></details>\n<details><summary>Can we choose different greetings?</summary><p>Yes, provide individual card wording with your list.</p></details>\n<details><summary>What happens after the deadline?</summary><p>Late requests are subject to bakery and courier availability; no date is guaranteed until confirmed.</p></details></section>\n<section class=\"occasion-section occasion-related\"><h2>Related cookie gifts</h2><p><a href=\"/bulk-cookie-orders-toronto/\">Bulk cookie orders</a> · <a href=\"/realtor-closing-gift-cookies-toronto/\">Realtor closing gift cookies</a> · <a href=\"/custom-cookie-prices-toronto/\">Custom cookie pricing</a></p></section>\n<noscript><p class=\"notice\">The planner requires JavaScript. <a href=\"/order/?package=not-sure\">Request a quote directly</a>.</p></noscript>\n</div>",
+      "<div class=\"occasion-page\" data-occasion-planner>\n<script type=\"application/json\" data-planner-config>{\"slug\":\"corporate-christmas-cookies-toronto\",\"name\":\"Corporate Christmas cookies\",\"holiday\":true,\"countLabel\":\"Recipients / guests\",\"start\":10,\"formats\":[{\"label\":\"Holiday cookie gift box\",\"model\":\"box\",\"pic\":7,\"detail\":\"6 cookies, ribbon and card\",\"usage\":\"$59 existing package, delivered to one Toronto address.\"},{\"label\":\"Office holiday tray\",\"model\":\"tray\",\"pic\":1,\"detail\":\"24–30 cookies per tray\",\"usage\":\"$129 existing package, delivered to one Toronto office.\"},{\"label\":\"Ten-client gift pack\",\"model\":\"campaign\",\"pic\":2,\"detail\":\"10 boxes, 60 cookies total\",\"usage\":\"$590 existing package, ten Toronto addresses.\"}],\"personal\":[\"Seasonal greeting\",\"Individual recipient cards\",\"Logo artwork request\"],\"delivery\":[\"City of Toronto addresses\",\"One Toronto office\",\"Elsewhere in GTA (quote)\"]}</script>\n<p class=\"crumbs\"><a href=\"/\">Home</a> › <a href=\"/corporate-cookie-gifts-toronto/\">Cookie gifts</a> › Corporate Christmas cookies</p>\n<section class=\"occasion-hero\"><div><span class=\"occasion-eyebrow\">Toronto &amp; GTA · Order by quote</span><h1>Corporate Christmas cookies in Toronto</h1><p class=\"lede\">Shop our 2026 holiday gift formats for clients and staff, with personalized cards and City of Toronto delivery included.</p><div class=\"occasion-benefits\"><span>Personalized cards &amp; designs</span><span>One or multiple addresses</span><span>No charge until you approve</span></div><div class=\"cta-row\"><a class=\"btn\" href=\"#plan-budget\">Build your order</a><a class=\"btn btn-ghost\" href=\"/order/?package=not-sure\" data-track=\"package_cta_clicked\" data-package=\"not-sure\">Request a quote</a></div></div><figure class=\"occasion-hero-media\"><img class=\"occasion-photo\" src=\"/assets/christmas-cookie-box.webp\" alt=\"Christmas cookies in a gold ribbon gift box\" width=\"358\" height=\"358\" fetchpriority=\"high\" decoding=\"async\"><figcaption>Actual products are confirmed with your bakery quote.</figcaption></figure></section>\n<section class=\"occasion-section\"><h2>Choose a cookie format</h2><div class=\"occasion-cards\"><article class=\"occasion-card\"><img class=\"occasion-photo\" src=\"/assets/christmas-cookie-box.webp\" alt=\"Christmas cookies in a gold ribbon gift box\" width=\"358\" height=\"358\" loading=\"lazy\" decoding=\"async\"><div class=\"occasion-card-copy\"><span class=\"occasion-eyebrow\">Order format 01</span><h3>Holiday cookie gift box</h3><p>6 cookies, ribbon and card</p><p class=\"occasion-card-price\">$59 CAD / box</p><p class=\"occasion-muted\">$59 existing package, delivered to one Toronto address.</p><a class=\"btn btn-small btn-ghost\" href=\"#plan-budget\" data-choose-format=\"0\">Configure this option</a></div></article><article class=\"occasion-card\"><img class=\"occasion-photo\" src=\"/assets/assorted-cookie-tray.webp\" alt=\"Assorted whole gourmet cookies on a platter\" width=\"358\" height=\"358\" loading=\"lazy\" decoding=\"async\"><div class=\"occasion-card-copy\"><span class=\"occasion-eyebrow\">Alternative format</span><h3>Office holiday tray</h3><p>24–30 cookies per tray</p><p class=\"occasion-card-price\">$129 CAD / tray</p><p class=\"occasion-muted\">$129 existing package, delivered to one Toronto office.</p><a class=\"btn btn-small btn-ghost\" href=\"#plan-budget\" data-choose-format=\"1\">Configure this option</a></div></article><article class=\"occasion-card\"><img class=\"occasion-photo\" src=\"/assets/ribbon-gift-boxes.webp\" alt=\"Individual gift boxes with satin ribbon\" width=\"358\" height=\"358\" loading=\"lazy\" decoding=\"async\"><div class=\"occasion-card-copy\"><span class=\"occasion-eyebrow\">Alternative format</span><h3>Ten-client gift pack</h3><p>10 boxes, 60 cookies total</p><p class=\"occasion-card-price\">$590 CAD / 10 boxes</p><p class=\"occasion-muted\">$590 existing package, ten Toronto addresses.</p><a class=\"btn btn-small btn-ghost\" href=\"#plan-budget\" data-choose-format=\"2\">Configure this option</a></div></article></div></section>\n<section class=\"occasion-section\" id=\"plan-budget\"><div class=\"occasion-section-head\"><div><span class=\"occasion-eyebrow\">01 / Budget planner</span><h2>How much will your order cost?</h2><p>Compare formats, quantities and a target budget for an instant planning estimate.</p></div></div>\n<div class=\"occasion-tool\"><div class=\"occasion-controls\">\n<label>Cookie format<select data-field=\"format\"><option value=\"0\">Holiday cookie gift box</option><option value=\"1\">Office holiday tray</option><option value=\"2\">Ten-client gift pack</option></select></label>\n<div class=\"occasion-field-grid\"><label>Recipients / guests<input data-field=\"count\" type=\"number\" inputmode=\"numeric\" min=\"1\" max=\"5000\" step=\"1\" value=\"10\"></label><label data-servings-field>Cookies per person<select data-field=\"servings\"><option value=\"1\">1</option><option value=\"2\" selected>2</option><option value=\"3\">3</option><option value=\"4\">4</option></select></label></div>\n<div data-custom-price hidden><p class=\"occasion-muted\">Edit assumed bakery unit costs. These are planning inputs, not quoted prices.</p><div class=\"occasion-field-grid\"><label>Low cost / cookie ($)<input data-field=\"low\" type=\"number\" inputmode=\"decimal\" min=\"0.5\" max=\"100\" step=\".25\" value=\"3.5\"></label><label>High cost / cookie ($)<input data-field=\"high\" type=\"number\" inputmode=\"decimal\" min=\"0.5\" max=\"100\" step=\".25\" value=\"6\"></label></div><label>Planning minimum per design<input data-field=\"minimum\" type=\"number\" inputmode=\"numeric\" min=\"1\" max=\"5000\" step=\"1\" value=\"50\"></label></div>\n<label data-allowance-field>Extra packaging / delivery allowance ($)<input data-field=\"allowance\" type=\"number\" inputmode=\"decimal\" min=\"0\" max=\"50000\" step=\"1\" value=\"0\"></label>\n<label>Target total budget ($, optional)<input data-field=\"target\" type=\"number\" inputmode=\"decimal\" min=\"0\" max=\"1000000\" step=\"1\" placeholder=\"e.g. 500\" ></label>\n<p class=\"occasion-muted\">All figures in CAD, before tax. Existing holiday package prices include City of Toronto delivery. Custom options, extra delivery and packaging may change the final price.</p>\n</div><aside class=\"occasion-result\" aria-label=\"Budget result\"><span class=\"occasion-eyebrow\">Your estimated order</span><output class=\"occasion-total\" data-out=\"total\" aria-live=\"polite\">Select your format</output><p data-out=\"unit\"></p><dl class=\"occasion-breakdown\"><div><dt>Cookies needed</dt><dd data-out=\"cookies\">–</dd></div><div><dt>Order format</dt><dd data-out=\"units\">–</dd></div><div><dt>Included allowance</dt><dd data-out=\"allowance\">–</dd></div></dl><p class=\"occasion-status\" data-out=\"status\" aria-live=\"polite\"></p><p class=\"occasion-muted\" data-out=\"note\"></p><p class=\"occasion-status occasion-recommendation\" data-out=\"recommendation\" hidden></p><a class=\"btn\" href=\"#customize-order\">Customize this order</a></aside></div></section>\n<section class=\"occasion-section\" id=\"customize-order\"><span class=\"occasion-eyebrow\">02 / Order configurator</span><h2>Customize your cookie order</h2><p>Choose packaging, artwork or card details and delivery preferences. Your request will include the configuration below. Changes to packaging or artwork are quoted; use the budget allowance to plan for extras.</p><div class=\"occasion-tool\"><div class=\"occasion-controls\">\n<label>Packaging<select data-field=\"packaging\"><option value=\"Recommended for selected format\">Recommended for selected format</option><option>Individually wrapped</option><option>Gift box with ribbon</option><option>Shared tray</option><option>Custom label or branded packaging</option></select></label><label>Personalization<select data-field=\"personal\"><option value=\"No personalization\">No personalization</option><option>Seasonal greeting</option><option>Individual recipient cards</option><option>Logo artwork request</option></select></label>\n<label>Delivery preference<select data-field=\"delivery\"><option>City of Toronto addresses</option><option>One Toronto office</option><option>Elsewhere in GTA (quote)</option></select></label>\n<div class=\"occasion-field-grid\"><label>Delivery date<input data-field=\"date\" type=\"date\"></label><label>Delivery area<select data-field=\"area\"><option>City of Toronto</option><option>Elsewhere in the GTA</option><option>Mix of both</option></select></label></div>\n<label>Card message / artwork notes (optional)<textarea data-field=\"message\" rows=\"3\" maxlength=\"300\" placeholder=\"e.g. A thank-you message, logo artwork or preferred colours\"></textarea></label>\n<label>Dietary needs<select data-field=\"dietary\"><option>None</option><option>Nut-free</option><option>Vegan</option><option>Other (add in notes)</option></select></label>\n</div><aside class=\"occasion-preview\" aria-label=\"Your customized order\"><img class=\"occasion-photo occasion-preview-photo\" src=\"/assets/christmas-cookie-box.webp\" alt=\"Christmas cookies in a gold ribbon gift box\" width=\"358\" height=\"358\" loading=\"lazy\" decoding=\"async\"><div class=\"occasion-preview-copy\"><span class=\"occasion-eyebrow\">Your order brief · live preview</span><h3 data-out=\"preview-title\">Holiday cookie gift box</h3><p data-out=\"preview-details\"></p><p data-out=\"preview-personal\"></p><p data-out=\"preview-date\"></p><strong data-out=\"preview-price\"></strong><p class=\"occasion-muted\">Actual design, packaging and price require confirmation.</p><a class=\"btn\" data-planner-quote href=\"/order/?package=not-sure\" data-track=\"package_cta_clicked\" data-package=\"not-sure\">Request this order</a><p class=\"occasion-muted\">Your selections carry into the quote form. No payment required.</p></div></aside></div></section>\n<section class=\"occasion-section\"><h2>Useful planning scenarios</h2><div class=\"occasion-tips\"><article><h3>Holiday availability</h3><p>Holiday delivery subject to availability. We’ll confirm your date by email.</p></article><article><h3>Ten recipients</h3><p>The ten-box pack costs $590, including City of Toronto delivery. Larger campaigns can be quoted.</p></article><article><h3>Dietary requirements</h3><p>Confirm nut-free, vegan or other requirements with the bakery before approval.</p></article></div></section>\n<section class=\"occasion-section\"><h2>Order questions</h2><details><summary>What&#x27;s included in the package price?</summary><p>City of Toronto delivery, cookies and the stated packaging; single gifts and client packs include cards.</p></details>\n<details><summary>Can we deliver outside Toronto?</summary><p>Yes, GTA locations are quoted separately.</p></details>\n<details><summary>Can we choose different greetings?</summary><p>Yes, provide individual card wording with your list.</p></details>\n<details><summary>What happens after the deadline?</summary><p>Holiday requests are subject to bakery and courier availability; no date is guaranteed until confirmed.</p></details></section>\n<section class=\"occasion-section occasion-related\"><h2>Related cookie gifts</h2><p><a href=\"/bulk-cookie-orders-toronto/\">Bulk cookie orders</a> · <a href=\"/realtor-closing-gift-cookies-toronto/\">Realtor closing gift cookies</a> · <a href=\"/custom-cookie-prices-toronto/\">Custom cookie pricing</a></p></section>\n<noscript><p class=\"notice\">The planner requires JavaScript. <a href=\"/order/?package=not-sure\">Request a quote directly</a>.</p></noscript>\n</div>",
       [
        [
         "What's included in the package price?",
@@ -1143,8 +1144,8 @@ window.addEventListener('load',function(){if(window.posthog){posthog.capture(m?'
         "Yes, provide individual card wording with your list."
        ],
        [
-        "What happens after the deadline?",
-        "Late requests are subject to bakery and courier availability; no date is guaranteed until confirmed."
+        "Can you confirm a holiday delivery date?",
+        "Holiday requests are subject to bakery and courier availability; no date is guaranteed until confirmed."
        ]
       ]
      ],
@@ -1475,7 +1476,14 @@ CSS += r"""
 }
 """
 
-JS = """(function(){
+JS = """// Compute the Toronto calendar date, then add whole calendar days across DST.
+function tcTorontoDate(days, now){
+  var parts=new Intl.DateTimeFormat("en-US",{timeZone:"America/Toronto",year:"numeric",month:"2-digit",day:"2-digit"})
+    .formatToParts(now||new Date());
+  var date={};parts.forEach(function(p){date[p.type]=Number(p.value);});
+  return new Date(Date.UTC(date.year,date.month-1,date.day+days)).toISOString().slice(0,10);
+}
+(function(){
   // Prefill the package on /order/?package=...
   var sel=document.getElementById('package');
   if(sel){var m=location.search.match(/[?&]package=([\\w-]+)/);if(m){sel.value=m[1];}}
@@ -1572,7 +1580,7 @@ JS += r"""
     function val(k){var e=el(k);return e?e.value:"";}
     function out(k,v){var e=root.querySelector('[data-out="'+k+'"]');if(e)e.textContent=v;}
     function choice(){return cfg.formats[Math.max(0,Math.min(cfg.formats.length-1,Number(val("format"))||0))];}
-    var date=el("date");if(date){var d=new Date();date.min=d.getFullYear()+"-"+String(d.getMonth()+1).padStart(2,"0")+"-"+String(d.getDate()).padStart(2,"0");}
+    var date=el("date");if(date)date.min=tcTorontoDate(0);
     function render(){
       var f=choice(),custom=f.model==="printed"||f.model==="decorated",fixed=f.model==="box"||f.model==="campaign",rush=f.model==="rush";
       root.querySelector("[data-custom-price]").hidden=!custom;
@@ -1599,7 +1607,7 @@ JS += r"""
     render();
   }
   function prefill(){
-    var form=document.querySelector("form[data-track-form]");if(!form)return;var date=form.elements.namedItem("delivery_date");if(date){var d=new Date();date.min=d.getFullYear()+"-"+String(d.getMonth()+1).padStart(2,"0")+"-"+String(d.getDate()).padStart(2,"0");}var p=new URLSearchParams(location.search);if(!p.get("occasion"))return;
+    var form=document.querySelector("form[data-track-form]");if(!form)return;var date=form.elements.namedItem("delivery_date");if(date)date.min=tcTorontoDate(0);var p=new URLSearchParams(location.search);if(!p.get("occasion"))return;
     function set(name,value){var e=form.elements.namedItem(name);if(e&&value)e.value=value;}
     function get(k){return (p.get(k)||"").slice(0,500);}
     var allowed=["single-gift","office-tray","client-gift-pack","logo-cookies","not-sure"];if(allowed.indexOf(get("package"))>=0)set("package",get("package"));
@@ -1706,11 +1714,10 @@ JS += r"""
 function inboxOf(f){return f.dataset.inbox||"";}
 function saveOrder(f,data,ok,fail){
   var url=f.getAttribute("action");
-  var done=false,finish=function(good){if(done)return;done=true;clearTimeout(t);(good?ok:fail)();};
+  var done=false,finish=function(good,message){if(done)return;done=true;clearTimeout(t);(good?ok:fail)(message);};
   var t=setTimeout(function(){finish(false);},12000);
   fetch(url,{method:"POST",body:data,headers:{Accept:"application/json"}})
-    .then(function(r){return r.json();})
-    .then(function(j){finish(!!(j&&j.ok===true));})
+    .then(function(r){return r.json().then(function(j){finish(!!(j&&j.ok===true),r.status===422&&j?j.message:null);});})
     .catch(function(){finish(false);});
 }
 function showFailure(status,f,subject,extra){
@@ -1732,7 +1739,7 @@ function showFailure(status,f,subject,extra){
     ev.preventDefault();if(f.elements.namedItem("_honey").value)return;
     btn.disabled=true;btn.textContent="Sending…";status.textContent="";status.classList.remove("status-error");
     var data=new FormData(f);data.delete("_next");data.delete("_honey");
-    saveOrder(f,data,function(){location.href="/thanks/";},function(){btn.disabled=false;btn.textContent="Try again";showFailure(status,f,"Cookie list or quote request","");});
+    saveOrder(f,data,function(){location.href="/thanks/";},function(message){btn.disabled=false;btn.textContent="Try again";if(message){status.textContent=message;status.classList.add("status-error");}else{showFailure(status,f,"Cookie list or quote request","");}});
   });
 })();
 
@@ -1749,9 +1756,8 @@ function showFailure(status,f,subject,extra){
   if(want&&prices[want]){var r=f.querySelector('input[name="box"][value="'+want+'"]');if(r)r.checked=true;}
   var occ=q.get("occasion");if(occ&&el("occasion").querySelector('option[value="'+occ+'"]'))el("occasion").value=occ;
   var msg=q.get("message");if(msg)el("card_message").value=msg.slice(0,300);
-  // Earliest date: two days out.
-  var d=new Date();d.setDate(d.getDate()+2);
-  el("delivery_date").min=d.getFullYear()+"-"+String(d.getMonth()+1).padStart(2,"0")+"-"+String(d.getDate()).padStart(2,"0");
+  // Keep the existing two-calendar-day checkout lead time in Toronto.
+  el("delivery_date").min=tcTorontoDate(2);
   // Order reference shared by the inbox email and the Stripe payment.
   var ref="TC-"+Date.now().toString(36).toUpperCase().slice(-5)+Math.random().toString(36).slice(2,5).toUpperCase();
   el("order_ref").value=ref;
@@ -1780,9 +1786,10 @@ function showFailure(status,f,subject,extra){
     var pay=link+(link.indexOf("?")<0?"?":"&")+"prefilled_email="+encodeURIComponent(email)+"&client_reference_id="+encodeURIComponent(ref);
     if(window.posthog)posthog.capture("checkout_submitted",{package:box(),occasion:el("occasion").value||null});
     var data=new FormData(f);data.delete("_next");data.delete("_honey");status.classList.remove("status-error");
-    saveOrder(f,data,function(){status.textContent="Taking you to secure payment…";location.href=pay;},function(){
+    saveOrder(f,data,function(){status.textContent="Taking you to secure payment…";location.href=pay;},function(message){
       btn.disabled=false;btn.textContent="Try again";
-      showFailure(status,f,"Cookie order "+ref,"Nothing has been charged.");
+      if(message){status.textContent=message;status.classList.add("status-error");}
+      else{showFailure(status,f,"Cookie order "+ref,"Nothing has been charged.");}
     });
   });
 })();
@@ -1882,7 +1889,7 @@ $FIELDS = $kind === 'checkout' ? [
     'recipient_name'    => ['Recipient', 100, true, false],
     'recipient_address' => ['Address', 200, true, false],
     'recipient_postal'  => ['Postal code', 8, true, false],
-    'delivery_date'     => ['Delivery date', 10, true, false],
+    'delivery_date'     => ['Delivery date', 11, true, false],
     'delivery_notes'    => ['Buzzer / delivery notes', 300, false, true],
     'recipient_phone'   => ["Recipient's phone", 30, false, false],
     'occasion'          => ['Occasion', 30, false, false],
@@ -1900,7 +1907,7 @@ $FIELDS = $kind === 'checkout' ? [
     'email'         => ['Email', 150, true, false],
     'phone'         => ['Phone', 30, false, false],
     'quantity'      => ['Recipients / quantity', 200, false, false],
-    'delivery_date' => ['Delivery date', 10, false, false],
+    'delivery_date' => ['Delivery date', 11, false, false],
     'area'          => ['Delivery area', 40, false, false],
     'dietary'       => ['Dietary', 40, false, false],
     'budget'        => ['Budget', 100, false, false],
@@ -1916,8 +1923,20 @@ foreach ($FIELDS as $key => $f) {
     $data[$key] = $val;
 }
 if (!filter_var($data['email'], FILTER_VALIDATE_EMAIL)) { reply(false, 'Please check your email address.', 422); }
-if ($data['delivery_date'] !== '' && !preg_match('/^\d{4}-\d{2}-\d{2}$/', $data['delivery_date'])) {
-    reply(false, 'Please pick a delivery date.', 422);
+$tz = new DateTimeZone('America/Toronto');
+if ($data['delivery_date'] !== '') {
+    $date = $data['delivery_date'];
+    $d = DateTimeImmutable::createFromFormat('!Y-m-d', $date, $tz);
+    if (!preg_match('/^[0-9]{4}-[0-9]{2}-[0-9]{2}$/D', $date) || !$d || $d->format('Y-m-d') !== $date) {
+        reply(false, 'Please pick a valid delivery date.', 422);
+    }
+    $today = new DateTimeImmutable('today', $tz);
+    $min = $kind === 'checkout' ? $today->modify('+2 days') : $today;
+    if ($d < $min) {
+        $when = $min->format('D M j, Y');
+        reply(false, "Please choose a delivery date on or after $when (Toronto time).", 422);
+    }
+    $data['delivery_date'] = $d->format('D M j, Y');
 }
 if ($kind === 'checkout') {
     if (!isset($BOXES[$data['box']])) { reply(false, 'Please choose a box.', 422); }
@@ -1930,18 +1949,12 @@ if ($kind === 'checkout') {
     $data['recipient_postal'] = substr($pc, 0, 3) . ' ' . substr($pc, 3);
 }
 
-if ($data['delivery_date'] !== '') {
-    $d = DateTime::createFromFormat('!Y-m-d', $data['delivery_date']);
-    if ($d) { $data['delivery_date'] = $d->format('D M j, Y'); }
-}
-
 $staging = stripos((string)($_SERVER['HTTP_HOST'] ?? ''), 'staging.') === 0;
 $subject = ($staging ? '[STAGING] ' : '') . ($kind === 'checkout'
     ? "New order {$data['order_ref']}: {$data['box']} for {$data['recipient_name']}, {$data['delivery_date']}"
     : "New list/quote request: {$data['package']} from {$data['name']}");
 $subject = one_line($subject, 180);
 
-$tz = new DateTimeZone('America/Toronto');
 $lines = [];
 $lines[] = $kind === 'checkout'
     ? "New cookie order. The buyer is now paying on Stripe; match it by the reference below (Stripe: Payments > client reference ID)."
@@ -1989,7 +2002,7 @@ def llms_txt():
              "- Occasions: holidays, birthdays, thank-you, get well, congratulations, sympathy, family in Toronto, just because",
              "- For business: 10 boxes to 10 Toronto addresses $590; custom logo cookies bakery quote + 20% (min $79)",
              "- City of Toronto delivery included; rest of GTA quoted",
-             f"- 2026 holiday deadline: order by {CONFIG['ORDER_BY']} for delivery by {CONFIG['DELIVER_BY']}", "",
+             f"- {HOLIDAY_AVAILABILITY} Delivery dates are confirmed by email.", "",
              "## Pages",
              f"- [Corporate cookie gifts Toronto]({BASE}/corporate-cookie-gifts-toronto/): packages, prices, uses",
              ] + [f"- [{p['name']}]({BASE}/{p['slug']}/): {p['short']}" for p in PACKAGES] + [

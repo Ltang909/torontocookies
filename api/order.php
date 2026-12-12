@@ -92,7 +92,7 @@ $FIELDS = $kind === 'checkout' ? [
     'recipient_name'    => ['Recipient', 100, true, false],
     'recipient_address' => ['Address', 200, true, false],
     'recipient_postal'  => ['Postal code', 8, true, false],
-    'delivery_date'     => ['Delivery date', 10, true, false],
+    'delivery_date'     => ['Delivery date', 11, true, false],
     'delivery_notes'    => ['Buzzer / delivery notes', 300, false, true],
     'recipient_phone'   => ["Recipient's phone", 30, false, false],
     'occasion'          => ['Occasion', 30, false, false],
@@ -110,7 +110,7 @@ $FIELDS = $kind === 'checkout' ? [
     'email'         => ['Email', 150, true, false],
     'phone'         => ['Phone', 30, false, false],
     'quantity'      => ['Recipients / quantity', 200, false, false],
-    'delivery_date' => ['Delivery date', 10, false, false],
+    'delivery_date' => ['Delivery date', 11, false, false],
     'area'          => ['Delivery area', 40, false, false],
     'dietary'       => ['Dietary', 40, false, false],
     'budget'        => ['Budget', 100, false, false],
@@ -126,8 +126,20 @@ foreach ($FIELDS as $key => $f) {
     $data[$key] = $val;
 }
 if (!filter_var($data['email'], FILTER_VALIDATE_EMAIL)) { reply(false, 'Please check your email address.', 422); }
-if ($data['delivery_date'] !== '' && !preg_match('/^\d{4}-\d{2}-\d{2}$/', $data['delivery_date'])) {
-    reply(false, 'Please pick a delivery date.', 422);
+$tz = new DateTimeZone('America/Toronto');
+if ($data['delivery_date'] !== '') {
+    $date = $data['delivery_date'];
+    $d = DateTimeImmutable::createFromFormat('!Y-m-d', $date, $tz);
+    if (!preg_match('/^[0-9]{4}-[0-9]{2}-[0-9]{2}$/D', $date) || !$d || $d->format('Y-m-d') !== $date) {
+        reply(false, 'Please pick a valid delivery date.', 422);
+    }
+    $today = new DateTimeImmutable('today', $tz);
+    $min = $kind === 'checkout' ? $today->modify('+2 days') : $today;
+    if ($d < $min) {
+        $when = $min->format('D M j, Y');
+        reply(false, "Please choose a delivery date on or after $when (Toronto time).", 422);
+    }
+    $data['delivery_date'] = $d->format('D M j, Y');
 }
 if ($kind === 'checkout') {
     if (!isset($BOXES[$data['box']])) { reply(false, 'Please choose a box.', 422); }
@@ -140,18 +152,12 @@ if ($kind === 'checkout') {
     $data['recipient_postal'] = substr($pc, 0, 3) . ' ' . substr($pc, 3);
 }
 
-if ($data['delivery_date'] !== '') {
-    $d = DateTime::createFromFormat('!Y-m-d', $data['delivery_date']);
-    if ($d) { $data['delivery_date'] = $d->format('D M j, Y'); }
-}
-
 $staging = stripos((string)($_SERVER['HTTP_HOST'] ?? ''), 'staging.') === 0;
 $subject = ($staging ? '[STAGING] ' : '') . ($kind === 'checkout'
     ? "New order {$data['order_ref']}: {$data['box']} for {$data['recipient_name']}, {$data['delivery_date']}"
     : "New list/quote request: {$data['package']} from {$data['name']}");
 $subject = one_line($subject, 180);
 
-$tz = new DateTimeZone('America/Toronto');
 $lines = [];
 $lines[] = $kind === 'checkout'
     ? "New cookie order. The buyer is now paying on Stripe; match it by the reference below (Stripe: Payments > client reference ID)."
