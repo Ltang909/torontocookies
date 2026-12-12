@@ -1,3 +1,10 @@
+// Compute the Toronto calendar date, then add whole calendar days across DST.
+function tcTorontoDate(days, now){
+  var parts=new Intl.DateTimeFormat("en-US",{timeZone:"America/Toronto",year:"numeric",month:"2-digit",day:"2-digit"})
+    .formatToParts(now||new Date());
+  var date={};parts.forEach(function(p){date[p.type]=Number(p.value);});
+  return new Date(Date.UTC(date.year,date.month-1,date.day+days)).toISOString().slice(0,10);
+}
 (function(){
   // Prefill the package on /order/?package=...
   var sel=document.getElementById('package');
@@ -38,7 +45,7 @@
     function val(k){var e=el(k);return e?e.value:"";}
     function out(k,v){var e=root.querySelector('[data-out="'+k+'"]');if(e)e.textContent=v;}
     function choice(){return cfg.formats[Math.max(0,Math.min(cfg.formats.length-1,Number(val("format"))||0))];}
-    var date=el("date");if(date){var d=new Date();date.min=d.getFullYear()+"-"+String(d.getMonth()+1).padStart(2,"0")+"-"+String(d.getDate()).padStart(2,"0");}
+    var date=el("date");if(date)date.min=tcTorontoDate(0);
     function render(){
       var f=choice(),custom=f.model==="printed"||f.model==="decorated",fixed=f.model==="box"||f.model==="campaign",rush=f.model==="rush";
       root.querySelector("[data-custom-price]").hidden=!custom;
@@ -65,10 +72,12 @@
     render();
   }
   function prefill(){
-    var form=document.querySelector("form[data-track-form]");if(!form)return;var date=form.elements.namedItem("delivery_date");if(date){var d=new Date();date.min=d.getFullYear()+"-"+String(d.getMonth()+1).padStart(2,"0")+"-"+String(d.getDate()).padStart(2,"0");}var p=new URLSearchParams(location.search);if(!p.get("occasion"))return;
+    var form=document.querySelector("form[data-track-form]");if(!form)return;var date=form.elements.namedItem("delivery_date");if(date)date.min=tcTorontoDate(0);var p=new URLSearchParams(location.search);
     function set(name,value){var e=form.elements.namedItem(name);if(e&&value)e.value=value;}
     function get(k){return (p.get(k)||"").slice(0,500);}
     var allowed=["single-gift","office-tray","client-gift-pack","logo-cookies","not-sure"];if(allowed.indexOf(get("package"))>=0)set("package",get("package"));
+    if(get("area")==="gta")set("area","Elsewhere in the GTA");
+    if(!get("occasion"))return;
     set("quantity",get("quantity"));set("budget","Total: "+get("budget")+(get("target")?" (target "+get("target")+")":""));set("delivery_date",get("delivery_date"));if(get("area"))set("area",get("area"));else if(get("delivery").includes("GTA"))set("area","Elsewhere in the GTA");set("dietary",get("dietary"));
     var n=["Occasion: "+get("occasion"),"Requested format: "+get("format"),"Packaging: "+get("packaging"),"Personalization: "+get("personalization"),"Delivery: "+get("delivery")+(get("time")?" by "+get("time"):""),"Planning budget: "+get("budget")];
     try{var stored=JSON.parse(sessionStorage.getItem("tc_planner_notes")||"null");if(stored&&stored.slug===get("occasion")&&stored.format===get("format")){if(stored.message)n.push("Customer notes: "+String(stored.message).slice(0,300));if(stored.notes)n.push("Planner assumptions: "+String(stored.notes).slice(0,500));}sessionStorage.removeItem("tc_planner_notes");}catch(e){}
@@ -81,11 +90,10 @@
 function inboxOf(f){return f.dataset.inbox||"";}
 function saveOrder(f,data,ok,fail){
   var url=f.getAttribute("action");
-  var done=false,finish=function(good){if(done)return;done=true;clearTimeout(t);(good?ok:fail)();};
+  var done=false,finish=function(good,message){if(done)return;done=true;clearTimeout(t);(good?ok:fail)(message);};
   var t=setTimeout(function(){finish(false);},12000);
   fetch(url,{method:"POST",body:data,headers:{Accept:"application/json"}})
-    .then(function(r){return r.json();})
-    .then(function(j){finish(!!(j&&j.ok===true));})
+    .then(function(r){return r.json().then(function(j){finish(!!(j&&j.ok===true),r.status===422&&j?j.message:null);});})
     .catch(function(){finish(false);});
 }
 function showFailure(status,f,subject,extra){
@@ -107,7 +115,7 @@ function showFailure(status,f,subject,extra){
     ev.preventDefault();if(f.elements.namedItem("_honey").value)return;
     btn.disabled=true;btn.textContent="Sending…";status.textContent="";status.classList.remove("status-error");
     var data=new FormData(f);data.delete("_next");data.delete("_honey");
-    saveOrder(f,data,function(){location.href="/thanks/";},function(){btn.disabled=false;btn.textContent="Try again";showFailure(status,f,"Cookie list or quote request","");});
+    saveOrder(f,data,function(){location.href="/thanks/";},function(message){btn.disabled=false;btn.textContent="Try again";if(message){status.textContent=message;status.classList.add("status-error");}else{showFailure(status,f,"Cookie list or quote request","");}});
   });
 })();
 
@@ -124,9 +132,8 @@ function showFailure(status,f,subject,extra){
   if(want&&prices[want]){var r=f.querySelector('input[name="box"][value="'+want+'"]');if(r)r.checked=true;}
   var occ=q.get("occasion");if(occ&&el("occasion").querySelector('option[value="'+occ+'"]'))el("occasion").value=occ;
   var msg=q.get("message");if(msg)el("card_message").value=msg.slice(0,300);
-  // Earliest date: two days out.
-  var d=new Date();d.setDate(d.getDate()+2);
-  el("delivery_date").min=d.getFullYear()+"-"+String(d.getMonth()+1).padStart(2,"0")+"-"+String(d.getDate()).padStart(2,"0");
+  // Keep the existing two-calendar-day checkout lead time in Toronto.
+  el("delivery_date").min=tcTorontoDate(2);
   // Order reference shared by the inbox email and the Stripe payment.
   var ref="TC-"+Date.now().toString(36).toUpperCase().slice(-5)+Math.random().toString(36).slice(2,5).toUpperCase();
   el("order_ref").value=ref;
@@ -155,9 +162,10 @@ function showFailure(status,f,subject,extra){
     var pay=link+(link.indexOf("?")<0?"?":"&")+"prefilled_email="+encodeURIComponent(email)+"&client_reference_id="+encodeURIComponent(ref);
     if(window.posthog)posthog.capture("checkout_submitted",{package:box(),occasion:el("occasion").value||null});
     var data=new FormData(f);data.delete("_next");data.delete("_honey");status.classList.remove("status-error");
-    saveOrder(f,data,function(){status.textContent="Taking you to secure payment…";location.href=pay;},function(){
+    saveOrder(f,data,function(){status.textContent="Taking you to secure payment…";location.href=pay;},function(message){
       btn.disabled=false;btn.textContent="Try again";
-      showFailure(status,f,"Cookie order "+ref,"Nothing has been charged.");
+      if(message){status.textContent=message;status.classList.add("status-error");}
+      else{showFailure(status,f,"Cookie order "+ref,"Nothing has been charged.");}
     });
   });
 })();

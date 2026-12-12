@@ -95,7 +95,7 @@ posthog.register({site:'torontocookies.ca',site_env:(location.hostname.indexOf('
 </head>
 <body>
 <a class="skip" href="#main">Skip to content</a>
-<div class="announce"><div class="wrap"><p>Holiday delivery: order by Wednesday, December 9, 2026 for delivery by Friday, December 18, 2026<span class="hide-s"> · Toronto delivery included</span></p></div></div>
+<div class="announce"><div class="wrap"><p>Holiday delivery subject to availability<span class="hide-s"> · Toronto delivery included</span></p></div></div>
 <header class="site-header"><div class="wrap">
 <a class="brand" href="/">Toronto Cookies</a>
 <nav aria-label="Main"><a href="/#boxes">Gift boxes</a><a href="/#occasions">Occasions</a><a href="/holiday-cookies-toronto/">Holidays</a><a href="/corporate-cookie-gifts-toronto/">For business</a><a href="/faq/">FAQ</a><a href="/send/" aria-current="page">Send cookies</a></nav>
@@ -104,6 +104,7 @@ posthog.register({site:'torontocookies.ca',site_env:(location.hostname.indexOf('
 <p class="crumbs"><a href="/">Home</a> › Send cookies</p>
 <h1>Send cookies</h1>
 <p class="lede">Tell us who they're for and what the card should say, then pay on Stripe's secure checkout. Delivery anywhere in the City of Toronto is included.</p>
+<p class="notice"><strong>Sending outside the city?</strong> <a href="/order/?area=gta">Get a GTA delivery quote</a>. We’ll confirm delivery and price before you pay.</p>
 <form class="checkout" id="checkout" action="/api/order.php" method="POST" data-checkout data-inbox="orders@torontocookies.ca" data-links="{&quot;single-gift&quot;: &quot;https://buy.stripe.com/cNidR87XF4IRgj69y29ws02&quot;, &quot;office-tray&quot;: &quot;https://buy.stripe.com/eVq3cua5N2AJgj6dOi9ws03&quot;}" data-prices="{&quot;single-gift&quot;: {&quot;name&quot;: &quot;The gift box&quot;, &quot;price&quot;: 59}, &quot;office-tray&quot;: {&quot;name&quot;: &quot;The sharing box&quot;, &quot;price&quot;: 129}}" data-ideas="{&quot;holidays&quot;: [&quot;Warm wishes for the holidays!&quot;, &quot;Happy holidays from our home to yours.&quot;, &quot;Thinking of you this season. Enjoy!&quot;], &quot;birthday&quot;: [&quot;Happy birthday! Wish I could be there to eat these with you.&quot;, &quot;Another trip around the sun. Treat yourself.&quot;, &quot;Hope today is full of good things, starting with these.&quot;], &quot;thank-you&quot;: [&quot;Thank you for everything this year. You made a difference.&quot;, &quot;Dinner was wonderful. Thank you for having us.&quot;, &quot;You went above and beyond. Thank you.&quot;], &quot;get-well&quot;: [&quot;Thinking of you. No need to reply.&quot;, &quot;Rest up. These are for whenever you feel like it.&quot;, &quot;Sending a hug in cookie form.&quot;], &quot;congratulations&quot;: [&quot;Congratulations! So well deserved.&quot;, &quot;Welcome home! Here&#x27;s to the new place.&quot;, &quot;You did it! So proud of you.&quot;], &quot;sympathy&quot;: [&quot;We are thinking of you and your family.&quot;, &quot;With love and sympathy. No need to write back.&quot;, &quot;Holding you close in our thoughts.&quot;], &quot;family&quot;: [&quot;Wish I were at the table. These will have to do!&quot;, &quot;From far away, with love.&quot;, &quot;Miss you. Call you Sunday.&quot;], &quot;just-because&quot;: [&quot;Saw these and thought of you.&quot;, &quot;No reason. Just hope your week gets better.&quot;, &quot;You&#x27;ve been on my mind. Enjoy!&quot;]}">
 <input type="hidden" name="form" value="checkout">
 <input type="hidden" name="_next" value="/thanks/?details=1">
@@ -123,9 +124,9 @@ posthog.register({site:'torontocookies.ca',site_env:(location.hostname.indexOf('
 <label>Street address, with unit or apartment<input name="recipient_address" autocomplete="off" placeholder="e.g. 120 Harbord St, Unit 4" required></label>
 <div class="field-row">
 <label>Postal code<input name="recipient_postal" autocomplete="off" placeholder="M5S 1G6" pattern="[Mm]\d[A-Za-z] ?\d[A-Za-z]\d" title="A City of Toronto postal code starts with M, like M5S 1G6" maxlength="7" required></label>
-<label>Delivery date<input type="date" name="delivery_date" min="2026-12-09" required></label>
+<label>Delivery date<input type="date" name="delivery_date" required></label>
 </div>
-<p class="hint">Toronto postal codes start with M. Most orders need 2 business days. Elsewhere in the GTA, or need it sooner? <a href="mailto:orders@torontocookies.ca?subject=Cookie%20delivery%20question">Email us</a> and we'll check.</p>
+<p class="hint">Toronto checkout needs at least two days’ notice. Need it sooner? <a href="mailto:orders@torontocookies.ca?subject=Cookie%20delivery%20question">Email us</a> and we'll check.</p>
 <label>Buzzer code or delivery notes <span class="opt">optional</span><input name="delivery_notes" autocomplete="off" placeholder="e.g. Buzz 402, or leave with the concierge"></label>
 <label>Their phone, for the courier <span class="opt">optional</span><input type="tel" name="recipient_phone" autocomplete="off"></label>
 </fieldset>
@@ -198,6 +199,6 @@ posthog.register({site:'torontocookies.ca',site_env:(location.hostname.indexOf('
 </div>
 <div class="footer-bottom"><p>Prices in CAD · Delivery included anywhere in the City of Toronto · orders@torontocookies.ca</p><p>© 2026 Toronto Cookies</p></div>
 </div></footer>
-<script src="../assets/site.js?v=10" defer></script>
+<script src="../assets/site.js?v=12" defer></script>
 </body>
 </html>
