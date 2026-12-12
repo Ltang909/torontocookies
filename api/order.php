@@ -112,6 +112,7 @@ $FIELDS = $kind === 'checkout' ? [
     'quantity'      => ['Recipients / quantity', 200, false, false],
     'delivery_date' => ['Delivery date', 11, false, false],
     'area'          => ['Delivery area', 40, false, false],
+    'delivery_location' => ['Delivery city / postal code(s)', 200, false, false],
     'dietary'       => ['Dietary', 40, false, false],
     'budget'        => ['Budget', 100, false, false],
     'notes'         => ['Recipients, messages, notes', 6000, false, true],

@@ -119,7 +119,7 @@ FAQ = [
     ("How do I pay?",
      "By credit or debit card on Stripe's secure checkout, right after you fill in the recipient and your note. Businesses can also ask for an invoice."),
     ("Where do you deliver?",
-     "Anywhere in the City of Toronto, including North York, Scarborough, Etobicoke, East York and York, with delivery included in the price. Elsewhere in the GTA (Mississauga, Markham, Vaughan, Richmond Hill and more) is quoted: email us or use the business quote form."),
+     "Anywhere in the City of Toronto, including North York, Scarborough, Etobicoke, East York and York, with delivery included in the price. Elsewhere in the GTA (Mississauga, Markham, Vaughan, Richmond Hill and more) is quoted for single boxes and larger orders: use the quote form."),
     ("What if something goes wrong?",
      "If we cannot deliver on the date you picked, we email you within one business day with another date or a full refund, your choice. If a box arrives damaged, send a photo the same day and we will replace it."),
     ("Can I choose the flavours?",
@@ -408,7 +408,7 @@ def page(path, title, desc, body, schema_nodes, h_crumbs=None, preload=None, ble
 </div>
 <div class="footer-bottom"><p>Prices in CAD · Delivery included anywhere in the City of Toronto · {CONFIG['ORDER_EMAIL']}</p><p>© 2026 Toronto Cookies</p></div>
 </div></footer>
-<script src="{assets}site.js?v=11" defer></script>
+<script src="{assets}site.js?v=12" defer></script>
 </body>
 </html>
 """
@@ -634,6 +634,7 @@ def build_pages():
 <h1>Fresh cookies, delivered to someone in Toronto</h1>
 <p class="lede">Six bakery-fresh cookies in a gift box, with your note on a card, at their door. <strong>$59, delivery included</strong> anywhere in the city.</p>
 <p class="cta-row"><a class="btn" href="{send_url("single-gift")}" data-track="hero_cta_clicked" data-package="single-gift">Send a box</a> <a class="btn btn-ghost" href="#occasions">Shop by occasion</a></p>
+<p class="small">Delivering outside the city? <a href="/order/?area=gta&amp;package=single-gift">Get a GTA delivery quote</a> for one box or more.</p>
 <ul class="ticks"><li>Baked fresh by licensed Toronto bakeries</li><li>Your words on a card, never an ad</li><li>Your date, or a full refund</li></ul>
 </div>
 <figure class="hero-visual"><img src="{HERO['src']}" srcset="{HERO['srcset']}" sizes="{HERO['sizes']}" alt="{e(HERO['alt'])}" width="{HERO['w']}" height="{HERO['h']}" fetchpriority="high" decoding="async"></figure>
@@ -794,6 +795,7 @@ def build_pages():
     body = f"""<p class="crumbs"><a href="/">Home</a> › Send cookies</p>
 <h1>Send cookies</h1>
 <p class="lede">Tell us who they're for and what the card should say, then pay on Stripe's secure checkout. Delivery anywhere in the City of Toronto is included.</p>
+<p class="notice"><strong>Sending outside the city?</strong> <a href="/order/?area=gta">Get a GTA delivery quote</a>. We’ll confirm delivery and price before you pay.</p>
 <form class="checkout" id="checkout" action="/api/order.php" method="POST" data-checkout data-inbox="{CONFIG['ORDER_EMAIL']}" data-links="{links_json}" data-prices="{prices_json}" data-ideas="{e(json.dumps(CARD_IDEAS))}">
 <input type="hidden" name="form" value="checkout">
 <input type="hidden" name="_next" value="/thanks/?details=1">
@@ -811,7 +813,7 @@ def build_pages():
 <label>Postal code<input name="recipient_postal" autocomplete="off" placeholder="M5S 1G6" pattern="[Mm]\\d[A-Za-z] ?\\d[A-Za-z]\\d" title="A City of Toronto postal code starts with M, like M5S 1G6" maxlength="7" required></label>
 <label>Delivery date<input type="date" name="delivery_date" required></label>
 </div>
-<p class="hint">Toronto postal codes start with M. Most orders need 2 business days. Elsewhere in the GTA, or need it sooner? <a href="mailto:{CONFIG['ORDER_EMAIL']}?subject=Cookie%20delivery%20question">Email us</a> and we'll check.</p>
+<p class="hint">Toronto checkout needs at least two days’ notice. Need it sooner? <a href="mailto:{CONFIG['ORDER_EMAIL']}?subject=Cookie%20delivery%20question">Email us</a> and we'll check.</p>
 <label>Buzzer code or delivery notes <span class="opt">optional</span><input name="delivery_notes" autocomplete="off" placeholder="e.g. Buzz 402, or leave with the concierge"></label>
 <label>Their phone, for the courier <span class="opt">optional</span><input type="tel" name="recipient_phone" autocomplete="off"></label>
 </fieldset>
@@ -858,9 +860,9 @@ def build_pages():
     # Business orders, lists and quotes
     opts = "".join(f'<option value="{p["id"]}">{e(p["name"])} ({e(p["price_label"])})</option>' for p in PACKAGES)
     body = f"""<p class="crumbs"><a href="/">Home</a> › <a href="/corporate-cookie-gifts-toronto/">For business</a> › Lists and quotes</p>
-<h1>Send us your list</h1>
-<p class="lede">For several recipients, an office, an event, or logo cookies. We reply within one business day with the bakery, delivery date and final price, plus a secure payment link or invoice. <strong>You're not charged until you approve.</strong></p>
-<p class="notice"><strong>Sending one box?</strong> Skip the wait and <a href="/send/">check out here</a> in about two minutes.</p>
+<h1>Request a cookie delivery quote</h1>
+<p class="lede">Request delivery for one box or many across the Greater Toronto Area. Tell us where it’s going and when you need it. We’ll confirm availability and the total, including any delivery fee, before you pay.</p>
+<p class="notice"><strong>Sending one box within the City of Toronto?</strong> <a href="/send/">Check out online</a> with delivery included.</p>
 <form class="order" action="/api/order.php" method="POST" data-track-form="quote_submitted" data-inbox="{CONFIG['ORDER_EMAIL']}">
 <input type="hidden" name="form" value="quote">
 <input type="hidden" name="_next" value="/thanks/">
@@ -873,6 +875,7 @@ def build_pages():
 <label>How many recipients or cookies?<input name="quantity" placeholder="e.g. 12 friends and family, or 1 tray for 15 people"></label>
 <label>Delivery date needed<input type="date" name="delivery_date"></label>
 <label>Delivery area<select name="area"><option>City of Toronto</option><option>Elsewhere in the GTA</option><option>Mix of both</option></select></label>
+<label>Delivery city or town and postal code(s) <span class="opt">optional if not known yet</span><input name="delivery_location" maxlength="200" placeholder="e.g. Mississauga, L5B 1M5"></label>
 <label>Dietary needs<select name="dietary"><option>None</option><option>Nut-free</option><option>Vegan</option><option>Other (add in notes)</option></select></label>
 <label>Budget, per recipient or total <span class="opt">optional</span><input name="budget" placeholder="e.g. $59 each or $600 total"></label>
 <label>Recipients, card messages, logo, anything else<textarea name="notes" rows="6" placeholder="Paste names, addresses and messages, or say you'll email a spreadsheet"></textarea></label>
@@ -880,7 +883,7 @@ def build_pages():
 <p class="small">Prefer email? Send the spreadsheet to <a href="mailto:{CONFIG['ORDER_EMAIL']}?subject=Cookie%20gift%20list">{CONFIG['ORDER_EMAIL']}</a>. We use your details only to handle this order.</p>
 </form>"""
     out["order/index.html"] = page("/order/", "Send a List or Request a Quote | Toronto Cookies",
-        "Sending cookies to several people, an office or an event in Toronto? Send your list. We confirm the bakery, date and price within one business day.",
+        "Request a cookie delivery quote for one gift box, an office or an event in the Greater Toronto Area. Confirm the date and total before paying.",
         body, [], [("/", "Home"), ("/order/", "Lists and quotes")])
 
     out["thanks/index.html"] = page("/thanks/", "Thanks, we've got your request | Toronto Cookies",
@@ -1607,10 +1610,12 @@ JS += r"""
     render();
   }
   function prefill(){
-    var form=document.querySelector("form[data-track-form]");if(!form)return;var date=form.elements.namedItem("delivery_date");if(date)date.min=tcTorontoDate(0);var p=new URLSearchParams(location.search);if(!p.get("occasion"))return;
+    var form=document.querySelector("form[data-track-form]");if(!form)return;var date=form.elements.namedItem("delivery_date");if(date)date.min=tcTorontoDate(0);var p=new URLSearchParams(location.search);
     function set(name,value){var e=form.elements.namedItem(name);if(e&&value)e.value=value;}
     function get(k){return (p.get(k)||"").slice(0,500);}
     var allowed=["single-gift","office-tray","client-gift-pack","logo-cookies","not-sure"];if(allowed.indexOf(get("package"))>=0)set("package",get("package"));
+    if(get("area")==="gta")set("area","Elsewhere in the GTA");
+    if(!get("occasion"))return;
     set("quantity",get("quantity"));set("budget","Total: "+get("budget")+(get("target")?" (target "+get("target")+")":""));set("delivery_date",get("delivery_date"));if(get("area"))set("area",get("area"));else if(get("delivery").includes("GTA"))set("area","Elsewhere in the GTA");set("dietary",get("dietary"));
     var n=["Occasion: "+get("occasion"),"Requested format: "+get("format"),"Packaging: "+get("packaging"),"Personalization: "+get("personalization"),"Delivery: "+get("delivery")+(get("time")?" by "+get("time"):""),"Planning budget: "+get("budget")];
     try{var stored=JSON.parse(sessionStorage.getItem("tc_planner_notes")||"null");if(stored&&stored.slug===get("occasion")&&stored.format===get("format")){if(stored.message)n.push("Customer notes: "+String(stored.message).slice(0,300));if(stored.notes)n.push("Planner assumptions: "+String(stored.notes).slice(0,500));}sessionStorage.removeItem("tc_planner_notes");}catch(e){}
@@ -1909,6 +1914,7 @@ $FIELDS = $kind === 'checkout' ? [
     'quantity'      => ['Recipients / quantity', 200, false, false],
     'delivery_date' => ['Delivery date', 11, false, false],
     'area'          => ['Delivery area', 40, false, false],
+    'delivery_location' => ['Delivery city / postal code(s)', 200, false, false],
     'dietary'       => ['Dietary', 40, false, false],
     'budget'        => ['Budget', 100, false, false],
     'notes'         => ['Recipients, messages, notes', 6000, false, true],

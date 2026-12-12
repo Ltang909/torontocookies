@@ -4,13 +4,13 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Send a List or Request a Quote | Toronto Cookies</title>
-<meta name="description" content="Sending cookies to several people, an office or an event in Toronto? Send your list. We confirm the bakery, date and price within one business day.">
+<meta name="description" content="Request a cookie delivery quote for one gift box, an office or an event in the Greater Toronto Area. Confirm the date and total before paying.">
 <link rel="canonical" href="https://torontocookies.ca/order/">
 <script>if(location.hostname.indexOf('staging.')===0){var m=document.createElement('meta');m.name='robots';m.content='noindex,nofollow';document.head.appendChild(m);}</script>
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="Toronto Cookies">
 <meta property="og:title" content="Send a List or Request a Quote | Toronto Cookies">
-<meta property="og:description" content="Sending cookies to several people, an office or an event in Toronto? Send your list. We confirm the bakery, date and price within one business day.">
+<meta property="og:description" content="Request a cookie delivery quote for one gift box, an office or an event in the Greater Toronto Area. Confirm the date and total before paying.">
 <meta property="og:url" content="https://torontocookies.ca/order/">
 <meta property="og:image" content="https://torontocookies.ca/assets/logo.png">
 <meta property="og:locale" content="en_CA">
@@ -102,9 +102,9 @@ posthog.register({site:'torontocookies.ca',site_env:(location.hostname.indexOf('
 </div></header>
 <main id="main" class="wrap page">
 <p class="crumbs"><a href="/">Home</a> › <a href="/corporate-cookie-gifts-toronto/">For business</a> › Lists and quotes</p>
-<h1>Send us your list</h1>
-<p class="lede">For several recipients, an office, an event, or logo cookies. We reply within one business day with the bakery, delivery date and final price, plus a secure payment link or invoice. <strong>You're not charged until you approve.</strong></p>
-<p class="notice"><strong>Sending one box?</strong> Skip the wait and <a href="/send/">check out here</a> in about two minutes.</p>
+<h1>Request a cookie delivery quote</h1>
+<p class="lede">Request delivery for one box or many across the Greater Toronto Area. Tell us where it’s going and when you need it. We’ll confirm availability and the total, including any delivery fee, before you pay.</p>
+<p class="notice"><strong>Sending one box within the City of Toronto?</strong> <a href="/send/">Check out online</a> with delivery included.</p>
 <form class="order" action="/api/order.php" method="POST" data-track-form="quote_submitted" data-inbox="orders@torontocookies.ca">
 <input type="hidden" name="form" value="quote">
 <input type="hidden" name="_next" value="/thanks/">
@@ -117,6 +117,7 @@ posthog.register({site:'torontocookies.ca',site_env:(location.hostname.indexOf('
 <label>How many recipients or cookies?<input name="quantity" placeholder="e.g. 12 friends and family, or 1 tray for 15 people"></label>
 <label>Delivery date needed<input type="date" name="delivery_date"></label>
 <label>Delivery area<select name="area"><option>City of Toronto</option><option>Elsewhere in the GTA</option><option>Mix of both</option></select></label>
+<label>Delivery city or town and postal code(s) <span class="opt">optional if not known yet</span><input name="delivery_location" maxlength="200" placeholder="e.g. Mississauga, L5B 1M5"></label>
 <label>Dietary needs<select name="dietary"><option>None</option><option>Nut-free</option><option>Vegan</option><option>Other (add in notes)</option></select></label>
 <label>Budget, per recipient or total <span class="opt">optional</span><input name="budget" placeholder="e.g. $59 each or $600 total"></label>
 <label>Recipients, card messages, logo, anything else<textarea name="notes" rows="6" placeholder="Paste names, addresses and messages, or say you'll email a spreadsheet"></textarea></label>
@@ -156,6 +157,6 @@ posthog.register({site:'torontocookies.ca',site_env:(location.hostname.indexOf('
 </div>
 <div class="footer-bottom"><p>Prices in CAD · Delivery included anywhere in the City of Toronto · orders@torontocookies.ca</p><p>© 2026 Toronto Cookies</p></div>
 </div></footer>
-<script src="../assets/site.js?v=11" defer></script>
+<script src="../assets/site.js?v=12" defer></script>
 </body>
 </html>

@@ -91,7 +91,7 @@
      "name": "Where do you deliver?",
      "acceptedAnswer": {
       "@type": "Answer",
-      "text": "Anywhere in the City of Toronto, including North York, Scarborough, Etobicoke, East York and York, with delivery included in the price. Elsewhere in the GTA (Mississauga, Markham, Vaughan, Richmond Hill and more) is quoted: email us or use the business quote form."
+      "text": "Anywhere in the City of Toronto, including North York, Scarborough, Etobicoke, East York and York, with delivery included in the price. Elsewhere in the GTA (Mississauga, Markham, Vaughan, Richmond Hill and more) is quoted for single boxes and larger orders: use the quote form."
      }
     },
     {
@@ -196,6 +196,7 @@ posthog.register({site:'torontocookies.ca',site_env:(location.hostname.indexOf('
 <h1>Fresh cookies, delivered to someone in Toronto</h1>
 <p class="lede">Six bakery-fresh cookies in a gift box, with your note on a card, at their door. <strong>$59, delivery included</strong> anywhere in the city.</p>
 <p class="cta-row"><a class="btn" href="/send/?box=single-gift" data-track="hero_cta_clicked" data-package="single-gift">Send a box</a> <a class="btn btn-ghost" href="#occasions">Shop by occasion</a></p>
+<p class="small">Delivering outside the city? <a href="/order/?area=gta&amp;package=single-gift">Get a GTA delivery quote</a> for one box or more.</p>
 <ul class="ticks"><li>Baked fresh by licensed Toronto bakeries</li><li>Your words on a card, never an ad</li><li>Your date, or a full refund</li></ul>
 </div>
 <figure class="hero-visual"><img src="/assets/gourmet-gift-box.webp" srcset="/assets/gourmet-gift-box.webp 358w" sizes="(min-width: 800px) 42vw, 100vw" alt="A box of whole cookies with a ribbon, ready to give" width="358" height="358" fetchpriority="high" decoding="async"></figure>
@@ -272,7 +273,7 @@ posthog.register({site:'torontocookies.ca',site_env:(location.hostname.indexOf('
 <h2>Common questions</h2>
 <details><summary>How does Toronto Cookies work?</summary><p>Pick a box, write your note, and tell us who it is for and when it should arrive. You pay by card at checkout. A licensed Toronto bakery bakes the cookies fresh, we add your card, and the box is delivered to their door. We email you to confirm the delivery date within one business day.</p></details>
 <details><summary>How much does it cost?</summary><p>The gift box (6 cookies) is $59 and the sharing box (24 to 30 cookies) is $129, both with delivery anywhere in the City of Toronto and a printed card included. There is no extra delivery or service fee. Prices are in Canadian dollars. For businesses, ten boxes to ten addresses is $590, and logo cookies are quoted.</p></details>
-<details><summary>Where do you deliver?</summary><p>Anywhere in the City of Toronto, including North York, Scarborough, Etobicoke, East York and York, with delivery included in the price. Elsewhere in the GTA (Mississauga, Markham, Vaughan, Richmond Hill and more) is quoted: email us or use the business quote form.</p></details>
+<details><summary>Where do you deliver?</summary><p>Anywhere in the City of Toronto, including North York, Scarborough, Etobicoke, East York and York, with delivery included in the price. Elsewhere in the GTA (Mississauga, Markham, Vaughan, Richmond Hill and more) is quoted for single boxes and larger orders: use the quote form.</p></details>
 <details><summary>Can I still order holiday cookie gifts for 2026?</summary><p>Holiday delivery subject to availability. Choose a date and we’ll confirm it by email, or refund you in full if we can’t make it.</p></details>
 <details><summary>What if something goes wrong?</summary><p>If we cannot deliver on the date you picked, we email you within one business day with another date or a full refund, your choice. If a box arrives damaged, send a photo the same day and we will replace it.</p></details>
 <details><summary>Can I send cookies to more than one person?</summary><p>Yes. Each box goes to one address, so check out once per person, or send us the list and we will set it up for you in one payment: ten boxes to ten Toronto addresses is $590, the same $59 per box. Businesses with longer lists can use the business quote form.</p></details>
@@ -311,6 +312,6 @@ posthog.register({site:'torontocookies.ca',site_env:(location.hostname.indexOf('
 </div>
 <div class="footer-bottom"><p>Prices in CAD · Delivery included anywhere in the City of Toronto · orders@torontocookies.ca</p><p>© 2026 Toronto Cookies</p></div>
 </div></footer>
-<script src="assets/site.js?v=11" defer></script>
+<script src="assets/site.js?v=12" defer></script>
 </body>
 </html>
