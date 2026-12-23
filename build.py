@@ -701,8 +701,8 @@ def build_pages():
 {faq_html(home_faq)}
 <p class="after-list"><a class="text-link" href="/faq/">All questions</a></p>
 </div></section>"""
-    out["index.html"] = page("/", "Cookie Gift Delivery in Toronto from $59 | Toronto Cookies",
-        "Send fresh cookies from a Toronto bakery with your note, delivered to their door. $59 gift box, delivery included. Holiday delivery subject to availability.",
+    out["index.html"] = page("/", "Cookies Toronto: Cookie Gifts Delivered from $59 | Toronto Cookies",
+        "Cookies in Toronto, baked fresh by licensed bakeries and delivered with your note. Gift boxes $59, office trays $129, ten-box client packs $590. Delivery included.",
         body, [faq_schema(home_faq)] + [product_schema(p) for p in boxes],
         preload=HERO["src"], bleed=True, preload_srcset=HERO["srcset"], preload_sizes=HERO["sizes"])
 
