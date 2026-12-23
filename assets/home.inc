@@ -9,7 +9,7 @@
 <meta property="og:title" content="{{title}}">
 <meta property="og:image" content="https://torontocookies.ca/assets/banner.webp">
 <link rel="icon" href="/assets/logo.png">
-<link rel="stylesheet" href="/assets/directory.css?v=1">
+<link rel="stylesheet" href="/assets/directory.css?v=2">
 {{extra}}
 {{tracking}}
 <script defer src="/assets/listings.js?v=1"></script>
