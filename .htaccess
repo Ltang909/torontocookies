@@ -39,9 +39,9 @@ Header always set Referrer-Policy "strict-origin-when-cross-origin"
 Header always set X-Frame-Options "SAMEORIGIN"
 Header always set Permissions-Policy "camera=(), microphone=(), geolocation=()"
 # Staging must never be indexed, by subdomain or by path
-<If "%{HTTP_HOST} =~ /^staging\./i || %{REQUEST_URI} =~ m#^/staging(/|$)#i">
-Header always set X-Robots-Tag "noindex, nofollow"
-</If>
+SetEnvIfNoCase Host "^staging[.]" tc_preview=1
+SetEnvIfNoCase Request_URI "^/staging(/|$)" tc_preview=1
+Header always set X-Robots-Tag "noindex, nofollow" env=tc_preview
 <FilesMatch "^robots-staging\.txt$">
 Header always set X-Robots-Tag "noindex"
 </FilesMatch>
