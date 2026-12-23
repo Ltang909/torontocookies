@@ -2260,6 +2260,11 @@ def write(rel, content, mode="w"):
 
 def build():
     pages = build_pages()
+    with open(os.path.join(ROOT, 'assets/home.inc'),encoding='utf-8') as src:
+        tracking = POSTHOG.replace("person_profiles:", "autocapture:false,disable_session_recording:true,capture_pageview:false,capture_pageleave:false,person_profiles:")
+        tracking = tracking.replace('<script>',"<script>if(!location.hash.includes('/') && !location.search.includes('demo=1')){").replace('</script>','}</script>')
+        pages['index.html'] = src.read().replace('{{guard}}', STAGING_GUARD).replace('{{tracking}}', tracking)
+
     for rel, html_ in pages.items():
         write(rel, html_)
     write("assets/site.css", CSS)
