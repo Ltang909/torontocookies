@@ -9,11 +9,11 @@
 <meta property="og:title" content="{{title}}">
 <meta property="og:image" content="https://torontocookies.ca/assets/banner.webp">
 <link rel="icon" href="/assets/logo.png">
-<link rel="stylesheet" href="/assets/directory.css?v=2">
+<link rel="stylesheet" href="/assets/directory.css?v=3">
 {{extra}}
 {{tracking}}
-<script defer src="/assets/listings.js?v=1"></script>
-<script defer src="/assets/browse.js?v=1"></script>
+<script defer src="/assets/listings.js?v=2"></script>
+<script defer src="/assets/browse.js?v=2"></script>
 <script defer src="/assets/market.js?v=2"></script>
 </head>
 <body data-page="{{page}}" data-mode="{{mode}}" data-pick="{{pick}}">
@@ -46,7 +46,7 @@
 <div id="summary"></div>
 <div id="grid">{{fallback}}</div>
 <button id="more" hidden>Show more</button>
-<p id="fine">Prices in CAD before delivery. Checked Dec 23, 2026. Images illustrate flavours and styles. See each bakery’s site for photos and availability.</p>
+<p id="fine">Prices in CAD before delivery. Checked Dec 23, 2026. Photos come from bakery menus. We label illustrations. Check availability with the bakery.</p>
 </div></div>
 {{after}}
 </div></div>

@@ -28,7 +28,7 @@ function imageKey(i,s,t){
  const tests=[[/ube/,1],[/matcha|pandan/,4],[/red velvet/,6],[/marshmallow|s.mores|campfire|smores/,11],[/oreo|creamio|cookies.*cream/,7],[/pistachio|dubai/,13],[/raspberry|berry|cherry/,15],[/peanut|pb cup|reese/,5],[/oat|granola|breakfast/,8],[/shortbread|sabl|butter cookie|vanilla|almond|lemon/,12],[/ginger|molasses|snickerdo|cinnamon/,14],[/caramel|skor|toffee|caramilk|biscoff/,9],[/confetti|funfetti|sprinkle|unicorn|birthday/,2],[/monster|m&m|mini egg|pride|rainbow/,10],[/dark|truffle|brownie|double|triple|nutella|chocolate melt|crinkle|ferrero|hazelnut/,3],[/choc|chunk/,0]];
  return tests.find(([re])=>re.test(s))?.[1]??[25,18,0,26,23][i%5];
 }
-const photo=n=>`<div class="pic" aria-hidden="true" style="${n<16?'--xy:'+(n%4)*100/3+'% '+Math.floor(n/4)*100/3+'%':'--pic:url(/assets/'+pics[n-16]+'.webp);--size:cover'}"></div>`;
+const illustration=n=>`<div class="pic" aria-hidden="true" style="${n<16?'--xy:'+(n%4)*100/3+'% '+Math.floor(n/4)*100/3+'%':'--pic:url(/assets/'+pics[n-16]+'.webp);--size:cover'}"></div>`;
 const priority=[[1,'Chocolate Chip Cookie'],[15,'Ooh Bae'],[2,'Koala Matcha Cookie'],[3,'Double chocolate'],[0,'Red Velvet'],[4,'Funfetti Cookies'],[16,'Sticky Toffee Pudding'],[5,'Baked Oatmeal Chocolate Chip Cookies'],[43,'White Chocolate Raspberry Cheesecake'],[6,'Chocolate Chunk Cookie'],[27,'Custom Cookies'],[34,'Lemon Ricotta'],[14,'Signature Cookie Gift Box - 6 (Same Day Delivery)']];
 const seen={},list=raw.map(([i,name,price,unit,hint,source,id,tags],j)=>{
  const [shop,place,site,note,services,href]=B[i],s=(name+' '+hint).toLowerCase();
@@ -37,7 +37,7 @@ const seen={},list=raw.map(([i,name,price,unit,hint,source,id,tags],j)=>{
  const rate=n&&price?price/n:0;
  const rank=priority.findIndex(([k,v])=>i===k&&name===v);
  const order=rank<0?100+(seen[i]=(seen[i]||0)+1)*1000+i:rank;
- return {i,name,shop,price,unit,rate,minimum,id,place,site,note,source:source||site,href:urlFor(href),tags,services,img:imageKey(i,s,tags),order,terms:norm([name,hint,shop,place,tags.join(' '),services.replace('Custom','')].join(' ')),pack:tags.includes('Custom')?'Custom':n===1&&!minimum?'Single':n===12?'Dozen':n>1||tags.includes('Gifts')?'Pack':''}
+ return {photo:window.catalog.photos?.[id],i,name,shop,price,unit,rate,minimum,id,place,site,note,source:source||site,href:urlFor(href),tags,services,img:imageKey(i,s,tags),order,terms:norm([name,hint,shop,place,tags.join(' '),services.replace('Custom','')].join(' ')),pack:tags.includes('Custom')?'Custom':n===1&&!minimum?'Single':n===12?'Dozen':n>1||tags.includes('Gifts')?'Pack':''}
 }).sort((a,b)=>a.order-b.order);
 const byId=new Map(list.map(x=>[x.id,x])), q=$('#q'),area=$('#area'),sort=$('#sort'),grid=$('#grid'),dialog=$('#detail');
 let chip='',limit=16,comparison=new Set();
@@ -52,12 +52,23 @@ if(mode==='week' && new Date()>new Date('2026-12-28T05:00:00Z')){
 const favourite=x=>`<button class="like" data-save="${x.id}" aria-label="Save ${esc(x.name)}" aria-pressed="${likes.has(x.id)}">${icon('heart')}</button>`;
 const place=x=>`<div class="meta">${icon('pin')}${esc(x.place.replaceAll('|',' · '))}</div>`;
 const cost=x=>x.price?money(x.price):'';
+const covers=new Map();
+for(const x of list)if(x.photo&&!covers.has(x.i))covers.set(x.i,x);
+const photo=x=>{
+ const image=x.photo?`<img src="${esc(x.photo)}" alt="" loading="lazy" decoding="async" referrerpolicy="no-referrer">`:'';
+ return illustration(x.img).replace('</div>',image+'<span class="example">Illustration</span></div>');
+};
+document.addEventListener('error',event=>{
+ const img=event.target;
+ if(img.matches?.('.pic img'))img.remove();
+},true);
+const bakeryPhoto=x=>`<a class="photo-link out" href="${esc(x.source)}" target="_blank" rel="noopener noreferrer" aria-label="View ${esc(x.name)} at ${esc(x.shop)} (opens in a new tab)">${photo(x)}<span class="visit" aria-hidden="true">↗</span></a>`;
 function tile(x){
- if(isBrand)return `<article><a href="${x.href}">${photo(x.img)}${place(x)}<h3>${esc(x.shop)} ↗</h3><p>${esc(x.note)}</p></a></article>`;
- return `<article><a href="?${demo?'demo=1&':''}cookie=${x.id}" data-dish="${x.id}">${photo(x.img)}${place(x)}<div class="line"><h3>${esc(x.name)}</h3><span class="price">${cost(x)}</span></div></a>${favourite(x)}<div class="row"><a href="${x.href}">${esc(x.shop)}</a><small>${x.price?esc(x.unit||'starting price'):'See menu ↗'}</small></div>${mode==='saved'?`<label class="check"><input type="checkbox" data-compare="${x.id}" ${comparison.has(x.id)?'checked':''}> Compare</label>`:''}</article>`
+ if(isBrand)return `<article><a href="${x.href}">${photo(covers.get(x.i)||x)}${place(x)}<h3>${esc(x.shop)} ↗</h3><p>${esc(x.note)}</p></a></article>`;
+ return `<article>${bakeryPhoto(x)}<a href="?${demo?'demo=1&':''}cookie=${x.id}" data-dish="${x.id}">${place(x)}<div class="line"><h3>${esc(x.name)}</h3><span class="price">${cost(x)}</span></div></a>${favourite(x)}<div class="row"><a href="${x.href}">${esc(x.shop)}</a><small>${x.price?esc(x.unit||'starting price'):'See menu ↗'}</small></div>${mode==='saved'?`<label class="check"><input type="checkbox" data-compare="${x.id}" ${comparison.has(x.id)?'checked':''}> Compare</label>`:''}</article>`
 }
 function detail(x){
- $('#inside').innerHTML=photo(x.img)+`<div class="pad">${place(x)}<h2 id="dish">${esc(x.name)}</h2><a href="${x.href}">${esc(x.shop)} →</a><p><b>${x.price?(x.unit?'':'From ')+cost(x)+' '+esc(x.unit):'Check the bakery for pricing'}</b>${x.rate&&x.rate<x.price?' · '+money(x.rate)+' per cookie':''}${x.minimum?' · Minimum '+x.minimum+' cookies':''}</p><p>${esc(x.note)}</p><div class="links"><a class="btn out" href="${esc(x.source)}" target="_blank" rel="noopener">View at bakery ↗</a>${favourite(x)}</div><small>Illustrative image · Menu checked Dec 23, 2026. Confirm the price, availability and allergens with the baker.</small></div>`;
+ $('#inside').innerHTML=bakeryPhoto(x)+`<div class="pad">${place(x)}<h2 id="dish">${esc(x.name)}</h2><a href="${x.href}">${esc(x.shop)} →</a><p><b>${x.price?(x.unit?'':'From ')+cost(x)+' '+esc(x.unit):'Check the bakery for pricing'}</b>${x.rate&&x.rate<x.price?' · '+money(x.rate)+' per cookie':''}${x.minimum?' · Minimum '+x.minimum+' cookies':''}</p><p>${esc(x.note)}</p><div class="links"><a class="btn out" href="${esc(x.source)}" target="_blank" rel="noopener">View at bakery ↗</a>${favourite(x)}</div><small>Menu checked Dec 23, 2026. Confirm the price, availability and allergens with the baker.</small></div>`;
  if(!dialog.open)dialog.showModal();dialog.scrollTop=0;track('cookie_view',{cookie:x.id});
 }
 function address(){
