@@ -4,4 +4,4 @@ Edit assets/catalog.json, assets/home.inc, assets/browse.js and assets/directory
 
 The brand array fields are name, pipe-separated areas, source URL, editorial note and services. Each item holds a zero-based brand index, title, price in CAD (0 means unknown), unit, search tags and product URL (blank uses brand URL). Keep brand order stable. Refresh the date in the templates and the week expiry in browse.js when rechecking menus. Images are illustrative. Only publish owner photos with permission.
 
-The map shows area centres. Saved items and follows use the browser. Order matching, review of bakery profiles and referrals are manual through the orders inbox. The match API only runs on staging. Add ?demo=1 to try it without email. Never forward a private buyer link to a baker.
+The map shows area centres. Saved items and follows use the browser. Order matching, review of bakery profiles and referrals are manual through the orders inbox. The match API accepts same-origin submissions from staging and production. Merging staging into main deploys through Hostinger. Add ?demo=1 to try it without email. Never forward a private buyer link to a baker.

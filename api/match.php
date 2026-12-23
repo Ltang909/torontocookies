@@ -9,8 +9,9 @@ function result($data, $code=200) {
 }
 function fail($reason, $code=400) { result(['error'=>$reason],$code); }
 if ($_SERVER['REQUEST_METHOD']!=='POST') fail('Please use the form.',405);
-$host='staging.torontocookies.ca';
-if (($_SERVER['HTTP_HOST']??'')!==$host || ($_SERVER['HTTP_ORIGIN']??'')!=='https://'.$host) fail('Please use the staging site.',403);
+$host=$_SERVER['HTTP_HOST']??'';
+$staging=$host==='staging.torontocookies.ca';
+if ((!$staging && $host!=='torontocookies.ca') || ($_SERVER['HTTP_ORIGIN']??'')!=='https://'.$host) fail('Please use the form on Toronto Cookies.',403);
 if (($_SERVER['CONTENT_LENGTH']??0)>16000 || !empty($_POST['website'])) fail('Please check the form.');
 function field($key,$max=100,$needed=true) {
     $raw=$_POST[$key]??'';
@@ -59,12 +60,12 @@ if (random_int(0,15)===0) foreach(glob($dir.'/*') as $old) {
     if (@filemtime($old)<$now-(strpos(basename($old),'limit-')===0?1200:30*86400)) @unlink($old);
 }
 function notify($title,$info) {
-    global $demo;
+    global $demo, $staging;
     if ($demo) return;
     $to='orders@torontocookies.ca';
     $text='';
     foreach ($info as $k=>$v) $text.=$k.' = '.$v."\n";
-    if (!@mail($to,'[STAGING] '.$title,$text,"From: Toronto Cookies <$to>\r\nContent-Type: text/plain; charset=UTF-8",'-f'.$to)) fail('We could not send this. Please try again or email orders@torontocookies.ca.',502);
+    if (!@mail($to,($staging?'[STAGING] ':'').$title,$text,"From: Toronto Cookies <$to>\r\nContent-Type: text/plain; charset=UTF-8",'-f'.$to)) fail('We could not send this. Please try again or email orders@torontocookies.ca.',502);
 }
 function saveRecord($file,$obj) {
     $tmp=$file.'.'.token();
