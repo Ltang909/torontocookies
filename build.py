@@ -654,7 +654,7 @@ def build_pages():
 <p>One dated run for firms that ran out of December: order by <strong>Friday, January 8</strong>, and boxes land <strong>Thursday, January 14 and Friday, January 15</strong>. A $59 gift box per client, your note in every box, delivery included anywhere in the city. Ten clients? The ten-box pack is $590, one payment, we handle the list.</p>
 <p><strong>How the run works:</strong> it goes ahead once 10 boxes are spoken for. If we don't get there by January 8, every payment is refunded in full, automatically. No quote forms, no waiting on an email reply: you pay, we bake and deliver, or you get your money back.</p>
 <p class="cta-row"><a class="btn" href="{send_url("single-gift")}" data-track="jan_run_cta_clicked" data-package="single-gift">Order a thank-you box · $59</a> <a class="btn btn-ghost" href="/order/?package=client-gift-pack" data-track="jan_run_list_clicked" data-package="client-gift-pack">Send the ten-box list · $590</a></p>
-<p class="small">Run by a person, not a form: Toronto Cookies is operated by Leon Tang in Toronto. Questions before you order? Email <a href="mailto:orders@torontocookies.ca">orders@torontocookies.ca</a> and a human answers.</p>
+<p class="small">Questions before you order? Email <a href="mailto:orders@torontocookies.ca">orders@torontocookies.ca</a>.</p>
 </div></section>
 <section id="boxes" class="band"><div class="wrap">
 <h2>Choose a box</h2>
@@ -919,7 +919,7 @@ window.addEventListener('load',function(){if(window.posthog){posthog.capture(m?'
 <p class="lede">Toronto Cookies is the easy way to send someone in the city a box of really good cookies. You write the note. A local bakery bakes. We bring it to their door.</p>
 <p>Toronto has wonderful bakeries, but most of them aren't set up to take a gift order for someone else: a card, a delivery date, a buzzer code, a nut-free request. That part is what we do. We match every order to an established, licensed and inspected Toronto bakery that suits it, add your card, and handle the delivery, so the person on the other end just opens the door to cookies.</p>
 <p>We don't run a kitchen and we don't handle the food ourselves. We never put a logo, a price or an ad in the box: just the cookies and your words.</p>
-<p>Toronto Cookies is run by a person: Leon Tang, a marketer based in Toronto, who answers the orders inbox himself. If you email us, you're emailing him. Offices with a long list can use <a href="/corporate-cookie-gifts-toronto/">Cookies for business</a>. Toronto bakeries interested in working with us are welcome at the email below.</p>
+<p>Offices with a long list can use <a href="/corporate-cookie-gifts-toronto/">Cookies for business</a>. Toronto bakeries interested in working with us are welcome at the email below.</p>
 <p><a class="btn" href="/send/">Send cookies</a></p>""",
         [{"@type": "AboutPage", "url": BASE + "/about/", "about": {"@id": BASE + "/#org"}}], [("/", "Home"), ("/about/", "About")])
 
