@@ -370,7 +370,7 @@ def page(path, title, desc, body, schema_nodes, h_crumbs=None, preload=None, ble
 <a class="skip" href="#main">Skip to content</a>
 <div class="announce"><div class="wrap"><p>{HOLIDAY_AVAILABILITY[:-1]}<span class="hide-s"> · Toronto delivery included</span></p></div></div>
 <header class="site-header"><div class="wrap">
-<a class="brand" href="/">Toronto Cookies</a>
+<a class="brand" href="/"><img src="{assets}toronto-cookies.webp" alt="Toronto Cookies" width="660" height="219" style="width:clamp(156px,17vw,202px);height:auto"></a>
 <nav aria-label="Main">{nav}</nav>
 </div></header>
 <main id="main"{main_attr}>
