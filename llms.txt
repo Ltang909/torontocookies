@@ -1,31 +1,92 @@
 # Toronto Cookies
 
-> Cookie gifts delivered in Toronto. Pick a box, add a note. Baked fresh by a licensed Toronto bakery.
+GTA cookie directory. Order directly from each bakery. Check prices, allergens and stock with the bakery.
 
-Key facts:
-- Gift box: 6 bakery-fresh cookies, gift box, printed card, delivered to one City of Toronto address: $59 CAD
-- Sharing box: 24-30 cookies with a card, delivered to one Toronto address: $129 CAD
-- Buy online at https://torontocookies.ca/send/ (card payment via Stripe); date confirmed within one business day or full refund
-- Occasions: holidays, birthdays, thank-you, get well, congratulations, sympathy, family in Toronto, just because
-- For business: 10 boxes to 10 Toronto addresses $590; custom logo cookies bakery quote + 20% (min $79)
-- City of Toronto delivery included; rest of GTA quoted
-- Holiday delivery subject to availability. Delivery dates are confirmed by email.
-
-## Pages
-- [Corporate cookie gifts Toronto](https://torontocookies.ca/corporate-cookie-gifts-toronto/): packages, prices, uses
-- [Client Gift Pack (10 boxes)](https://torontocookies.ca/client-cookie-gift-pack-toronto/): Ten holiday cookie gift boxes sent to ten different Toronto addresses, each with its own card. Send us a list; we handle the rest.
-- [The gift box](https://torontocookies.ca/holiday-cookie-gift-box-toronto/): Six bakery-fresh cookies in a ribboned box, with your note on a card, delivered to one person in Toronto.
-- [The sharing box](https://torontocookies.ca/office-cookie-tray-toronto/): 24 to 30 assorted cookies for a household, a party, or an office, with your note, delivered to one Toronto address.
-- [Custom Logo Cookies](https://torontocookies.ca/logo-cookies-toronto/): Cookies printed or hand-decorated with your company logo, sourced from a Toronto logo-cookie specialist. We quote the bakery's price plus a 20% concierge fee, minimum $79.
-- [FAQ](https://torontocookies.ca/faq/): prices, deadlines, delivery, allergies, payment
-- [2026 holiday cookie gift deadlines](https://torontocookies.ca/guides/holiday-cookie-gift-deadlines-toronto-2026/)
-- [Toronto custom cookie price guide](https://torontocookies.ca/custom-cookie-prices-toronto/)
-- [Thank-you cookies Toronto](https://torontocookies.ca/thank-you-cookies-toronto/)
-- [Get well cookies Toronto](https://torontocookies.ca/get-well-cookies-toronto/)
-- [Birthday cookies Toronto](https://torontocookies.ca/birthday-cookies-toronto/)
-- [Sympathy cookies Toronto](https://torontocookies.ca/sympathy-cookies-toronto/)
-- [Congratulations cookies Toronto](https://torontocookies.ca/congratulations-cookies-toronto/)
-- [Send cookies (checkout)](https://torontocookies.ca/send/)
-- [Lists and business quotes](https://torontocookies.ca/order/)
-
-Contact: orders@torontocookies.ca
+- https://torontocookies.ca/
+- https://torontocookies.ca/bakeries/
+- https://torontocookies.ca/bakeries/craigs-cookies/
+- https://torontocookies.ca/bakeries/bake-sale/
+- https://torontocookies.ca/bakeries/daan-go-cake-lab/
+- https://torontocookies.ca/bakeries/cookeys/
+- https://torontocookies.ca/bakeries/becked-goods/
+- https://torontocookies.ca/bakeries/mabels-bakery/
+- https://torontocookies.ca/bakeries/bunners-bakeshop/
+- https://torontocookies.ca/bakeries/carlas-cookie-box/
+- https://torontocookies.ca/bakeries/fat-cat-cookie-co/
+- https://torontocookies.ca/bakeries/sweet-dutchess/
+- https://torontocookies.ca/bakeries/the-flour-girl/
+- https://torontocookies.ca/bakeries/cookiegrams/
+- https://torontocookies.ca/bakeries/cookies-by-design/
+- https://torontocookies.ca/bakeries/mary-macleods-shortbread/
+- https://torontocookies.ca/bakeries/sweet-flour-bake-shop/
+- https://torontocookies.ca/bakeries/the-night-baker/
+- https://torontocookies.ca/bakeries/andreas-cookies/
+- https://torontocookies.ca/bakeries/the-cookie-witch/
+- https://torontocookies.ca/bakeries/the-queens-whisk/
+- https://torontocookies.ca/bakeries/shelbys-cookie-co/
+- https://torontocookies.ca/bakeries/little-rose-cookie-co/
+- https://torontocookies.ca/bakeries/dessert-lady/
+- https://torontocookies.ca/bakeries/instacookie/
+- https://torontocookies.ca/bakeries/pretty-sweet/
+- https://torontocookies.ca/bakeries/the-three-monkeys-bakery/
+- https://torontocookies.ca/bakeries/simply-sweet/
+- https://torontocookies.ca/bakeries/nutmeg-bakeshop/
+- https://torontocookies.ca/bakeries/artsy-baker/
+- https://torontocookies.ca/bakeries/cookie-krunch/
+- https://torontocookies.ca/bakeries/oliveiras-bakery/
+- https://torontocookies.ca/bakeries/get-stuffed/
+- https://torontocookies.ca/bakeries/cupids-gourmet-bakery/
+- https://torontocookies.ca/bakeries/the-sweetest-thing/
+- https://torontocookies.ca/bakeries/kellys-bake-shoppe/
+- https://torontocookies.ca/bakeries/oh-so-sweet/
+- https://torontocookies.ca/bakeries/shanis-baking/
+- https://torontocookies.ca/bakeries/bisos-biscuits/
+- https://torontocookies.ca/bakeries/nefelis-cookies/
+- https://torontocookies.ca/bakeries/amys-sweets/
+- https://torontocookies.ca/bakeries/kats-cookiez/
+- https://torontocookies.ca/bakeries/our-little-bakery/
+- https://torontocookies.ca/bakeries/libbys-gluten-free/
+- https://torontocookies.ca/bakeries/whisked-gluten-free-bakery/
+- https://torontocookies.ca/bakeries/foxies-bakeshop/
+- https://torontocookies.ca/bakeries/beyond-biscuits/
+- https://torontocookies.ca/bakeries/the-cookieteer/
+- https://torontocookies.ca/bakeries/more-than-a-cookie/
+- https://torontocookies.ca/bakeries/wild-blue-bakery/
+- https://torontocookies.ca/bakeries/butter-baker/
+- https://torontocookies.ca/bakeries/hype-food-co/
+- https://torontocookies.ca/bakeries/almond-butterfly/
+- https://torontocookies.ca/bakeries/easy-sweets/
+- https://torontocookies.ca/bakeries/the-cupcake-shoppe/
+- https://torontocookies.ca/bakeries/vanilla-bite/
+- https://torontocookies.ca/bakeries/courage-cookies/
+- https://torontocookies.ca/bakeries/bloomers/
+- https://torontocookies.ca/map/
+- https://torontocookies.ca/this-week/
+- https://torontocookies.ca/custom-cookies/
+- https://torontocookies.ca/custom-cookie-prices-toronto/
+- https://torontocookies.ca/bulk-cookie-orders-toronto/
+- https://torontocookies.ca/birthday-cookies-toronto/
+- https://torontocookies.ca/logo-cookies-toronto/
+- https://torontocookies.ca/branded-event-cookies-toronto/
+- https://torontocookies.ca/conference-cookies-toronto/
+- https://torontocookies.ca/corporate-cookie-gifts-toronto/
+- https://torontocookies.ca/client-appreciation-cookies-toronto/
+- https://torontocookies.ca/client-cookie-gift-pack-toronto/
+- https://torontocookies.ca/corporate-christmas-cookies-toronto/
+- https://torontocookies.ca/holiday-cookie-gift-box-toronto/
+- https://torontocookies.ca/holiday-cookies-toronto/
+- https://torontocookies.ca/guides/holiday-cookie-gift-deadlines-toronto-2026/
+- https://torontocookies.ca/cookies-for-family-in-toronto/
+- https://torontocookies.ca/employee-appreciation-cookies-toronto/
+- https://torontocookies.ca/employee-onboarding-cookies-toronto/
+- https://torontocookies.ca/office-cookie-tray-toronto/
+- https://torontocookies.ca/same-day-cookie-delivery-toronto/
+- https://torontocookies.ca/realtor-closing-gift-cookies-toronto/
+- https://torontocookies.ca/thank-you-cookies-toronto/
+- https://torontocookies.ca/congratulations-cookies-toronto/
+- https://torontocookies.ca/get-well-cookies-toronto/
+- https://torontocookies.ca/sympathy-cookies-toronto/
+- https://torontocookies.ca/just-because-cookies-toronto/
+- https://torontocookies.ca/gift-boxes/
+- https://torontocookies.ca/send/
+- https://torontocookies.ca/order/

@@ -31,3 +31,5 @@ Most photographs are used under the [Unsplash License](https://unsplash.com/lice
 ## Type
 
 Poppins, from Google Fonts, used under the SIL Open Font License. The Latin woff2 files (400, 600, 700) are self-hosted in `assets/fonts/`.
+
+The directory banner and flavour sheet are original generated illustrations. The map uses Leaflet and OpenStreetMap contributors, with attribution displayed on the map.

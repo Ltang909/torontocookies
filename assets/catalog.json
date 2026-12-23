@@ -1,0 +1,3630 @@
+{
+ "brands": [
+  [
+   "Craig’s Cookies",
+   "Toronto",
+   "https://craigscookies.com/",
+   "Look for candy bars baked into the dough. The bakery box and the gift box have different prices.",
+   "Delivery Pickup"
+  ],
+  [
+   "Bake Sale",
+   "Etobicoke",
+   "https://www.bakesaletoronto.com/",
+   "The cookie bar sells singles and mixed boxes. There are also kits for decorating at home.",
+   "Pickup"
+  ],
+  [
+   "Daan Go Cake Lab",
+   "Scarborough",
+   "https://www.daango.com/",
+   "The menu includes matcha, strawberry Pocky and black sesame treats. Check the pickup location before ordering.",
+   "Pickup"
+  ],
+  [
+   "Cookeys",
+   "Toronto",
+   "https://www.cookeys.ca/",
+   "Choose a four-pack or a gift box. Flavours range from brown butter to black sesame.",
+   "Pickup"
+  ],
+  [
+   "Becked Goods",
+   "Toronto",
+   "https://beckedgoods.com/",
+   "On St. Clair West. Custom sets start at three dozen, with at least a dozen per design. Allow up to 72 hours for a reply.",
+   "Custom Pickup"
+  ],
+  [
+   "Mabel’s Bakery",
+   "Toronto",
+   "https://www.mabelsbakery.ca/",
+   "Compare packs of classic cookies with platters for a group. Check the bakery site for pickup options.",
+   "Pickup"
+  ],
+  [
+   "Bunner’s Bakeshop",
+   "Toronto",
+   "https://bunners.ca/",
+   "A vegan and gluten-free bakery. Ask the team about any allergy concerns before ordering.",
+   "Vegan Gluten-free Custom"
+  ],
+  [
+   "Carla’s Cookie Box",
+   "Vaughan",
+   "https://carlacookiebox.com/",
+   "Corporate gift boxes have a minimum of 12 boxes. Ask about shipping to multiple addresses.",
+   "Delivery Custom"
+  ],
+  [
+   "Fat Cat Cookie Co.",
+   "Markham",
+   "https://fatcatgourmet.ca/",
+   "Based in Unionville. Compare a baker’s dozen with larger boxes and occasion tins.",
+   "Pickup"
+  ],
+  [
+   "Sweet Dutchess",
+   "Aurora",
+   "https://sweetdutchess.ca/",
+   "Assorted sea salt cookies on platters in several sizes. Check the current mix before you order.",
+   "Pickup"
+  ],
+  [
+   "The Flour Girl",
+   "Ajax|Pickering",
+   "https://theflourgirl.ca/",
+   "Pickup in south Ajax or west Pickering. Check the pickup date when ordering a dozen.",
+   "Pickup"
+  ],
+  [
+   "Cookiegrams",
+   "North York",
+   "https://www.cookiegrams.com/",
+   "Giant round cookies, bouquets and large boxes. Check the local delivery map for your address.",
+   "Delivery"
+  ],
+  [
+   "Cookies by Design",
+   "Brampton",
+   "https://www.cookiesbydesign.ca/",
+   "Decorated cookie bouquets, party favours and cookie cakes. Check seasonal dates before ordering.",
+   "Delivery Custom"
+  ],
+  [
+   "Mary Macleod’s Shortbread",
+   "Toronto",
+   "https://www.marymacleod.com/",
+   "Shortbread in tins, jars and gift boxes. The inch measurements on round boxes describe the container.",
+   "Delivery"
+  ],
+  [
+   "Sweet Flour Bake Shop",
+   "Toronto",
+   "https://www.sweetflour.ca/",
+   "Look for a same-day label on individual products. Confirm your postal code and date at checkout.",
+   "Delivery Custom"
+  ],
+  [
+   "The Night Baker",
+   "Toronto|North York",
+   "https://thenightbaker.com/our-cookies/",
+   "Ooh Bae has ube jam inside an ube cheesecake cookie. The Classic pairs walnuts and chocolate chunks with sea salt.",
+   "Pickup Delivery"
+  ],
+  [
+   "Andrea’s Cookies",
+   "Toronto|Oakville",
+   "https://www.andreascookies.com/",
+   "The six flavours change weekly. Preorders open on Mondays at 11 am. Some flavours cost extra.",
+   "Delivery Pickup"
+  ],
+  [
+   "The Cookie Witch",
+   "Toronto",
+   "https://thecookiewitch.to/pricing/",
+   "Order at least 18. Prices depend on the number of shapes, colours and details.",
+   "Custom"
+  ],
+  [
+   "The Queen’s Whisk",
+   "Oakville",
+   "https://www.thequeenswhisk.com/pricing/",
+   "Custom sets come individually wrapped. Allow at least three dozen for a standard custom order.",
+   "Custom Pickup"
+  ],
+  [
+   "Shelby’s Cookie Co.",
+   "North York",
+   "https://www.shelbyscookieco.ca/menus",
+   "Choose an edible print for a logo or a hand-piped design. Check the booking calendar first.",
+   "Custom Pickup"
+  ],
+  [
+   "Little Rose Cookie Co.",
+   "Mississauga",
+   "https://www.littlerosecookieco.com/product/thank-you-printed-image-sugar-cookies/490",
+   "Pickup on Main Street. Printed thank-you cookies start at 12 pieces.",
+   "Custom Pickup"
+  ],
+  [
+   "Dessert Lady",
+   "Toronto",
+   "https://dessertlady.ca/3-branded-logo-sugar-cookie",
+   "Three-inch sugar cookies printed with edible ink. Choose a ribbon colour and allow a week for artwork and baking.",
+   "Custom Delivery"
+  ],
+  [
+   "InstaCookie",
+   "Scarborough",
+   "https://instacookie.ca/printed-cookies.html",
+   "Printed cookies have quantity discounts. Ask for a quote if you need a QR code or names on each bag.",
+   "Custom Delivery"
+  ],
+  [
+   "Pretty Sweet",
+   "Newmarket",
+   "https://www.pretty-sweet.ca/all-sweets",
+   "Hand-iced designs for gifts and events. Each flavour has a 12-cookie minimum. Pickup near Upper Canada Mall.",
+   "Pickup Delivery Custom"
+  ],
+  [
+   "The Three Monkeys Bakery",
+   "Newmarket",
+   "https://www.thethreemonkeysbakery.com/custom-cookies",
+   "Ask about a logo for your company or a design for a private party.",
+   "Custom"
+  ],
+  [
+   "Simply Sweet",
+   "Newmarket",
+   "https://www.simplysweetnewmarket.com/",
+   "A local cake and cookie shop. Ask which flavours are on the menu for your date.",
+   ""
+  ],
+  [
+   "Nutmeg Bakeshop",
+   "Newmarket",
+   "https://www.nutmegbakeshop.com/cookies-bars-1",
+   "Brown butter goes into both the chocolate and the sprinkle cookies. Check pickup hours before leaving.",
+   "Pickup"
+  ],
+  [
+   "Artsy Baker",
+   "Aurora",
+   "https://www.artsybaker.com/cookies",
+   "Choose your order size and whether you want each cookie wrapped on its own.",
+   "Custom Pickup"
+  ],
+  [
+   "Cookie Krunch",
+   "Markham",
+   "https://www.cookiekrunch.ca/product-page/box-of-6-cookies",
+   "Mix flavours in a six-pack. Check the Hillcroft Drive shop for its monthly special.",
+   "Pickup Delivery"
+  ],
+  [
+   "Oliveira’s Bakery",
+   "Mississauga",
+   "https://oliveirasbakery.com/menu?tab=signature-stuffed",
+   "Order stuffed cookies for pickup or ask about delivery and party trays.",
+   "Pickup Delivery"
+  ],
+  [
+   "Get Stuffed",
+   "Mississauga",
+   "https://getstuffed.ca/",
+   "Check the monthly menu before the weekly preorder window opens on Monday morning.",
+   "Pickup"
+  ],
+  [
+   "Cupid’s Gourmet Bakery",
+   "Oakville",
+   "https://www.cupidsgourmetbakery.ca/store/Cookies-p151971277",
+   "Online orders start at six. Call the shop for a smaller order.",
+   "Pickup"
+  ],
+  [
+   "The Sweetest Thing",
+   "Oakville",
+   "https://www.thesweetestthing.com/cookies",
+   "Choose the sprinkle colour and add a printed design for a celebration.",
+   "Custom"
+  ],
+  [
+   "Kelly’s Bake Shoppe",
+   "Burlington|Oakville",
+   "https://www.kellysxo.com/collection/cookies/",
+   "The bakery makes plant-based, gluten-free cookies and cookie sandwiches.",
+   "Vegan Gluten-free"
+  ],
+  [
+   "Oh So Sweet",
+   "Vaughan",
+   "https://www.ohsosweet.ca/collections/cookies",
+   "Choose a dozen of one flavour or ask for a variety pack. Signature cookies are also sold individually.",
+   ""
+  ],
+  [
+   "Shani’s Baking",
+   "Vaughan",
+   "https://www.shanisbaking.ca/online-ordering",
+   "Chocolate melt cookies come in bags of 12 or 18.",
+   ""
+  ],
+  [
+   "Biso’s Biscuits",
+   "Vaughan",
+   "https://www.bisosbiscuits.com/faq",
+   "Choose a box size and a flavour. Ask about local pickup and delivery.",
+   "Pickup Delivery"
+  ],
+  [
+   "Nefeli’s Cookies",
+   "Richmond Hill",
+   "https://nefeliscookies.ca/",
+   "Mix four flavours in a box. Contact the baker for catering or more than two dozen.",
+   ""
+  ],
+  [
+   "Amy’s Sweets",
+   "Richmond Hill",
+   "https://www.amyssweets.ca/custom-cookies",
+   "Send the baker your design and preferred size for an estimate.",
+   "Custom"
+  ],
+  [
+   "Kat’s Cookiez",
+   "Richmond Hill",
+   "https://katscookiez.com/",
+   "Build a box of thick cookies or order a cookie cake. Pickup in Richmond Hill and delivery across the GTA.",
+   "Delivery Pickup"
+  ],
+  [
+   "Our Little Bakery",
+   "Ajax",
+   "https://www.ourlittlebakery.ca/cookies",
+   "Allow at least two weeks for a custom order. The bakery serves Durham Region.",
+   "Custom"
+  ],
+  [
+   "Libby’s Gluten Free",
+   "Mississauga",
+   "https://www.libbysglutenfree.ca/products/cookies",
+   "Baked to order in a gluten-free kitchen. Arrange a time for pickup or delivery.",
+   "Gluten-free Pickup Delivery"
+  ],
+  [
+   "Whisked Gluten-Free Bakery",
+   "Scarborough",
+   "https://whiskedglutenfree.com/products/chocolate-chip",
+   "The bakery lists ingredients online. Check the individual product for dietary details.",
+   "Gluten-free Pickup"
+  ],
+  [
+   "Foxies Bakeshop",
+   "Toronto",
+   "https://foxiesbakeshop.com/collections/box-cookies",
+   "Look for stuffed cookies and rotating flavours. Check the product page for stock before ordering.",
+   "Delivery"
+  ],
+  [
+   "Beyond Biscuits",
+   "Toronto",
+   "https://www.beyondbiscuits.ca/",
+   "Ask about decorated biscuits for a wedding, birthday or work event.",
+   "Custom"
+  ],
+  [
+   "The Cookieteer",
+   "Toronto",
+   "https://cookieteer.ca/",
+   "Hand-piped vanilla sugar cookies with citrus and royal icing.",
+   "Custom"
+  ],
+  [
+   "More Than A Cookie",
+   "Toronto",
+   "https://www.morethanacookie.com/online-ordering",
+   "Mix flavours in a box. The shop asks for a day’s notice and offers pickup on Aerodrome Crescent.",
+   "Delivery Pickup"
+  ],
+  [
+   "Wild Blue Bakery",
+   "Toronto",
+   "https://www.wildbluebakery.com/order",
+   "The online menu changes with your pickup date. Check the calendar for the latest options.",
+   "Gluten-free Pickup"
+  ],
+  [
+   "Butter Baker",
+   "Toronto",
+   "https://www.butter-baker.com/collections/cookies-chocolate",
+   "Look for mini cookies in several flavours and gift boxes for special occasions.",
+   "Delivery"
+  ],
+  [
+   "Hype Food Co.",
+   "Toronto",
+   "https://order.hypefoodco.ca/shop/cookies/",
+   "Choose all chocolate chip or a mix with snickerdoodles.",
+   "Pickup Delivery"
+  ],
+  [
+   "Almond Butterfly",
+   "Toronto",
+   "https://www.almondbutterfly.com/bakery",
+   "The Harbord bakery rotates its baked goods daily. Check the counter for the current selection.",
+   "Gluten-free"
+  ],
+  [
+   "Easy Sweets",
+   "Toronto",
+   "https://easysweets.ca/product/cookies",
+   "Choose a flavour for pickup or check the Wednesday and Friday delivery schedule.",
+   "Pickup Delivery"
+  ],
+  [
+   "The Cupcake Shoppe",
+   "Toronto",
+   "https://thecupcakeshoppe.ca/product/sugar-cookies/",
+   "Vanilla sugar cookies with royal icing and sprinkles. Check the 3 pm cutoff for next business day orders.",
+   "Delivery Pickup"
+  ],
+  [
+   "Vanilla Bite",
+   "Toronto",
+   "https://vanillabite.com/products/signature-chocolate-chip-cookies",
+   "Arrange pickup downtown or ask for a delivery price for your address.",
+   "Delivery Pickup"
+  ],
+  [
+   "Courage Cookies",
+   "Toronto",
+   "https://www.couragecookies.ca/flavours-pricing",
+   "Flavours change daily. Ask about the rotating vegan options before making the trip.",
+   ""
+  ],
+  [
+   "Bloomers",
+   "Toronto|North York",
+   "https://www.bloomersto.com/pastries",
+   "Check the pastry menu for the day’s cookies and other baked goods.",
+   ""
+  ]
+ ],
+ "items": [
+  [
+   0,
+   "Classic Chocolate Chip",
+   19.0,
+   "6 pack",
+   "",
+   "https://craigscookies.com/products/classic-1"
+  ],
+  [
+   0,
+   "HOLIDAY MIX featuring the Pepsi Gingerbread Cola",
+   20.5,
+   "6 pack",
+   "",
+   "https://craigscookies.com/products/holiday-mix-2026"
+  ],
+  [
+   0,
+   "Oatmeal Chocolate Chip",
+   19.0,
+   "6 pack",
+   "",
+   "https://craigscookies.com/products/oatmeal-chocolate-chip"
+  ],
+  [
+   0,
+   "Shortbread",
+   19.0,
+   "6 pack",
+   "",
+   "https://craigscookies.com/products/shortbread"
+  ],
+  [
+   0,
+   "Oatmeal Raisin",
+   19.0,
+   "6 pack",
+   "",
+   "https://craigscookies.com/products/oatmeal-raisin"
+  ],
+  [
+   0,
+   "Caramilk",
+   19.0,
+   "6 pack",
+   "",
+   "https://craigscookies.com/products/caramilk"
+  ],
+  [
+   0,
+   "White Lotus",
+   19.0,
+   "6 pack",
+   "",
+   "https://craigscookies.com/products/white-lotus"
+  ],
+  [
+   0,
+   "Red Velvet",
+   19.0,
+   "6 pack",
+   "",
+   "https://craigscookies.com/products/red-velvet"
+  ],
+  [
+   0,
+   "Strawberries And Cream",
+   19.0,
+   "6 pack",
+   "",
+   "https://craigscookies.com/products/strawberries-and-cream"
+  ],
+  [
+   0,
+   "Soul Dark Chocolate",
+   19.0,
+   "6 pack",
+   "",
+   "https://craigscookies.com/products/soul-dark-chocolate"
+  ],
+  [
+   0,
+   "Gluten-Friendly Classic Chocolate Chip",
+   19.0,
+   "6 pack",
+   "",
+   "https://craigscookies.com/products/gluten-friendly-classic-chocolate-chip"
+  ],
+  [
+   0,
+   "Vegan Classic Chocolate Chip",
+   19.0,
+   "6 pack",
+   "",
+   "https://craigscookies.com/products/vegan-classic-chocolate-chip"
+  ],
+  [
+   0,
+   "Apple Pie",
+   19.0,
+   "6 pack",
+   "",
+   "https://craigscookies.com/products/apple-pie"
+  ],
+  [
+   0,
+   "Kinder Surprise",
+   19.0,
+   "6 pack",
+   "",
+   "https://craigscookies.com/products/kinder-surprise"
+  ],
+  [
+   0,
+   "White Chocolate Macadamia Nut",
+   19.0,
+   "6 pack",
+   "",
+   "https://craigscookies.com/products/white-chocolate-macadamia-nut"
+  ],
+  [
+   0,
+   "Birthday",
+   19.0,
+   "6 pack",
+   "",
+   "https://craigscookies.com/products/birthday"
+  ],
+  [
+   0,
+   "Cookies And Cream",
+   19.0,
+   "6 pack",
+   "",
+   "https://craigscookies.com/products/cookies-and-cream"
+  ],
+  [
+   0,
+   "Reese'S Pieces",
+   19.0,
+   "6 pack",
+   "",
+   "https://craigscookies.com/products/reeses-pieces"
+  ],
+  [
+   0,
+   "Snickers",
+   19.0,
+   "6 pack",
+   "",
+   "https://craigscookies.com/products/snickers"
+  ],
+  [
+   0,
+   "Pop Tart",
+   19.0,
+   "6 pack",
+   "",
+   "https://craigscookies.com/products/pop-tart"
+  ],
+  [
+   0,
+   "Peppermint Patty",
+   19.0,
+   "6 pack",
+   "",
+   "https://craigscookies.com/products/peppermint-patty"
+  ],
+  [
+   0,
+   "M&M's",
+   19.0,
+   "6 pack",
+   "",
+   "https://craigscookies.com/products/m-m"
+  ],
+  [
+   0,
+   "Bueno",
+   19.0,
+   "6 pack",
+   "",
+   "https://craigscookies.com/products/kinder-bueno"
+  ],
+  [
+   0,
+   "Sour Cherry Blasters",
+   19.0,
+   "6 pack",
+   "",
+   "https://craigscookies.com/products/cherry-blasters"
+  ],
+  [
+   0,
+   "Mini Eggs",
+   19.0,
+   "6 pack",
+   "",
+   "https://craigscookies.com/products/mini-eggs"
+  ],
+  [
+   0,
+   "Pride",
+   19.0,
+   "6 pack",
+   "",
+   "https://craigscookies.com/products/pride-cookie"
+  ],
+  [
+   0,
+   "The O.G. Mix",
+   19.0,
+   "6 pack",
+   "Gift",
+   "https://craigscookies.com/products/o-g-mix"
+  ],
+  [
+   0,
+   "Brownie",
+   19.0,
+   "6 pack",
+   "",
+   "https://craigscookies.com/products/brownie"
+  ],
+  [
+   0,
+   "Ferrero Rocher",
+   19.0,
+   "6 pack",
+   "",
+   "https://craigscookies.com/products/ferrero-rocher"
+  ],
+  [
+   0,
+   "Mars Bar",
+   19.0,
+   "6 pack",
+   "",
+   "https://craigscookies.com/products/mars-bar"
+  ],
+  [
+   0,
+   "Nutella",
+   19.0,
+   "6 pack",
+   "",
+   "https://craigscookies.com/products/nutella"
+  ],
+  [
+   0,
+   "Oreo",
+   19.0,
+   "6 pack",
+   "",
+   "https://craigscookies.com/products/oreo"
+  ],
+  [
+   0,
+   "PB Cup",
+   19.0,
+   "6 pack",
+   "",
+   "https://craigscookies.com/products/pb-cup"
+  ],
+  [
+   0,
+   "Rice Krispie",
+   19.0,
+   "6 pack",
+   "",
+   "https://craigscookies.com/products/rice-krispie"
+  ],
+  [
+   0,
+   "Skor",
+   19.0,
+   "6 pack",
+   "",
+   "https://craigscookies.com/products/skor"
+  ],
+  [
+   0,
+   "Toblerone",
+   19.0,
+   "6 pack",
+   "",
+   "https://craigscookies.com/products/toblerone"
+  ],
+  [
+   0,
+   "Surprise Mix",
+   19.0,
+   "6 pack",
+   "",
+   "https://craigscookies.com/products/surprise-mix"
+  ],
+  [
+   0,
+   "Twix",
+   19.0,
+   "6 pack",
+   "",
+   "https://craigscookies.com/products/twix"
+  ],
+  [
+   0,
+   "Toffee",
+   19.0,
+   "6 pack",
+   "",
+   "https://craigscookies.com/products/toffee"
+  ],
+  [
+   1,
+   "Chocolate Chip Cookie",
+   2.63,
+   "each",
+   "",
+   "https://www.bakesaletoronto.com/products/chocolate-chip-cookie"
+  ],
+  [
+   1,
+   "Tuxedo Cookie",
+   2.4,
+   "each",
+   "",
+   "https://www.bakesaletoronto.com/products/tuxedo-cookie"
+  ],
+  [
+   1,
+   "Oatmeal Raisin Cookie",
+   2.4,
+   "each",
+   "",
+   "https://www.bakesaletoronto.com/products/oatmeal-raisin-cookie"
+  ],
+  [
+   1,
+   "Red Velvet Cookie",
+   2.4,
+   "each",
+   "",
+   "https://www.bakesaletoronto.com/products/red-velvet-cookie"
+  ],
+  [
+   1,
+   "Double Chocolate Cookie",
+   2.4,
+   "each",
+   "",
+   "https://www.bakesaletoronto.com/products/double-chocolate"
+  ],
+  [
+   1,
+   "Monster Cookie",
+   2.63,
+   "each",
+   "",
+   "https://www.bakesaletoronto.com/products/monster-cookie"
+  ],
+  [
+   1,
+   "Funfetti Cookie",
+   2.63,
+   "each",
+   "",
+   "https://www.bakesaletoronto.com/products/funfetti-cookie"
+  ],
+  [
+   1,
+   "Peanut Butter Cookie",
+   2.4,
+   "each",
+   "",
+   "https://www.bakesaletoronto.com/products/peanut-butter-cookie"
+  ],
+  [
+   1,
+   "Assorted Cookie Window Gift Box",
+   39.95,
+   "Small (12 Cookies)",
+   "",
+   "https://www.bakesaletoronto.com/products/assorted-cookie-window-gift-box"
+  ],
+  [
+   1,
+   "Chocolate Chip Cookie Gift Jar",
+   75.95,
+   "24 Cookies",
+   "",
+   "https://www.bakesaletoronto.com/products/chocolate-chip-cookie-gift-jar"
+  ],
+  [
+   1,
+   "Assorted Cookie Gift Jar",
+   81.5,
+   "24 Cookies",
+   "",
+   "https://www.bakesaletoronto.com/products/assorted-cookie-gift-jar"
+  ],
+  [
+   1,
+   "Chocolate Lovers Cookie Gift Jar",
+   81.5,
+   "24 Cookies",
+   "",
+   "https://www.bakesaletoronto.com/products/chocolate-lovers-gift-jar"
+  ],
+  [
+   1,
+   "Chocolate Chip Cookie Window Gift Box",
+   34.95,
+   "Small (12 Cookies)",
+   "",
+   "https://www.bakesaletoronto.com/products/chocolate-chip-window-gift-box"
+  ],
+  [
+   1,
+   "Chocolate Lovers Cookie Window Gift Box",
+   39.95,
+   "Small (12 Cookies)",
+   "",
+   "https://www.bakesaletoronto.com/products/chocolate-lovers-window-gift-box"
+  ],
+  [
+   1,
+   "12 Chocolate Chip Shortbread",
+   28.0,
+   "",
+   "",
+   "https://www.bakesaletoronto.com/products/online-12-chocolate-chip-shortbread-1"
+  ],
+  [
+   1,
+   "6 Chocolate Chip Shortbread",
+   14.0,
+   "",
+   "",
+   "https://www.bakesaletoronto.com/products/online-6-chocolate-chip-shortbread-1"
+  ],
+  [
+   1,
+   "12 Cookie Bar Cookies (Assorted)",
+   31.5,
+   "",
+   "",
+   "https://www.bakesaletoronto.com/products/online-quick-pick-12-cookie-bar-cookies"
+  ],
+  [
+   1,
+   "Pick 12 Cookies (Cookie Bar)",
+   31.5,
+   "",
+   "",
+   "https://www.bakesaletoronto.com/products/copy-of-online-12-cookie-bar-cookies-choose-your-flavours"
+  ],
+  [
+   1,
+   "Pick 6 Cookies (Cookie Bar)",
+   15.8,
+   "",
+   "",
+   "https://www.bakesaletoronto.com/products/online-6-cookie-bar-cookies-choose-your-flavours"
+  ],
+  [
+   1,
+   "6 Cookie Bar Cookies (Assorted)",
+   15.8,
+   "",
+   "",
+   "https://www.bakesaletoronto.com/products/online-6-cookie-bar-cookies"
+  ],
+  [
+   1,
+   "12 Gingerbread Men",
+   27.0,
+   "",
+   "",
+   "https://www.bakesaletoronto.com/products/online-12-gingerbread-men"
+  ],
+  [
+   1,
+   "6 Gingerbread Men",
+   13.5,
+   "",
+   "",
+   "https://www.bakesaletoronto.com/products/online-6-gingerbread-men"
+  ],
+  [
+   1,
+   "Birthday Cookie Decorating Kit",
+   45.0,
+   "",
+   "",
+   "https://www.bakesaletoronto.com/products/birthday-cookie-decorating-kit-1"
+  ],
+  [
+   1,
+   "Magical Cookie Decorating Kit",
+   45.0,
+   "",
+   "",
+   "https://www.bakesaletoronto.com/products/magical-cookie-decorating-kit"
+  ],
+  [
+   1,
+   "Dinosaur Cookie Decorating Kit",
+   45.0,
+   "",
+   "",
+   "https://www.bakesaletoronto.com/products/star-wars-cookie-decorating-kit"
+  ],
+  [
+   1,
+   "Space Cookie Decorating Kit",
+   45.0,
+   "",
+   "",
+   "https://www.bakesaletoronto.com/products/space-cookie-decorating-kit"
+  ],
+  [
+   1,
+   "Star Wars Cookie Decorating Kit",
+   45.0,
+   "",
+   "",
+   "https://www.bakesaletoronto.com/products/birthday-cookie-decorating-kit"
+  ],
+  [
+   1,
+   "6 Happy Snowman Sugar Cookies",
+   24.0,
+   "",
+   "",
+   "https://www.bakesaletoronto.com/products/6-happy-snowman-sugar-cookies"
+  ],
+  [
+   1,
+   "6 Santa Sugar Cookies",
+   24.0,
+   "",
+   "",
+   "https://www.bakesaletoronto.com/products/6-rudolph-sugar-cookies-copy"
+  ],
+  [
+   1,
+   "6 Rudolph Sugar Cookies",
+   24.0,
+   "",
+   "",
+   "https://www.bakesaletoronto.com/products/6-rudolph-sugar-cookies"
+  ],
+  [
+   1,
+   "6 Christmas Tree Sugar Cookies",
+   24.0,
+   "",
+   "",
+   "https://www.bakesaletoronto.com/products/6-christmas-tree-sugar-cookies"
+  ],
+  [
+   1,
+   "6 Melting Snowman Cookies",
+   28.5,
+   "",
+   "",
+   "https://www.bakesaletoronto.com/products/6-melting-snowman-cookies"
+  ],
+  [
+   1,
+   "12 Decorated Christmas Sugar Cookies",
+   48.0,
+   "",
+   "",
+   "https://www.bakesaletoronto.com/products/12-decorated-christmas-sugar-cookies"
+  ],
+  [
+   1,
+   "Personalized Snowman Sugar Cookies",
+   7.95,
+   "",
+   "",
+   "https://www.bakesaletoronto.com/products/personalized-snowman-sugar-cookies"
+  ],
+  [
+   1,
+   "6 NYE 2027 Sugar Cookies",
+   35.7,
+   "",
+   "",
+   "https://www.bakesaletoronto.com/products/6-nye-2027-sugar-cookies"
+  ],
+  [
+   2,
+   "Koala Matcha Cookie",
+   3.75,
+   "each",
+   "",
+   "https://www.daango.com/products/koala-matcha-cookie"
+  ],
+  [
+   2,
+   "Unicorn Cookie",
+   3.75,
+   "each",
+   "",
+   "https://www.daango.com/products/unicorn-cookie"
+  ],
+  [
+   2,
+   "Ultimate Chocolate Chip Cookie",
+   3.75,
+   "each",
+   "",
+   "https://www.daango.com/products/ultimate-chocolate-chip-cookie"
+  ],
+  [
+   2,
+   "Hazelnut Explosion Cookie",
+   3.75,
+   "each",
+   "",
+   "https://www.daango.com/products/hazelnut-explosion-cookie"
+  ],
+  [
+   2,
+   "Double Chocolate Cookie",
+   3.75,
+   "each",
+   "",
+   "https://www.daango.com/products/double-chocolate-cookie"
+  ],
+  [
+   2,
+   "Campfire Cookie",
+   3.75,
+   "each",
+   "",
+   "https://www.daango.com/products/campfire-cookie"
+  ],
+  [
+   2,
+   "Strawberry Pocky Cookie",
+   3.75,
+   "each",
+   "",
+   "https://www.daango.com/products/strawberry-pocky-cookie"
+  ],
+  [
+   2,
+   "Japanese Granola Cookie",
+   3.75,
+   "each",
+   "",
+   "https://www.daango.com/products/japanese-granola-cookie"
+  ],
+  [
+   2,
+   "Tong Yuen Cookie",
+   3.75,
+   "each",
+   "",
+   "https://www.daango.com/products/tong-yuen-cookie"
+  ],
+  [
+   2,
+   "Holiday Cookie Gift Box",
+   45.0,
+   "",
+   "",
+   "https://www.daango.com/products/holiday-cookie-gift-box-1"
+  ],
+  [
+   3,
+   "Double chocolate",
+   6.5,
+   "each",
+   "",
+   "https://www.cookeys.ca/products/double-chocolate"
+  ],
+  [
+   3,
+   "Coconut Snowball",
+   6.5,
+   "each",
+   "",
+   "https://www.cookeys.ca/products/coconut-snowball"
+  ],
+  [
+   3,
+   "Black Sesame",
+   6.5,
+   "each",
+   "",
+   "https://www.cookeys.ca/products/black-sesame"
+  ],
+  [
+   3,
+   "Berry-Merry",
+   6.5,
+   "each",
+   "",
+   "https://www.cookeys.ca/products/berry-merry"
+  ],
+  [
+   3,
+   "Peanut Butter",
+   6.5,
+   "each",
+   "",
+   "https://www.cookeys.ca/products/peanut-butter-1"
+  ],
+  [
+   3,
+   "Red Velvet",
+   6.5,
+   "each",
+   "",
+   "https://www.cookeys.ca/products/red-velvet"
+  ],
+  [
+   3,
+   "Peppermint Chill",
+   6.5,
+   "each",
+   "",
+   "https://www.cookeys.ca/products/my-favourite-copy-1"
+  ],
+  [
+   3,
+   "Brown Butter",
+   6.5,
+   "each",
+   "",
+   "https://www.cookeys.ca/products/brown-butter"
+  ],
+  [
+   3,
+   "Gingerbread Cookie",
+   6.5,
+   "each",
+   "",
+   "https://www.cookeys.ca/products/almond-croissant-copy-3"
+  ],
+  [
+   3,
+   "Santa’s Birthday",
+   6.5,
+   "each",
+   "",
+   "https://www.cookeys.ca/products/santas-birthday-cookie"
+  ],
+  [
+   3,
+   "Oatmeal Raisin",
+   6.5,
+   "each",
+   "",
+   "https://www.cookeys.ca/products/chip-crush-copy"
+  ],
+  [
+   3,
+   "Burnt Orange",
+   6.5,
+   "each",
+   "",
+   "https://www.cookeys.ca/products/almond-croissant-copy-2"
+  ],
+  [
+   3,
+   "Apple pie",
+   6.5,
+   "each",
+   "",
+   "https://www.cookeys.ca/products/apple-pie"
+  ],
+  [
+   3,
+   "Almond Croissant",
+   6.5,
+   "each",
+   "",
+   "https://www.cookeys.ca/products/almond-croissant"
+  ],
+  [
+   3,
+   "Ferrero Rocher",
+   6.5,
+   "each",
+   "",
+   "https://www.cookeys.ca/products/test-cookie-2"
+  ],
+  [
+   3,
+   "Dubai chocolate",
+   6.5,
+   "each",
+   "",
+   "https://www.cookeys.ca/products/almond-croissant-copy"
+  ],
+  [
+   3,
+   "Gift box chocolate loves",
+   59.0,
+   "",
+   "",
+   "https://www.cookeys.ca/products/gift-box-8"
+  ],
+  [
+   3,
+   "Chocolate chip",
+   6.5,
+   "each",
+   "",
+   "https://www.cookeys.ca/products/chocolate-chip"
+  ],
+  [
+   4,
+   "Chocolate Chunk Cookies",
+   21.0,
+   "6 pieces",
+   "",
+   "https://beckedgoods.com/products/chocolate-chunk-cookies"
+  ],
+  [
+   4,
+   "M&M Chunk Cookies",
+   21.0,
+   "6 pieces",
+   "",
+   "https://beckedgoods.com/products/m-m-chunk-cookies"
+  ],
+  [
+   4,
+   "Funfetti Cookies",
+   21.0,
+   "6 pieces",
+   "",
+   "https://beckedgoods.com/products/funfetti-cookies"
+  ],
+  [
+   4,
+   "Ginger Molasses Cookies",
+   42.0,
+   "12 pieces",
+   "",
+   "https://beckedgoods.com/products/ginger-molasses-cookies"
+  ],
+  [
+   4,
+   "S'mores Cookies",
+   21.0,
+   "6 pieces",
+   "",
+   "https://beckedgoods.com/products/smores-cookies"
+  ],
+  [
+   4,
+   "Chewy Chocolate Chunk Cookie (GF/DF)",
+   21.0,
+   "6 Pack",
+   "",
+   "https://beckedgoods.com/products/gf-chewy-chocolate-chunk-cookie"
+  ],
+  [
+   4,
+   "Breakfast Cookies (GF/V)",
+   25.5,
+   "6 pieces",
+   "",
+   "https://beckedgoods.com/products/breakfast-cookie-gf-v"
+  ],
+  [
+   4,
+   "S'mores Cookie Cake",
+   65.0,
+   "",
+   "",
+   "https://beckedgoods.com/products/smores-cookie-cake"
+  ],
+  [
+   4,
+   "Mini Egg Cookies",
+   21.0,
+   "6 Pack",
+   "",
+   "https://beckedgoods.com/products/mini-egg-cookies"
+  ],
+  [
+   4,
+   "Mini M&M Chunk Cookies",
+   27.0,
+   "",
+   "",
+   "https://beckedgoods.com/products/mini-m-m-chunk-cookies"
+  ],
+  [
+   4,
+   "Mini Ginger Molasses Cookies",
+   27.0,
+   "",
+   "",
+   "https://beckedgoods.com/products/mini-ginger-molasses-cookies"
+  ],
+  [
+   4,
+   "Mini Funfetti Cookies",
+   27.0,
+   "",
+   "",
+   "https://beckedgoods.com/products/mini-funfetti-cookies"
+  ],
+  [
+   4,
+   "Mini Chocolate Chunk Cookies",
+   27.0,
+   "",
+   "",
+   "https://beckedgoods.com/products/mini-chocolate-chunk-cookies"
+  ],
+  [
+   4,
+   "Mini S'mores Cookies",
+   27.0,
+   "",
+   "",
+   "https://beckedgoods.com/products/mini-smores-cookies"
+  ],
+  [
+   4,
+   "Build Your Own Mini Cookie Sampler",
+   54.0,
+   "box",
+   "",
+   "https://beckedgoods.com/products/mini-cookie-sampler"
+  ],
+  [
+   4,
+   "Red Velvet Crinkle Cookies",
+   22.5,
+   "",
+   "",
+   "https://beckedgoods.com/products/red-velvet-crinkle-cookies"
+  ],
+  [
+   4,
+   "A Merry Little Christmas Cookie Set",
+   22.0,
+   "",
+   "",
+   "https://beckedgoods.com/products/ho-ho-ho-holiday-three-pack"
+  ],
+  [
+   4,
+   "DIY Christmas Cookie Decorating Kit",
+   30.0,
+   "",
+   "",
+   "https://beckedgoods.com/products/christmas-cookie-kits"
+  ],
+  [
+   4,
+   "Cookies For Santa",
+   65.0,
+   "box",
+   "",
+   "https://beckedgoods.com/products/cookies-for-santa"
+  ],
+  [
+   4,
+   "Custom sugar cookies",
+   84.0,
+   "dozen",
+   "Custom min36",
+   "https://beckedgoods.com/pages/custom-sugar-cookies"
+  ],
+  [
+   5,
+   "Baked Chewie Chocolate Chip Cookies",
+   17.99,
+   "6pk",
+   "",
+   "https://www.mabelsbakery.ca/products/baked-chewy-chocolate-chip-cookies"
+  ],
+  [
+   5,
+   "Baked Ginger Molasses Cookies",
+   17.99,
+   "6pk",
+   "",
+   "https://www.mabelsbakery.ca/products/baked-ginger-molasses-cookies"
+  ],
+  [
+   5,
+   "Baked Oatmeal Chocolate Chip Cookies",
+   17.99,
+   "6pk",
+   "",
+   "https://www.mabelsbakery.ca/products/baked-oatmeal-chocolate-chip-cookies"
+  ],
+  [
+   5,
+   "Baked Salted Peanut Butter Oat Cookies",
+   17.99,
+   "6pk",
+   "",
+   "https://www.mabelsbakery.ca/products/baked-salted-peanut-butter-oat-cookies"
+  ],
+  [
+   5,
+   "Baked Peanut Butter Sandwich Cookies",
+   26.99,
+   "6pk",
+   "",
+   "https://www.mabelsbakery.ca/products/baked-peanut-butter-sandwich-cookies"
+  ],
+  [
+   5,
+   "Crinkle Mint Brownie Cookie",
+   17.99,
+   "6pk",
+   "",
+   "https://www.mabelsbakery.ca/products/crinkle-mint-brownie-cookie-1"
+  ],
+  [
+   5,
+   "Vanilla Shortbread Cookies",
+   16.99,
+   "",
+   "",
+   "https://www.mabelsbakery.ca/products/vanilla-shortbread-cookies"
+  ],
+  [
+   5,
+   "Cookie Platter",
+   3.99,
+   "per serving",
+   "",
+   "https://www.mabelsbakery.ca/products/cookie-platter"
+  ],
+  [
+   5,
+   "Chocolate Chip Cookie Cake",
+   13.95,
+   "",
+   "",
+   "https://www.mabelsbakery.ca/products/chocolate-chip-cookie-cake"
+  ],
+  [
+   5,
+   "Ginger Molasses Cookie Cake",
+   13.95,
+   "",
+   "",
+   "https://www.mabelsbakery.ca/products/ginger-molasses-cookie-cake"
+  ],
+  [
+   6,
+   "Chocolate Chunk Cookie",
+   4.0,
+   "",
+   "",
+   "https://bunners.ca/products/chocolate-chunk-cookie"
+  ],
+  [
+   6,
+   "Supersonic Cookie",
+   4.0,
+   "",
+   "",
+   "https://bunners.ca/products/supersonic-cookie"
+  ],
+  [
+   6,
+   "Cookie Bundle",
+   18.0,
+   "",
+   "",
+   "https://bunners.ca/products/standalone-bundle-product"
+  ],
+  [
+   6,
+   "1 Dozen Custom Sugar Cookies",
+   72.0,
+   "",
+   "",
+   "https://bunners.ca/products/custom-sugar-cookie"
+  ],
+  [
+   7,
+   "Corporate Gourmet Cookie Gifts",
+   25.0,
+   "box of 6",
+   "min72 Bulk",
+   "https://carlacookiebox.com/products/corporate-cookie-gift-boxes"
+  ],
+  [
+   7,
+   "Fatties Cookies - 6 Soft, Chewy and Thick",
+   33.0,
+   "6 Fatties",
+   "",
+   "https://carlacookiebox.com/products/fatties-cookies"
+  ],
+  [
+   7,
+   "Cookies Quick Pick Box - 6 per Box",
+   25.0,
+   "box of 6",
+   "",
+   "https://carlacookiebox.com/products/cookies-quick-pick-box"
+  ],
+  [
+   7,
+   "Gourmet Soft Cookies",
+   25.0,
+   "6 Cookies",
+   "",
+   "https://carlacookiebox.com/products/cookies"
+  ],
+  [
+   7,
+   "Soft Gourmet Cookie Platter – 40 Ultimate Cookies",
+   150.0,
+   "",
+   "",
+   "https://carlacookiebox.com/products/gourmet-cookie-platter"
+  ],
+  [
+   7,
+   "Individually Wrapped Gourmet Cookies - Case of 12",
+   54.0,
+   "",
+   "",
+   "https://carlacookiebox.com/products/individually-wrapped-gourmet-cookies"
+  ],
+  [
+   7,
+   "Custom Printed Cookies - Case of 12",
+   80.0,
+   "dozen",
+   "",
+   "https://carlacookiebox.com/products/custom-printed-cookies"
+  ],
+  [
+   7,
+   "Printed Corporate Logo Cookies - Case of 12",
+   80.0,
+   "",
+   "",
+   "https://carlacookiebox.com/products/corporate-logo-cookies"
+  ],
+  [
+   8,
+   "Box of Cookies",
+   25.99,
+   "13 cookies",
+   "",
+   "https://fatcatgourmet.ca/products/cookie-box-1"
+  ],
+  [
+   8,
+   "Holiday Tins",
+   34.99,
+   "10 cookies",
+   "",
+   "https://fatcatgourmet.ca/products/holiday-tins"
+  ],
+  [
+   8,
+   "Diwali Gift Box",
+   12.99,
+   "Small - 6 cookies",
+   "",
+   "https://fatcatgourmet.ca/products/diwali-gift-box"
+  ],
+  [
+   8,
+   "Nifty Gifty",
+   34.99,
+   "10 Cookies",
+   "",
+   "https://fatcatgourmet.ca/products/fat-cat-wavy-checkers-copy"
+  ],
+  [
+   8,
+   "Fat Cat Wavy Checkers",
+   34.99,
+   "10 Cookies",
+   "",
+   "https://fatcatgourmet.ca/products/fat-cat-sprinkles-copy-1"
+  ],
+  [
+   8,
+   "Fat Cat Sprinkles",
+   34.99,
+   "10 Cookies",
+   "",
+   "https://fatcatgourmet.ca/products/wildflower-tin-copy"
+  ],
+  [
+   8,
+   "Vintage Thank You Tin",
+   34.99,
+   "10 Cookies (gold & blue)",
+   "",
+   "https://fatcatgourmet.ca/products/thank-you-tin"
+  ],
+  [
+   8,
+   "Happy Birthday Tin",
+   34.99,
+   "10 Cookies",
+   "",
+   "https://fatcatgourmet.ca/products/cookie-tins"
+  ],
+  [
+   9,
+   "Assorted Cookie Platter",
+   39.95,
+   "12 pieces",
+   "",
+   "https://sweetdutchess.ca/products/assorted-cookie-platter"
+  ],
+  [
+   10,
+   "Classic Chocolate Chip Shortbread Cookies (PICK-UP ONLY - MIN ORDER 18)",
+   49.99,
+   "",
+   "",
+   "https://theflourgirl.ca/products/classic-chocolate-chip-shortbread-cookies-pick-up-only-min-order-18"
+  ],
+  [
+   10,
+   "Orange Earl Grey Cookies (PICK UP ONLY - MIN 2 DOZ)",
+   74.99,
+   "",
+   "",
+   "https://theflourgirl.ca/products/orange-earl-grey-cookies-pick-up-only"
+  ],
+  [
+   10,
+   "Lemon Lavender Cookies (PICK UP ONLY - MIN 2 DOZ)",
+   74.99,
+   "",
+   "",
+   "https://theflourgirl.ca/products/lemon-lavender-cookies-local-only"
+  ],
+  [
+   10,
+   "Chocolate Espresso Cookies (LOCAL ONLY - MIN 2 DOZ)",
+   74.99,
+   "2-dozen",
+   "",
+   "https://theflourgirl.ca/products/chocolate-espresso-cookies-local-only"
+  ],
+  [
+   10,
+   "Dark Chocolate Cherry Almond Cookies (LOCAL ONLY - MIN 2 DOZ)",
+   74.99,
+   "2-dozen",
+   "",
+   "https://theflourgirl.ca/products/dark-chocolate-cherry-almond-cookies-local-only"
+  ],
+  [
+   10,
+   "Chocolate Toffee & Sea Salt Cookies (LOCAL ONLY - MIN 2 DOZ)",
+   74.99,
+   "2-dozen",
+   "",
+   "https://theflourgirl.ca/products/chocolate-toffee-sea-salt-cookies-local-only"
+  ],
+  [
+   10,
+   "Double Chocolate Cookies n' Cream Cookies (1 DOZ)",
+   74.99,
+   "",
+   "",
+   "https://theflourgirl.ca/products/double-chocolate-cookies-n-cream-cookies"
+  ],
+  [
+   10,
+   "Tiramisu Cookies (1 DOZ)",
+   74.99,
+   "",
+   "",
+   "https://theflourgirl.ca/products/tiramisu-cookies"
+  ],
+  [
+   10,
+   "Raspberry Almond Cheesecake Cookies (1 DOZ)",
+   74.99,
+   "",
+   "",
+   "https://theflourgirl.ca/products/raspberry-almond-cheesecake-cookies"
+  ],
+  [
+   10,
+   "Lotus Biscoff Cookies (1 DOZ)",
+   74.99,
+   "",
+   "",
+   "https://theflourgirl.ca/products/lotus-biscoff-cookies"
+  ],
+  [
+   10,
+   "Lemon Meringue Cookies (1 DOZ)",
+   74.99,
+   "",
+   "",
+   "https://theflourgirl.ca/products/lemon-meringue-cookies"
+  ],
+  [
+   10,
+   "Chocolate Chunk Cookies with Sea Salt (1 DOZ)",
+   74.99,
+   "",
+   "",
+   "https://theflourgirl.ca/products/chocolate-chunk-cookies-with-sea-salt"
+  ],
+  [
+   11,
+   "Occasion Cookie Basket",
+   49.99,
+   "",
+   "",
+   "https://www.cookiegrams.com/products/cookie-basket"
+  ],
+  [
+   11,
+   "Big Box of Cookies",
+   39.99,
+   "2 dozen",
+   "",
+   "https://www.cookiegrams.com/products/box-of-cookies"
+  ],
+  [
+   11,
+   "Flower Cookie Bouquet",
+   49.99,
+   "1 dozen",
+   "",
+   "https://www.cookiegrams.com/products/flower-cookies"
+  ],
+  [
+   11,
+   "12\" Round Giant Cookie",
+   45.99,
+   "",
+   "",
+   "https://www.cookiegrams.com/products/12-giant-cookie"
+  ],
+  [
+   11,
+   "14\" Round Giant Cookie",
+   49.99,
+   "",
+   "",
+   "https://www.cookiegrams.com/products/14-round-giant-cookie-with-printed-message-art"
+  ],
+  [
+   11,
+   "16\" Round Giant Cookie",
+   54.99,
+   "",
+   "",
+   "https://www.cookiegrams.com/products/16-round-giant-cookie-with-printed-message-art"
+  ],
+  [
+   12,
+   "Happy Holidays Wreath Cookie Cake",
+   49.99,
+   "",
+   "",
+   "https://www.cookiesbydesign.ca/products/happy-holidays-wreath-cookie-cake"
+  ],
+  [
+   12,
+   "Happy Holidays Snowman Cookie Cake",
+   54.99,
+   "",
+   "",
+   "https://www.cookiesbydesign.ca/products/happy-holidays-snowman-cookie-cake"
+  ],
+  [
+   12,
+   "Mini Bites Cookie Tray",
+   48.49,
+   "",
+   "",
+   "https://www.cookiesbydesign.ca/products/mini-bites-cookie-tray"
+  ],
+  [
+   12,
+   "Give Thanks Cookie Cake",
+   49.99,
+   "",
+   "",
+   "https://www.cookiesbydesign.ca/products/give-thanks-cookie-cake"
+  ],
+  [
+   12,
+   "Hats Off Grad Cookie Cake",
+   49.99,
+   "",
+   "",
+   "https://www.cookiesbydesign.ca/products/hats-off-grad-cookie-cake"
+  ],
+  [
+   12,
+   "Fall Breeze Cookie Basket",
+   49.99,
+   "Medium - 1 Cookie",
+   "",
+   "https://www.cookiesbydesign.ca/products/fall-breeze-cookie-basket"
+  ],
+  [
+   12,
+   "Fall Breeze Cookie Bouquet",
+   69.99,
+   "Small - 5 Cookie",
+   "",
+   "https://www.cookiesbydesign.ca/products/fall-breeze-cookie-bouquet"
+  ],
+  [
+   12,
+   "Christmas Candy Cane Cookie Favors",
+   4.99,
+   "",
+   "",
+   "https://www.cookiesbydesign.ca/products/christmas-candy-cane-cookie-favors"
+  ],
+  [
+   12,
+   "Christmas Gingerbread Man Cookie Favors",
+   4.99,
+   "",
+   "",
+   "https://www.cookiesbydesign.ca/products/christmas-gingerbread-man-cookie-favors"
+  ],
+  [
+   12,
+   "Christmas Snowman Cookie Favors",
+   4.99,
+   "",
+   "",
+   "https://www.cookiesbydesign.ca/products/christmas-snowman-cookie-favors"
+  ],
+  [
+   12,
+   "Christmas Tree Cookie Favors",
+   4.99,
+   "",
+   "",
+   "https://www.cookiesbydesign.ca/products/christmas-tree-cookie-favors"
+  ],
+  [
+   12,
+   "Happy Penguins Cookie Tray",
+   79.99,
+   "",
+   "",
+   "https://www.cookiesbydesign.ca/products/happy-penguins-cookie-tray"
+  ],
+  [
+   12,
+   "Christmas Favors Cookie Tray",
+   119.99,
+   "",
+   "",
+   "https://www.cookiesbydesign.ca/products/christmas-favors-cookie-tray"
+  ],
+  [
+   12,
+   "Cookies for Santa Cookie Favors",
+   4.99,
+   "",
+   "",
+   "https://www.cookiesbydesign.ca/products/cookies-for-santa-cookie-favors"
+  ],
+  [
+   12,
+   "Cookies for Santa Favor Tray",
+   71.29,
+   "",
+   "",
+   "https://www.cookiesbydesign.ca/products/cookies-for-santa-favor-tray"
+  ],
+  [
+   12,
+   "Holiday Floral Cookie Cake",
+   49.99,
+   "",
+   "",
+   "https://www.cookiesbydesign.ca/products/holiday-floral-cookie-cake"
+  ],
+  [
+   12,
+   "Happy Holidays Cookie Cake",
+   49.99,
+   "",
+   "",
+   "https://www.cookiesbydesign.ca/products/happy-holidays-cookie-cake"
+  ],
+  [
+   12,
+   "My Heart Cookie Favor Tray",
+   71.29,
+   "",
+   "",
+   "https://www.cookiesbydesign.ca/products/my-heart-cookie-favor-tray-1"
+  ],
+  [
+   12,
+   "My Heart Cookie Favors",
+   4.99,
+   "",
+   "",
+   "https://www.cookiesbydesign.ca/products/my-heart-cookie-favors-1"
+  ],
+  [
+   12,
+   "Happy Valentines Cookie Favors",
+   4.99,
+   "",
+   "",
+   "https://www.cookiesbydesign.ca/products/happy-valentines-cookie-favors"
+  ],
+  [
+   12,
+   "Triple The Love Cookie Cake",
+   49.99,
+   "",
+   "",
+   "https://www.cookiesbydesign.ca/products/triple-the-love-cookie-cake"
+  ],
+  [
+   12,
+   "Nurses Rock Cookie Favors",
+   4.99,
+   "",
+   "",
+   "https://www.cookiesbydesign.ca/products/nurses-rock-cookie-favors"
+  ],
+  [
+   12,
+   "Harvest Happiness Cookie Favors",
+   4.99,
+   "",
+   "",
+   "https://www.cookiesbydesign.ca/products/harvest-happiness-cookie-favors"
+  ],
+  [
+   12,
+   "Pumpkin Spice Cookie Favors",
+   4.99,
+   "",
+   "",
+   "https://www.cookiesbydesign.ca/products/pumpkin-spice-cookie-favors"
+  ],
+  [
+   13,
+   "Red Ornament Tin of Cookies",
+   16.0,
+   "",
+   "",
+   "https://www.marymacleod.com/products/red-ornament-tin-of-cookies"
+  ],
+  [
+   13,
+   "Cookie Jar (4 Quart)",
+   125.0,
+   "",
+   "",
+   "https://www.marymacleod.com/products/4-quart-cookie-jar"
+  ],
+  [
+   13,
+   "Red Peaked Box Of Shortbread Cookies",
+   12.0,
+   "",
+   "",
+   "https://www.marymacleod.com/products/red-peaked-box-of-shortbread-cookies"
+  ],
+  [
+   13,
+   "Embossed Cookie Jar Tin",
+   50.0,
+   "",
+   "",
+   "https://www.marymacleod.com/products/embossed-cookie-jar-tin"
+  ],
+  [
+   13,
+   "Christmas Tin Canisters of Cookies",
+   22.0,
+   "",
+   "",
+   "https://www.marymacleod.com/products/tin-canister-of-shortbread-cookies"
+  ],
+  [
+   13,
+   "Blue Ornament Tin of Cookies",
+   16.0,
+   "",
+   "",
+   "https://www.marymacleod.com/products/blue-ornament-tin-of-cookies"
+  ],
+  [
+   13,
+   "Clear Round of Cookies (6\")",
+   30.0,
+   "",
+   "",
+   "https://www.marymacleod.com/products/6-inch-rounds"
+  ],
+  [
+   13,
+   "Large Gift Box of Cookies",
+   48.0,
+   "Beauty Red Gift Box",
+   "",
+   "https://www.marymacleod.com/products/large-gift-box-of-cookies"
+  ],
+  [
+   13,
+   "Signature Cookie Tin",
+   50.0,
+   "Small - 24 Cookies",
+   "",
+   "https://www.marymacleod.com/products/stackable-cookie-tin"
+  ],
+  [
+   13,
+   "Cookie Jar (1 Quart - Assorted)",
+   46.0,
+   "",
+   "",
+   "https://www.marymacleod.com/products/1-quart-cookie-jar"
+  ],
+  [
+   13,
+   "Clear Tall Canister of Cookies",
+   20.0,
+   "",
+   "",
+   "https://www.marymacleod.com/products/tall-canister"
+  ],
+  [
+   13,
+   "Clear Round of Cookies (9\")",
+   64.0,
+   "",
+   "",
+   "https://www.marymacleod.com/products/9-inch-rounds"
+  ],
+  [
+   13,
+   "Gable Gift Box of Gluten-Free Cookies",
+   50.0,
+   "",
+   "",
+   "https://www.marymacleod.com/products/gable-gift-box-of-cookies"
+  ],
+  [
+   13,
+   "Medium Gift Box of Cookies",
+   26.0,
+   "Beauty Red Gift Box",
+   "",
+   "https://www.marymacleod.com/products/gift-box-of-cookies"
+  ],
+  [
+   13,
+   "Tin Canisters of Cookies",
+   22.0,
+   "",
+   "",
+   "https://www.marymacleod.com/products/tin-canisters-of-cookies"
+  ],
+  [
+   13,
+   "Cookie Jar (2 Quart)",
+   80.0,
+   "",
+   "",
+   "https://www.marymacleod.com/products/2-quart-cookie-jar"
+  ],
+  [
+   13,
+   "Peaked Box Of Shortbread Cookies",
+   12.0,
+   "",
+   "",
+   "https://www.marymacleod.com/products/peaked-box"
+  ],
+  [
+   13,
+   "Clear Round of Cookies (7\")",
+   42.0,
+   "",
+   "",
+   "https://www.marymacleod.com/products/7-inch-rounds"
+  ],
+  [
+   13,
+   "Clear Round of Mini Cookies (4\")",
+   12.0,
+   "",
+   "",
+   "https://www.marymacleod.com/products/4-inch-short-rounds"
+  ],
+  [
+   13,
+   "Peaked Box of Gluten Free Shortbread Cookies",
+   13.0,
+   "",
+   "",
+   "https://www.marymacleod.com/products/peaked-box-of-gluten-free-shortbread-cookies"
+  ],
+  [
+   14,
+   "Signature Cookie Gift Box - 6 (Same Day Delivery)",
+   32.5,
+   "box of 6",
+   "",
+   "https://www.sweetflour.ca/products/signature-cookie-gift-box-6-same-day"
+  ],
+  [
+   14,
+   "Holiday Mini Chocolate Chunk Cookie Gift Bag (6-Pack)",
+   8.2,
+   "",
+   "",
+   "https://www.sweetflour.ca/products/holiday-mini-chocolate-chunk-cookie-gift-bag-6-pack"
+  ],
+  [
+   14,
+   "Holiday Chocolate Chunk Cookie Gift Bag (3-Pack)",
+   6.75,
+   "",
+   "",
+   "https://www.sweetflour.ca/products/holiday-gift-bag-of-3-classic-sized-cookies"
+  ],
+  [
+   14,
+   "DIY Winter Cookie Decorating Kit",
+   41.0,
+   "",
+   "",
+   "https://www.sweetflour.ca/products/diy-winter-cookie-decorating-kit"
+  ],
+  [
+   14,
+   "Holiday Gourmet Cookie Gift Box (24)",
+   61.0,
+   "",
+   "",
+   "https://www.sweetflour.ca/products/holiday-gourmet-cookie-gift-box-24"
+  ],
+  [
+   14,
+   "DIY Holiday Cookie Decorating Kit",
+   41.0,
+   "",
+   "",
+   "https://www.sweetflour.ca/products/holiday-decorating-kit"
+  ],
+  [
+   14,
+   "Holiday Shortbread Gift Box",
+   44.0,
+   "16 Shortbread",
+   "",
+   "https://www.sweetflour.ca/products/holiday_shortbread-cookies-gift-box-1"
+  ],
+  [
+   14,
+   "Holiday Crispy Cookie & Shortbread Gift Box",
+   55.0,
+   "",
+   "",
+   "https://www.sweetflour.ca/products/holiday-crispy-cookie-gift-box"
+  ],
+  [
+   14,
+   "Happy Holidays Classic Cookie Tray",
+   91.5,
+   "",
+   "",
+   "https://www.sweetflour.ca/products/happy-holidays-classic-cookie-tray"
+  ],
+  [
+   14,
+   "Happy Holidays Cookie Cake - 8 Inch",
+   46.0,
+   "",
+   "",
+   "https://www.sweetflour.ca/products/happy-holidays-cookie-cake"
+  ],
+  [
+   14,
+   "Holiday Classic Cookies Gift Crate",
+   107.0,
+   "Chocolate Chunk (2 each",
+   "",
+   "https://www.sweetflour.ca/products/classic-cookies-gift-crate"
+  ],
+  [
+   14,
+   "Holiday Signature Cookie Box - Individually Packaged",
+   163.0,
+   "",
+   "",
+   "https://www.sweetflour.ca/products/signature-cookie-tray-individually-packaged-holiday"
+  ],
+  [
+   14,
+   "Happy Holidays Sugar Cookie",
+   6.0,
+   "",
+   "",
+   "https://www.sweetflour.ca/products/happy-holidays-sugar-cookie"
+  ],
+  [
+   14,
+   "Happy Holidays Signature Cookie Gift Box (6)",
+   34.5,
+   "",
+   "",
+   "https://www.sweetflour.ca/products/happy-holidays-signature-cookie-gift-box-6"
+  ],
+  [
+   14,
+   "Holiday Cookie & Brownie Mixer",
+   55.5,
+   "",
+   "",
+   "https://www.sweetflour.ca/products/holiday-cookie-brownie-mixer"
+  ],
+  [
+   14,
+   "Holiday Mini Cookie Gift Box",
+   26.5,
+   "",
+   "",
+   "https://www.sweetflour.ca/products/holiday-mini-cookie-gift-box"
+  ],
+  [
+   14,
+   "Custom Photo Cookie Cake - 8 Inch",
+   61.0,
+   "",
+   "",
+   "https://www.sweetflour.ca/products/custom-cookie-cake-8-inch"
+  ],
+  [
+   14,
+   "Maid of Honour Sugar Cookies",
+   6.0,
+   "",
+   "",
+   "https://www.sweetflour.ca/products/maid-of-honour-sugar-cookies"
+  ],
+  [
+   14,
+   "Congrats Signature Cookie Gift Box - 6 (Same Day Delivery)",
+   34.5,
+   "",
+   "",
+   "https://www.sweetflour.ca/products/congrats-signature-cookie-gift-box-6-same-day"
+  ],
+  [
+   14,
+   "Birthday Signature Cookie Gift Box - 6 (Same Day Delivery)",
+   34.5,
+   "",
+   "",
+   "https://www.sweetflour.ca/products/happy-birthday-signature-cookie-gift-box-6-same-day"
+  ],
+  [
+   14,
+   "Bridesmaid Sugar Cookies",
+   6.0,
+   "",
+   "",
+   "https://www.sweetflour.ca/products/be-my-bridesmaid-sugar-cookies"
+  ],
+  [
+   14,
+   "Custom Printed Cookies",
+   4.5,
+   "each",
+   "",
+   "https://www.sweetflour.ca/products/custom-printed-cookies"
+  ],
+  [
+   14,
+   "Personalized 10\" Heart Cookie Cake",
+   47.0,
+   "",
+   "",
+   "https://www.sweetflour.ca/products/personalized-giant-heart-cookie-cake"
+  ],
+  [
+   14,
+   "Gourmet Cookie Gift Box of 24 (Same Day Delivery)",
+   61.0,
+   "",
+   "",
+   "https://www.sweetflour.ca/products/gourmet-cookie-gift-box-24-same-day"
+  ],
+  [
+   14,
+   "Cookie Cake - 8 Inch (Same Day Delivery)",
+   36.0,
+   "",
+   "",
+   "https://www.sweetflour.ca/products/cookie-cake-8-inch-same-day"
+  ],
+  [
+   14,
+   "Cookie Cake - 12 Inch (Same Day Delivery)",
+   50.0,
+   "",
+   "",
+   "https://www.sweetflour.ca/products/cookie-cake-12-inch-same-day"
+  ],
+  [
+   14,
+   "Custom Logo Cookies",
+   4.5,
+   "each",
+   "",
+   "https://www.sweetflour.ca/products/decorated-cookies-corporate"
+  ],
+  [
+   14,
+   "Happy Birthday Sugar Cookie (Same Day Delivery)",
+   5.0,
+   "",
+   "",
+   "https://www.sweetflour.ca/products/happy-birthday-decorated-cookie-same-day"
+  ],
+  [
+   14,
+   "Get Well Soon Sugar Cookie (Same Day Delivery)",
+   5.0,
+   "",
+   "",
+   "https://www.sweetflour.ca/products/get-well-decorated-cookie-same-day"
+  ],
+  [
+   14,
+   "Dessert Table - 24 Mini Cookies (1.5\") - Chocolate Chunk",
+   24.5,
+   "",
+   "",
+   "https://www.sweetflour.ca/products/wedding-dessert-table-24-mini-cookies-1-5-chocolate-chunk"
+  ],
+  [
+   14,
+   "Dessert Table - 24 Classic Cookies (2\") - Oatmeal Raisin",
+   37.2,
+   "",
+   "",
+   "https://www.sweetflour.ca/products/wedding-dessert-table-24-classic-cookies-2-oatmeal-raisin-34-80"
+  ],
+  [
+   14,
+   "Dessert Table - 24 Classic Cookies (2\") - Oatmeal Blueberry Almond Dark Chocolate",
+   37.2,
+   "",
+   "",
+   "https://www.sweetflour.ca/products/wedding-dessert-table-24-classic-cookies-2-oatmeal-blueberry-almond-dark-chocolate-34-80"
+  ],
+  [
+   14,
+   "Dessert Table - 24 Classic Cookies (2\") - Red Velvet",
+   37.2,
+   "",
+   "",
+   "https://www.sweetflour.ca/products/wedding-dessert-table-24-classic-cookies-2-red-velvet"
+  ],
+  [
+   14,
+   "Dessert Table - 24 Classic Cookies (2\") - Milk & White Chocolate",
+   37.2,
+   "",
+   "",
+   "https://www.sweetflour.ca/products/wedding-dessert-table-24-classic-cookies-2-milk-white-chocolate"
+  ],
+  [
+   14,
+   "Dessert Table - 24 Classic Cookies (2\") - Almond Toffee Milk Chocolate",
+   37.2,
+   "",
+   "",
+   "https://www.sweetflour.ca/products/wedding-dessert-table-24-classic-cookies-2-almond-toffee-milk-chocolate"
+  ],
+  [
+   14,
+   "Dessert Table - 24 Classic Cookies (2\") - Chocolate Chunk",
+   37.2,
+   "",
+   "",
+   "https://www.sweetflour.ca/products/wedding-dessert-table-24-classic-cookies-2-chocolate-chunk-34-80"
+  ],
+  [
+   14,
+   "Custom Printed Wedding & Bridal Shower Cookies",
+   4.5,
+   "",
+   "",
+   "https://www.sweetflour.ca/products/custom-wedding-sugar-cookies"
+  ],
+  [
+   14,
+   "Packaged Signature Cookie + Ribbon",
+   5.25,
+   "",
+   "",
+   "https://www.sweetflour.ca/products/packaged-signature-cookie-ribbon"
+  ],
+  [
+   14,
+   "Shortbread Cookie Packs",
+   3.85,
+   "Shortbread - 2 Cookies",
+   "",
+   "https://www.sweetflour.ca/products/shortbread-cookie-packs"
+  ],
+  [
+   14,
+   "Large Signature Cookies",
+   47.0,
+   "Chocolate Chunk (1 Dozen)",
+   "",
+   "https://www.sweetflour.ca/products/large-signature-cookies"
+  ],
+  [
+   14,
+   "Packaged Signature Cookie",
+   4.55,
+   "",
+   "",
+   "https://www.sweetflour.ca/products/packaged-signature-cookie-wedding"
+  ],
+  [
+   14,
+   "Mini Cookie Gift Bag (6)",
+   8.19,
+   "",
+   "",
+   "https://www.sweetflour.ca/products/mini-cookie-gift-bag"
+  ],
+  [
+   14,
+   "Classic Cookie Packs",
+   4.5,
+   "2 Cookies",
+   "",
+   "https://www.sweetflour.ca/products/classic-cookie-packs"
+  ],
+  [
+   14,
+   "Classic Cookie Gift Bag (3)",
+   6.75,
+   "",
+   "",
+   "https://www.sweetflour.ca/products/classic-cookie-gift-bag-wedding"
+  ],
+  [
+   14,
+   "Cookie Cake + Rose Border",
+   43.0,
+   "8\" Round",
+   "",
+   "https://www.sweetflour.ca/products/cookie-cake-rose-border"
+  ],
+  [
+   14,
+   "Cookie Cake + Sprinkles Border",
+   38.0,
+   "8\" Round",
+   "",
+   "https://www.sweetflour.ca/products/cookie-cake-sprinkles-border"
+  ],
+  [
+   14,
+   "Giant Cookie Cake - 12 X 16 Inch",
+   75.0,
+   "",
+   "",
+   "https://www.sweetflour.ca/products/giant-cookie-cake-12-x-16-inch"
+  ],
+  [
+   14,
+   "Thinking Of You Sugar Cookie (Same Day Delivery)",
+   5.0,
+   "",
+   "",
+   "https://www.sweetflour.ca/products/thinking-of-you-decorated-cookie-same-day"
+  ],
+  [
+   14,
+   "Congrats Sugar Cookie (Same Day Delivery)",
+   5.0,
+   "",
+   "",
+   "https://www.sweetflour.ca/products/congrats-deco-cookie"
+  ],
+  [
+   14,
+   "Mini Cookie Dunkers",
+   16.0,
+   "",
+   "",
+   "https://www.sweetflour.ca/products/mini-dunkers"
+  ],
+  [
+   14,
+   "Baby Shower Sugar Cookies",
+   6.0,
+   "",
+   "",
+   "https://www.sweetflour.ca/products/baby-shower-sugar-cookies"
+  ],
+  [
+   14,
+   "Happy Birthday Signature Cookie Gift Box (6)",
+   34.5,
+   "",
+   "",
+   "https://www.sweetflour.ca/products/happy-birthday-signature-cookie-gift-box-6"
+  ],
+  [
+   14,
+   "Congrats Signature Cookie Gift Box (6)",
+   34.5,
+   "",
+   "",
+   "https://www.sweetflour.ca/products/congrats-signature-cookie-gift-box-6"
+  ],
+  [
+   14,
+   "Thank You Signature Cookie Gift Box (6)",
+   34.5,
+   "",
+   "",
+   "https://www.sweetflour.ca/products/thank-you-signature-cookie-gift-box-6"
+  ],
+  [
+   14,
+   "Vegan Chocolate Chunk Cookies",
+   30.5,
+   "",
+   "",
+   "https://www.sweetflour.ca/products/1-dozen-vegan-chocolate-chunk-cookies"
+  ],
+  [
+   14,
+   "Vegan Signature Cookie Gift Box (6)",
+   32.5,
+   "",
+   "",
+   "https://www.sweetflour.ca/products/vegan-signature-cookie-gift-box-6"
+  ],
+  [
+   14,
+   "Logo Cookie Gift Boxes",
+   32.5,
+   "",
+   "",
+   "https://www.sweetflour.ca/products/logo-cookie-gift-boxes"
+  ],
+  [
+   14,
+   "It's A Girl Signature Cookie Gift Box (7)",
+   37.5,
+   "",
+   "",
+   "https://www.sweetflour.ca/products/its-a-girl-signature-cookie-gift-box-7"
+  ],
+  [
+   14,
+   "It's A Girl Gourmet Cookie Gift Box (25)",
+   66.0,
+   "",
+   "",
+   "https://www.sweetflour.ca/products/its-a-girl-gourmet-cookie-gift-box-25"
+  ],
+  [
+   14,
+   "It's A Girl Decorated Cookie (Same Day Delivery)",
+   5.0,
+   "",
+   "",
+   "https://www.sweetflour.ca/products/its-a-girl-decorated-cookie-same-day"
+  ],
+  [
+   14,
+   "It's A Boy Signature Cookie Gift Box (7)",
+   37.5,
+   "",
+   "",
+   "https://www.sweetflour.ca/products/its-a-boy-signature-cookie-gift-box-7"
+  ],
+  [
+   14,
+   "It's A Boy Gourmet Cookie Gift Box (25)",
+   66.0,
+   "",
+   "",
+   "https://www.sweetflour.ca/products/its-a-boy-gourmet-cookie-gift-box-25"
+  ],
+  [
+   14,
+   "It's A Boy Sugar Cookie (Same Day Delivery)",
+   5.0,
+   "",
+   "",
+   "https://www.sweetflour.ca/products/its-a-boy-decorated-cookie-same-day"
+  ],
+  [
+   14,
+   "Happy Birthday Sugar Cookies",
+   6.0,
+   "",
+   "",
+   "https://www.sweetflour.ca/products/happy-birthday-sugar-cookies"
+  ],
+  [
+   14,
+   "Congrats Cookie Cake",
+   40.0,
+   "8\" Round",
+   "",
+   "https://www.sweetflour.ca/products/congrats-cookie-cake"
+  ],
+  [
+   14,
+   "Classic Cookies Gift Crate",
+   107.0,
+   "Chocoalate Chunk (2/pack)",
+   "",
+   "https://www.sweetflour.ca/products/classic-cookie-gift-crate"
+  ],
+  [
+   14,
+   "Classic Cookie Tray",
+   86.5,
+   "",
+   "",
+   "https://www.sweetflour.ca/products/classic-cookie-tray"
+  ],
+  [
+   14,
+   "1/2 Dozen Gourmet Cookies - You Pick the Flavour",
+   31.5,
+   "",
+   "",
+   "https://www.sweetflour.ca/products/1-2-dozen-you-pick-the-flavour"
+  ],
+  [
+   14,
+   "1/2 Dozen Gourmet Cookies - Assorted Mix",
+   30.5,
+   "",
+   "",
+   "https://www.sweetflour.ca/products/1-2-dozen-assorted-mix"
+  ],
+  [
+   14,
+   "1 Dozen Gourmet Cookies - Assorted Mix",
+   47.0,
+   "",
+   "",
+   "https://www.sweetflour.ca/products/gourmet-signature-cookies-assorted-mix"
+  ],
+  [
+   14,
+   "Thank You Sugar Cookie (Same Day Delivery)",
+   5.0,
+   "",
+   "",
+   "https://www.sweetflour.ca/products/thank-you-decorated-cookie-same-day"
+  ],
+  [
+   14,
+   "Congrats Sugar Cookies",
+   6.0,
+   "",
+   "",
+   "https://www.sweetflour.ca/products/congrats-sugar-cookies"
+  ],
+  [
+   14,
+   "Thank You Sugar Cookies",
+   6.0,
+   "",
+   "",
+   "https://www.sweetflour.ca/products/thank-you-sugar-cookies"
+  ],
+  [
+   14,
+   "Signature Cookie Gift Box (6)",
+   32.5,
+   "",
+   "",
+   "https://www.sweetflour.ca/products/signature-cookie-gift-box"
+  ],
+  [
+   14,
+   "Signature Cookie Box - Individually Packaged",
+   158.0,
+   "",
+   "",
+   "https://www.sweetflour.ca/products/signature-cookie-tray-individually-packaged"
+  ],
+  [
+   14,
+   "Thinking of You Cookie Cake",
+   36.0,
+   "8\" Round",
+   "",
+   "https://www.sweetflour.ca/products/thinking-of-you-cookie-cake"
+  ],
+  [
+   14,
+   "Thinking of You Gourmet Cookie Gift Box (25)",
+   64.0,
+   "",
+   "",
+   "https://www.sweetflour.ca/products/thinking-of-you-gourmet-cookie-gift-box-25"
+  ],
+  [
+   14,
+   "Thank You Gourmet Cookie Gift Box (25)",
+   66.0,
+   "",
+   "",
+   "https://www.sweetflour.ca/products/thank-you-gourmet-cookie-gift-box-25"
+  ],
+  [
+   14,
+   "Thinking of You Signature Cookie Gift Box (7)",
+   37.5,
+   "",
+   "",
+   "https://www.sweetflour.ca/products/thinking-of-you-signature-cookie-gift-box-6"
+  ],
+  [
+   14,
+   "Cookie Cake",
+   36.0,
+   "",
+   "",
+   "https://www.sweetflour.ca/products/cookie-cake-12-inch-1"
+  ],
+  [
+   14,
+   "Cookie Cake - 12 Inch",
+   50.0,
+   "",
+   "",
+   "https://www.sweetflour.ca/products/cookie-cake-12-inch"
+  ],
+  [
+   14,
+   "Cookie Cake - 8 Inch",
+   36.0,
+   "",
+   "",
+   "https://www.sweetflour.ca/products/cookie-cake"
+  ],
+  [
+   14,
+   "Crispy Cookie & Shortbread Gift Box",
+   55.0,
+   "",
+   "",
+   "https://www.sweetflour.ca/products/crispy-cookie-gift-box"
+  ],
+  [
+   14,
+   "Thank You Cookie Cake",
+   36.0,
+   "8\" Round",
+   "",
+   "https://www.sweetflour.ca/products/thank-you-cookie-cake"
+  ],
+  [
+   14,
+   "Deluxe Assortment Cookie Tray",
+   122.0,
+   "",
+   "",
+   "https://www.sweetflour.ca/products/deluxe-assortment-cookie-tray-1"
+  ],
+  [
+   14,
+   "Party Time Pizza Cookie",
+   44.0,
+   "",
+   "",
+   "https://www.sweetflour.ca/products/party-time-cookie-cake"
+  ],
+  [
+   15,
+   "Ooh Bae",
+   0.0,
+   "",
+   "Ube cheesecake filled",
+   ""
+  ],
+  [
+   15,
+   "The Classic",
+   0.0,
+   "",
+   "chocolate chunk walnut",
+   ""
+  ],
+  [
+   15,
+   "Campfire S’mores",
+   0.0,
+   "",
+   "marshmallow",
+   ""
+  ],
+  [
+   15,
+   "Milk ’n Oreos",
+   0.0,
+   "",
+   "white chocolate",
+   ""
+  ],
+  [
+   15,
+   "Gingerella",
+   0.0,
+   "",
+   "Nutella filled gingerbread",
+   ""
+  ],
+  [
+   15,
+   "Sans Rival",
+   0.0,
+   "",
+   "cashew cream almond filled",
+   ""
+  ],
+  [
+   15,
+   "Coco Pandan",
+   0.0,
+   "",
+   "coconut cream filled",
+   ""
+  ],
+  [
+   15,
+   "Food for the Gods",
+   0.0,
+   "",
+   "Skor dates walnut",
+   ""
+  ],
+  [
+   15,
+   "Peppermint Crinkle",
+   0.0,
+   "",
+   "chocolate filled",
+   ""
+  ],
+  [
+   15,
+   "Red Velvet Sprinkle",
+   0.0,
+   "",
+   "filled",
+   ""
+  ],
+  [
+   15,
+   "Signature box",
+   25.0,
+   "box of 6",
+   "Gift",
+   "https://thenightbaker.com/order-cookies/"
+  ],
+  [
+   15,
+   "Gift box",
+   28.0,
+   "box of 6",
+   "Gift",
+   "https://thenightbaker.com/order-cookies/"
+  ],
+  [
+   15,
+   "The Big Box",
+   73.5,
+   "18 cookies",
+   "Bulk",
+   "https://thenightbaker.com/order-cookies/"
+  ],
+  [
+   16,
+   "Chocolate Chunk",
+   5.5,
+   "each",
+   "Weekly",
+   ""
+  ],
+  [
+   16,
+   "Sticky Toffee Pudding",
+   0.0,
+   "",
+   "Weekly",
+   ""
+  ],
+  [
+   16,
+   "Gingerbread Latte",
+   0.0,
+   "",
+   "Weekly",
+   ""
+  ],
+  [
+   16,
+   "Sugar Cookie Cheesecake",
+   0.0,
+   "",
+   "Weekly",
+   ""
+  ],
+  [
+   16,
+   "Cannoli",
+   0.0,
+   "",
+   "Weekly",
+   ""
+  ],
+  [
+   16,
+   "Brown Butter Christmas Crack",
+   0.0,
+   "",
+   "Weekly",
+   ""
+  ],
+  [
+   16,
+   "Six-cookie box",
+   30.0,
+   "box of 6",
+   "Gift",
+   ""
+  ],
+  [
+   16,
+   "Twelve-cookie box",
+   56.0,
+   "dozen",
+   "Gift",
+   ""
+  ],
+  [
+   17,
+   "Basic decorated sugar cookies",
+   85.0,
+   "dozen",
+   "Custom min18",
+   ""
+  ],
+  [
+   17,
+   "Decorated sugar cookies · second tier",
+   95.0,
+   "dozen",
+   "Custom min18",
+   ""
+  ],
+  [
+   18,
+   "Basic Queen",
+   100.0,
+   "dozen",
+   "Custom decorated min36",
+   ""
+  ],
+  [
+   18,
+   "Premium Queen",
+   115.0,
+   "dozen",
+   "Custom decorated min36",
+   ""
+  ],
+  [
+   18,
+   "Elite Queen",
+   135.0,
+   "dozen",
+   "Custom decorated min36",
+   ""
+  ],
+  [
+   19,
+   "Printed sugar cookies",
+   75.0,
+   "dozen",
+   "Logo Custom",
+   ""
+  ],
+  [
+   19,
+   "Hand-piped sugar cookies",
+   80.0,
+   "dozen",
+   "Custom",
+   ""
+  ],
+  [
+   20,
+   "Thank You printed cookies",
+   3.75,
+   "each",
+   "Custom min12",
+   ""
+  ],
+  [
+   20,
+   "Congrats printed cookies",
+   3.75,
+   "each",
+   "Custom",
+   "https://www.littlerosecookieco.com/product/congrats-printed-image-sugar-cookies/489"
+  ],
+  [
+   21,
+   "Branded sugar cookies",
+   4.75,
+   "each at 50+",
+   "Custom logo bulk min12",
+   ""
+  ],
+  [
+   22,
+   "Printed logo cookies",
+   4.99,
+   "each at 50–99",
+   "Custom bulk min50",
+   ""
+  ],
+  [
+   23,
+   "Designer sugar cookies",
+   138.0,
+   "",
+   "Custom logo",
+   ""
+  ],
+  [
+   24,
+   "Corporate logo cookies",
+   0.0,
+   "",
+   "Custom",
+   ""
+  ],
+  [
+   24,
+   "Decorated cookies",
+   0.0,
+   "",
+   "Custom",
+   ""
+  ],
+  [
+   25,
+   "Gourmet cookies",
+   0.0,
+   "",
+   "",
+   ""
+  ],
+  [
+   26,
+   "Brown butter milk chocolate",
+   0.0,
+   "",
+   "",
+   ""
+  ],
+  [
+   26,
+   "Brown butter confetti",
+   0.0,
+   "",
+   "",
+   ""
+  ],
+  [
+   27,
+   "Custom cookies",
+   33.0,
+   "",
+   "Custom decorated",
+   ""
+  ],
+  [
+   28,
+   "Box of six",
+   26.88,
+   "box of 6",
+   "Gift",
+   ""
+  ],
+  [
+   28,
+   "Choco Mocha",
+   0.0,
+   "",
+   "",
+   ""
+  ],
+  [
+   28,
+   "Chocolate Chip",
+   0.0,
+   "",
+   "",
+   ""
+  ],
+  [
+   28,
+   "Raspberry and White Chocolate",
+   0.0,
+   "",
+   "",
+   ""
+  ],
+  [
+   29,
+   "Signature stuffed cookies",
+   0.0,
+   "",
+   "Filled",
+   ""
+  ],
+  [
+   29,
+   "Classic cookies",
+   0.0,
+   "",
+   "",
+   ""
+  ],
+  [
+   29,
+   "Party trays",
+   0.0,
+   "",
+   "Bulk",
+   ""
+  ],
+  [
+   30,
+   "Brown Butter Snickerdoodle",
+   0.0,
+   "",
+   "December",
+   ""
+  ],
+  [
+   30,
+   "Triple Chocolate Caramel",
+   0.0,
+   "",
+   "December",
+   ""
+  ],
+  [
+   31,
+   "Chocolate Chunk",
+   2.25,
+   "each",
+   "min6",
+   ""
+  ],
+  [
+   31,
+   "Vanilla Bean",
+   2.25,
+   "each",
+   "min6",
+   ""
+  ],
+  [
+   31,
+   "Flourless Chocolate",
+   2.25,
+   "each",
+   "min6",
+   ""
+  ],
+  [
+   32,
+   "Custom sprinkle cookies",
+   5.75,
+   "each",
+   "Custom printed",
+   ""
+  ],
+  [
+   33,
+   "Chocolate Chip Cookie Sandwich",
+   0.0,
+   "",
+   "",
+   ""
+  ],
+  [
+   34,
+   "Double Chocolate Chip",
+   15.0,
+   "dozen",
+   "",
+   ""
+  ],
+  [
+   34,
+   "White Chocolate Cranberry Oatmeal",
+   15.0,
+   "dozen",
+   "",
+   ""
+  ],
+  [
+   34,
+   "Red Velvet",
+   15.0,
+   "dozen",
+   "",
+   ""
+  ],
+  [
+   34,
+   "Chocolate Chip",
+   15.0,
+   "dozen",
+   "",
+   ""
+  ],
+  [
+   34,
+   "Chocolate Crinkle",
+   18.0,
+   "dozen",
+   "",
+   ""
+  ],
+  [
+   34,
+   "Jam Thumbprint",
+   18.0,
+   "dozen",
+   "",
+   ""
+  ],
+  [
+   34,
+   "Lemon Ricotta",
+   18.0,
+   "dozen",
+   "",
+   ""
+  ],
+  [
+   35,
+   "Chocolate melt cookies",
+   2.5,
+   "each",
+   "min12",
+   ""
+  ],
+  [
+   35,
+   "Chocolate chip cookies",
+   0.0,
+   "",
+   "",
+   ""
+  ],
+  [
+   35,
+   "Butter cookies",
+   0.0,
+   "",
+   "",
+   ""
+  ],
+  [
+   36,
+   "Chocolate Chip Cookies",
+   0.0,
+   "",
+   "",
+   ""
+  ],
+  [
+   36,
+   "Nutella Cookies",
+   0.0,
+   "",
+   "",
+   ""
+  ],
+  [
+   36,
+   "Kinder Bueno Cookies",
+   0.0,
+   "",
+   "",
+   ""
+  ],
+  [
+   36,
+   "Twix Cookies",
+   0.0,
+   "",
+   "",
+   ""
+  ],
+  [
+   37,
+   "Mixed cookie box",
+   0.0,
+   "box of 4",
+   "Gift",
+   ""
+  ],
+  [
+   38,
+   "Four-inch custom cookie",
+   10.0,
+   "each",
+   "Custom decorated",
+   ""
+  ],
+  [
+   39,
+   "Build your own box",
+   0.0,
+   "",
+   "Gift",
+   ""
+  ],
+  [
+   39,
+   "Cookie cake",
+   0.0,
+   "",
+   "Birthday",
+   ""
+  ],
+  [
+   40,
+   "Decorated sugar cookies",
+   0.0,
+   "",
+   "Custom",
+   ""
+  ],
+  [
+   41,
+   "Gluten-free cookies",
+   0.0,
+   "",
+   "",
+   ""
+  ],
+  [
+   41,
+   "Butter cookies",
+   0.0,
+   "",
+   "Gluten-free",
+   "https://www.libbysglutenfree.ca/products/butter-cookies"
+  ],
+  [
+   42,
+   "Vegan Chocolate Chip",
+   0.0,
+   "",
+   "Vegan Gluten-free",
+   ""
+  ],
+  [
+   42,
+   "Double chocolate quinoa cookies",
+   0.0,
+   "",
+   "Gluten-free",
+   "https://whiskedglutenfree.com/products/double-chocolate-quinoa"
+  ],
+  [
+   43,
+   "White Chocolate Raspberry Cheesecake",
+   37.0,
+   "box",
+   "filled",
+   ""
+  ],
+  [
+   43,
+   "Red Velvet Cookies & Cream",
+   37.0,
+   "box",
+   "filled",
+   ""
+  ],
+  [
+   44,
+   "Decorated biscuits",
+   0.0,
+   "",
+   "Custom wedding",
+   ""
+  ],
+  [
+   45,
+   "Vanilla sugar cookies",
+   0.0,
+   "",
+   "Custom decorated",
+   ""
+  ],
+  [
+   46,
+   "Mix and match",
+   30.0,
+   "box of 6",
+   "Gift",
+   ""
+  ],
+  [
+   46,
+   "Mixed dozen",
+   55.0,
+   "dozen",
+   "Gift",
+   ""
+  ],
+  [
+   46,
+   "Vegan Chocolate Raspberry",
+   0.0,
+   "",
+   "Vegan",
+   ""
+  ],
+  [
+   47,
+   "Candy Cane Fudgy Cookie",
+   6.0,
+   "each",
+   "Gluten-free December",
+   ""
+  ],
+  [
+   47,
+   "Christmas Sugar Cookies",
+   17.0,
+   "",
+   "Gluten-free December",
+   ""
+  ],
+  [
+   48,
+   "Matcha mini cookies",
+   10.5,
+   "pack",
+   "",
+   ""
+  ],
+  [
+   48,
+   "Chocolate chip mini cookies",
+   10.5,
+   "pack",
+   "",
+   ""
+  ],
+  [
+   48,
+   "Raspberry mini cookies",
+   10.5,
+   "pack",
+   "",
+   ""
+  ],
+  [
+   48,
+   "Birthday cake mini cookies",
+   10.5,
+   "pack",
+   "",
+   ""
+  ],
+  [
+   48,
+   "Sablé cookies",
+   6.95,
+   "pack",
+   "shortbread",
+   ""
+  ],
+  [
+   49,
+   "Chocolate chip cookies",
+   18.0,
+   "pack",
+   "",
+   ""
+  ],
+  [
+   49,
+   "Chocolate chip and snickerdoodles",
+   18.0,
+   "pack",
+   "",
+   ""
+  ],
+  [
+   50,
+   "Vegan chocolate chip cookies",
+   0.0,
+   "",
+   "Gluten-free Vegan",
+   ""
+  ],
+  [
+   51,
+   "Chocolate Chip",
+   0.0,
+   "",
+   "",
+   ""
+  ],
+  [
+   51,
+   "Double Chocolate",
+   0.0,
+   "",
+   "",
+   ""
+  ],
+  [
+   51,
+   "Oatmeal",
+   0.0,
+   "",
+   "",
+   ""
+  ],
+  [
+   52,
+   "Iced vanilla sugar cookies",
+   0.0,
+   "",
+   "",
+   ""
+  ],
+  [
+   53,
+   "Signature chocolate chip cookies",
+   0.0,
+   "",
+   "",
+   ""
+  ],
+  [
+   54,
+   "Choco Chunk",
+   0.0,
+   "",
+   "",
+   ""
+  ],
+  [
+   54,
+   "Salted Dark Chocolate Truffle",
+   0.0,
+   "",
+   "",
+   ""
+  ],
+  [
+   54,
+   "Triple Belgian Chocolate",
+   0.0,
+   "",
+   "",
+   ""
+  ],
+  [
+   54,
+   "Brown Butter Rice Krispie",
+   0.0,
+   "",
+   "",
+   ""
+  ],
+  [
+   55,
+   "Chocolate chip cookie",
+   0.0,
+   "",
+   "",
+   ""
+  ]
+ ]
+}
