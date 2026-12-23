@@ -7,11 +7,11 @@ if(demo){
  document.body.insertAdjacentHTML('afterbegin','<div style="text-align:center;background:#351b17;color:white;padding:7px;font-size:14px">Test mode · Use sample details. No emails will be sent.</div>');
  document.querySelectorAll('a[href="/"]').forEach(a=>a.href='/?demo=1');
 }
-if(/^[0-9a-f]{16}$/.test(ref))$('#source').textContent='Your baker sent you here. We’ll check with other bakers near you.';
+if(/^[0-9a-f]{16}$/.test(ref)) {$('#source').hidden=false;$('#source').innerHTML='Looking for another baker? <a href="#request">Send one request to local bakers</a>.'}
 const esc=x=>String(x).replaceAll('&','&amp;').replaceAll('<','&lt;').replaceAll('>','&gt;').replaceAll('"','&quot;');
 const contact='<label>Your name<input name="name" autocomplete="name" required maxlength="100"></label><label>Email<input type="email" name="email" autocomplete="email" required maxlength="160"></label>';
 const bakery='<label class="wide">Bakery name<input required name="bakery" maxlength="100"></label>';
-const back='<a href="#home">← Back to home</a>';
+const back='<a href="/'+(demo?'?demo=1':'')+'">← Back to the directory</a>';
 const cash='type="number" min="0.01" step="0.01" max="9999999"';
 const read=f=>Object.fromEntries(new FormData(f));
 const link=(url,title)=>'<p><label>'+title+'<input readonly value="'+esc(url)+'"></label><button class="btn" type="button" data-copy>Copy link</button></p>';
@@ -56,9 +56,9 @@ function request(){
  submit('request',r=>show('<h2>Request received</h2><p>Save this private link to check prices. Anyone with it can choose a baker for you. The link expires in 30 days.</p>'+link(r.buyer,'Your private link')+'<a class="btn" href="'+esc(r.buyer)+'">See my quotes →</a>'+(demo?'<p><a target="_blank" rel="noopener" href="'+esc(r.baker)+'">Try the baker’s side in another tab ↗</a></p>':'')),{ref});
 }
 function bakers(){
- show('<h2>Already booked?</h2><p>Send customers your referral link when you’re full. They can ask other GTA bakers for a quote. We’ll track which requests came from you.</p><p>Want orders too? Tell us what you bake and where you work. We’ll email you when a request fits. You set the price and collect payment.</p>'+fields(bakery+contact+
- '<label class="wide">Where do you offer pickup or delivery?<input name="area" required maxlength="175" placeholder="Pickup in Aurora. Delivery across York Region."></label><label class="wide">What orders can you take?<textarea name="work" rows="3" required maxlength="500" placeholder="Hand-decorated cookies, 2 dozen minimum. I need 10 days’ notice."></textarea></label><label class="wide">I’d like to<select name="interest"><option>Send referrals and receive requests</option><option>Only send referrals</option><option>Only receive requests</option></select></label>','Sign up')+'<small>Free during the pilot. There are no referral payments yet.</small>');
- submit('baker',r=>show('<h2>You’re on the list.</h2><p>Keep this link handy for days when you’re fully booked.</p>'+link(r.url,'Your referral link')+'<p>Try this reply when someone asks about a date you can’t take.</p><div class="offer">Thanks for asking! I’m booked that day. You can use this link to check with other local bakers. '+esc(r.url)+'</div>'));
+ show('<h2>Join the bakery directory</h2><p>Tell us about your bakery. We’ll review your listing by email. When you’re booked, send customers your referral link. They can ask other GTA bakers for a quote. We’ll track which requests came from you.</p><p>Want orders too? Tell us what you bake and where you work. We’ll email you when a request fits. You set the price and collect payment.</p>'+fields(bakery+contact+
+ '<label class="wide">Where do you offer pickup or delivery?<input name="area" required maxlength="175" placeholder="Pickup in Aurora. Delivery across York Region."></label><label class="wide">What orders can you take?<textarea name="work" rows="3" required maxlength="500" placeholder="Hand-decorated cookies, 2 dozen minimum. I need 10 days’ notice."></textarea></label><label class="wide">I’d like to<select name="interest"><option>List or update my bakery only</option><option>Send referrals and receive requests</option><option>Only send referrals</option><option>Only receive requests</option></select></label>','Sign up')+'<small>Free during the pilot. There are no referral payments yet.</small>');
+ submit('baker',r=>show('<h2>We received your details.</h2><p>We’ll review your listing by email. You can also use this optional link on days when you’re fully booked.</p>'+link(r.url,'Your referral link')+'<p>Try this reply when someone asks about a date you can’t take.</p><div class="offer">Thanks for asking! I’m booked that day. You can use this link to check with other local bakers. '+esc(r.url)+'</div>'));
 }
 async function quotes(id,key){
  const route=location.href;
