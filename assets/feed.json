@@ -86,5 +86,142 @@
     "the-rolling-pin-assorted-cookie-6-pack"
   ],
   "popular": [],
-  "nutrition": {}
+  "nutrition": {
+    "craigs-cookies-classic-chocolate-chip": {
+      "calories": 240,
+      "source": "https://craigscookies.com/products/classic-1"
+    },
+    "craigs-cookies-oatmeal-raisin": {
+      "calories": 270,
+      "source": "https://craigscookies.com/products/oatmeal-raisin"
+    },
+    "craigs-cookies-caramilk": {
+      "calories": 280,
+      "source": "https://craigscookies.com/products/caramilk"
+    },
+    "craigs-cookies-white-lotus": {
+      "calories": 340,
+      "source": "https://craigscookies.com/products/white-lotus"
+    },
+    "craigs-cookies-red-velvet": {
+      "calories": 270,
+      "source": "https://craigscookies.com/products/red-velvet"
+    },
+    "craigs-cookies-strawberries-and-cream": {
+      "calories": 270,
+      "source": "https://craigscookies.com/products/strawberries-and-cream"
+    },
+    "craigs-cookies-soul-dark-chocolate": {
+      "calories": 290,
+      "source": "https://craigscookies.com/products/soul-dark-chocolate"
+    },
+    "craigs-cookies-gluten-friendly-classic-chocolate-chip": {
+      "calories": 240,
+      "source": "https://craigscookies.com/products/gluten-friendly-classic-chocolate-chip"
+    },
+    "craigs-cookies-vegan-classic-chocolate-chip": {
+      "calories": 190,
+      "source": "https://craigscookies.com/products/vegan-classic-chocolate-chip"
+    },
+    "craigs-cookies-apple-pie": {
+      "calories": 250,
+      "source": "https://craigscookies.com/products/apple-pie"
+    },
+    "craigs-cookies-kinder-surprise": {
+      "calories": 290,
+      "source": "https://craigscookies.com/products/kinder-surprise"
+    },
+    "craigs-cookies-white-chocolate-macadamia-nut": {
+      "calories": 330,
+      "source": "https://craigscookies.com/products/white-chocolate-macadamia-nut"
+    },
+    "craigs-cookies-birthday": {
+      "calories": 270,
+      "source": "https://craigscookies.com/products/birthday"
+    },
+    "craigs-cookies-cookies-and-cream": {
+      "calories": 240,
+      "source": "https://craigscookies.com/products/cookies-and-cream"
+    },
+    "craigs-cookies-reese-s-pieces": {
+      "calories": 270,
+      "source": "https://craigscookies.com/products/reeses-pieces"
+    },
+    "craigs-cookies-snickers": {
+      "calories": 240,
+      "source": "https://craigscookies.com/products/snickers"
+    },
+    "craigs-cookies-pop-tart": {
+      "calories": 230,
+      "source": "https://craigscookies.com/products/pop-tart"
+    },
+    "craigs-cookies-peppermint-patty": {
+      "calories": 230,
+      "source": "https://craigscookies.com/products/peppermint-patty"
+    },
+    "craigs-cookies-m-m-s": {
+      "calories": 270,
+      "source": "https://craigscookies.com/products/m-m"
+    },
+    "craigs-cookies-bueno": {
+      "calories": 240,
+      "source": "https://craigscookies.com/products/kinder-bueno"
+    },
+    "craigs-cookies-sour-cherry-blasters": {
+      "calories": 260,
+      "source": "https://craigscookies.com/products/cherry-blasters"
+    },
+    "craigs-cookies-mini-eggs": {
+      "calories": 220,
+      "source": "https://craigscookies.com/products/mini-eggs"
+    },
+    "craigs-cookies-pride": {
+      "calories": 290,
+      "source": "https://craigscookies.com/products/pride-cookie"
+    },
+    "craigs-cookies-brownie": {
+      "calories": 280,
+      "source": "https://craigscookies.com/products/brownie"
+    },
+    "craigs-cookies-ferrero-rocher": {
+      "calories": 260,
+      "source": "https://craigscookies.com/products/ferrero-rocher"
+    },
+    "craigs-cookies-mars-bar": {
+      "calories": 240,
+      "source": "https://craigscookies.com/products/mars-bar"
+    },
+    "craigs-cookies-nutella": {
+      "calories": 230,
+      "source": "https://craigscookies.com/products/nutella"
+    },
+    "craigs-cookies-oreo": {
+      "calories": 260,
+      "source": "https://craigscookies.com/products/oreo"
+    },
+    "craigs-cookies-pb-cup": {
+      "calories": 250,
+      "source": "https://craigscookies.com/products/pb-cup"
+    },
+    "craigs-cookies-rice-krispie": {
+      "calories": 180,
+      "source": "https://craigscookies.com/products/rice-krispie"
+    },
+    "craigs-cookies-skor": {
+      "calories": 290,
+      "source": "https://craigscookies.com/products/skor"
+    },
+    "craigs-cookies-toblerone": {
+      "calories": 280,
+      "source": "https://craigscookies.com/products/toblerone"
+    },
+    "craigs-cookies-twix": {
+      "calories": 280,
+      "source": "https://craigscookies.com/products/twix"
+    },
+    "craigs-cookies-toffee": {
+      "calories": 190,
+      "source": "https://craigscookies.com/products/toffee"
+    }
+  }
 }

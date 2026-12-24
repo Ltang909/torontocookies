@@ -12,8 +12,8 @@
 <link rel="stylesheet" href="/assets/directory.css?v=6">
 {{extra}}
 {{tracking}}
-<script defer src="/assets/listings.js?v=6"></script>
-<script defer src="/assets/browse.js?v=6"></script>
+<script defer src="/assets/listings.js?v=7"></script>
+<script defer src="/assets/browse.js?v=7"></script>
 <script defer src="/assets/market.js?v=2"></script>
 </head>
 <body data-page="{{page}}" data-mode="{{mode}}" data-pick="{{pick}}">
@@ -46,6 +46,7 @@
 <label>Bakery service<select id="service"><option value="">Any service</option><option>Delivery</option><option>Pickup</option><option>Custom</option></select></label>
 <label>Dietary options<select id="diet"><option value="">Any</option><option>Vegan</option><option>Gluten-free</option></select></label>
 <label>Distance<select id="radius" disabled><option value="">Any distance</option><option value="5">Within 5 km</option><option value="10">Within 10 km</option><option value="25">Within 25 km</option><option value="50">Within 50 km</option></select></label>
+<label>Nutrition<select id="nutrition"><option value="">Any</option><option value="yes">Calories listed</option></select></label>
 <label>Availability<select id="stock"><option value="">All listings</option><option value="hide">Hide sold out</option></select></label>
 <button class="reset">Reset all</button><small>Price per cookie uses known pack sizes. Check ingredients and allergy precautions with the bakery.</small></div>
 <div class="chips" id="chips"></div>
