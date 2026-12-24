@@ -56,3 +56,25 @@ dialog .pic img{object-fit:contain;background:#faf2e9}
 .pic:not(:has(img)) .sample{display:none}
 .stock{display:block;color:var(--pink);font-size:13px;margin-top:9px}
 @media(max-width:480px){.sample{padding:3px 5px;left:5px;font-size:10px}.visit{right:5px}}
+.nearbar,#near,.reading,.personal{display:flex;align-items:center;flex-wrap:wrap;gap:10px}
+.nearbar{margin:18px 0 22px;font-size:13px;color:var(--muted)}
+#near label,.personal,.rate,.miles{font-weight:600;color:#44251e}
+#postal,.personal select{background:white;border:1px solid #cfbdb4;border-radius:12px;padding:9px 12px;font:inherit;font-size:16px;width:140px}
+#postal[aria-invalid]{border-color:var(--pink)}
+#near button,.reading a{border:0;border-radius:30px;color:#84253c;background:#ffedef;padding:10px 14px;font-weight:600}
+#near button:hover,.reading a:hover{background:#ffdadd}
+#fresh{margin-left:auto}
+#locationHint{max-width:440px}
+body[data-page=""] #results{padding-top:10px}
+.reading{margin:28px 0;font-size:14px}
+.miles,.rate{display:block;font-size:12px;margin:5px 0}
+article .check{font-size:13px;gap:6px;align-items:center;margin-top:9px;cursor:pointer}
+article .check input{margin:0}
+#summary:has(.compare){position:sticky;top:0;z-index:6;background:#fffaf6;padding:8px;border-radius:16px}
+.priceguide{max-width:850px;margin:26px 0}
+.priceguide>div{display:grid;grid-template-columns:1fr auto;column-gap:20px;padding:18px 0;border-bottom:1px solid #e7dbd4}
+.priceguide a{color:var(--pink);text-decoration:underline;font-weight:600}
+.priceguide strong{grid-area:1/2}
+.priceguide span,.priceguide small{font-size:14px;color:var(--muted)}
+.personal{margin-bottom:6px}
+@media(max-width:700px){.priceguide>div{display:flex;flex-direction:column;gap:5px}#fresh{margin:0}#near{gap:6px}#postal{width:121px}#near button{padding:10px;font-size:12px}#near label{font-size:12px}.nearbar{gap:6px}#summary{gap:5px}.compare{font-size:13px;padding:10px}}

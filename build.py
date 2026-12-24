@@ -44,7 +44,24 @@ def referral(url,content):
     args.extend([('utm_source','torontocookies.ca'),('utm_medium','referral'),('utm_campaign','cookie_directory'),('utm_content',content)])
     return urlunsplit(parts._replace(query=urlencode(args)))
 pages={}
+from datetime import date
+feed=json.loads(Path('assets/feed.json').read_text())
+data.update(feed)
+data.update(json.loads(Path('assets/areas.json').read_text()))
+def stamp(d):
+    return date.fromisoformat(d).strftime('%b %d, %Y')
+def checked(row):
+    return feed['checks'].get(row[6],feed['initial'][str(row[0])])
+def guide(path,title,description,rows,tip):
+    if not rows:return
+    details='<section class="priceguide"><h2>'+e(tip)+'</h2>'
+    for r in rows:
+        i,name,price,unit,_,_,key,tags=r
+        details+='<div><a href="/?cookie='+key+'">'+e(name)+'</a><span>'+e(b[i][0])+' · '+e(b[i][1].replace('|',' / '))+'</span><strong>'+('$%.2f'%price if price else 'Ask bakery')+' '+e(unit)+'</strong><small>Checked '+stamp(checked(r))+'</small></div>'
+    page(path,title,description,'info',content=details+'</section><p>Prices in CAD before delivery. Confirm stock and pickup with the bakery.</p><div class="links"><a class="btn" href="/">Compare near me →</a></div>')
 def page(path,name,desc,mode='items',pick='',content='',after='',fallback=''):
+    updated=stamp(max(checked(r) for r in items if mode!='brand' or r[0]==pick))
+    reading='<div class="reading"><a href="/guides/six-cookies-toronto/">Six cookies for $30 or less</a><a href="/guides/chocolate-chip-toronto/">Chocolate chip prices</a><a href="/new-cookies/">New listings</a><a href="/popular-cookies/">Most clicked</a></div>'
     home=not path
     intro='<div class="hero"><h1>Find your next <em>Toronto Cookie</em></h1><p>Browse '+str(len(items))+' cookies and gifts from '+str(len(b))+' bakeries across Toronto and the GTA.</p></div>' if home else '<div class="wrap intro"><a href="/">Explore</a>  /  '+e(name)+'<h1>'+e(name)+'</h1><p>'+e(desc)+'</p></div>'
     title=name+' | Toronto Cookies' if not home else 'Toronto Cookies | Find Cookies and Bakeries Across the GTA'
@@ -80,11 +97,27 @@ def build():
         page(path,title,desc,'custom' if tag in ('Custom','Logo','Bulk') else 'items',tag,prices if path in ['custom-cookie-prices-toronto','custom-cookies'] else '',cta() if tag in ('Logo','Custom','Bulk','Birthday') else '')
     page('thanks','Request received','Save the private link from your request to check for quotes. Contact us if you need help.','info',content='<p class="story"><a href="/">Back to the directory →</a></p>')
     page('404.html','We couldn’t find that page','Try a different cookie or browse the bakery directory.','info',content='<p class="story"><a class="btn" href="/">Explore cookies</a></p>')
+    active=[r for r in items if not data['availability'].get(r[6])]
+    def picks(ids):
+        return sorted([r for r in active if r[6] in ids and r[2]],key=lambda r:r[2])
+    six=[r for r in picks(feed['six']) if r[2]<=30 and '6' in r[3] and 'min' not in r[4]]
+    guide('guides/six-cookies-toronto','Six cookies for $30 or less in the GTA','Compare six-packs before delivery. Look for a single flavour if everyone agrees, or an assorted box if you’re sharing.',six,'One box, six cookies. The lowest price here works out to $%.2f each.'%(six[0][2]/6))
+    singles=[r for r in active if r[3]=='each' and 'Chocolate chip' in r[7] and r[2] and 'min' not in r[4]]
+    single=sorted(singles,key=lambda r:r[2])
+    guide('guides/chocolate-chip-toronto','Chocolate chip cookie prices in Toronto','Compare single chocolate chip and chunk cookies. Weight varies by bakery, so the lowest price may mean a smaller cookie.',single,'$%.2f to $%.2f for a single cookie'%(single[0][2],single[-1][2]))
+    added=feed['added']
+    guide('new-cookies','New cookies in the directory','These are the latest additions to Toronto Cookies. Some are longtime favourites at the bakery.',sorted([r for r in active if r[6] in added],key=lambda r:added[r[6]],reverse=True)[:20],'Added '+stamp(max(added.values())))
+    trending=[r for k in feed['popular'] for r in active if r[6]==k]
+    if trending:
+        guide('popular-cookies','Most clicked cookies in Toronto','Ranked by distinct visitors who clicked through to a bakery over 30 days. Sales and reviews are separate.',trending,'30 days ending '+stamp(feed['through']))
+    else:
+        page('popular-cookies','Most clicked cookies in Toronto','We’ll publish the first list when at least five cookies have each drawn ten different visitors to a bakery in 30 days.','info',content='<div class="links"><a class="btn" href="/new-cookies/">See new listings →</a></div>')
+        pages['popular-cookies']=pages['popular-cookies'].replace('</head>','<meta name="robots" content="noindex"></head>')
     paths=[]
     for path,content in pages.items():
         out=Path(path)/'index.html' if path!='404.html' else Path(path)
         out.parent.mkdir(exist_ok=True,parents=True);out.write_text(content)
-        if path not in ['404.html','thanks','saved','for-bakers','about','faq']:paths.append('/'+(path+'/' if path else ''))
+        if (trending or path!='popular-cookies') and path not in ['404.html','thanks','saved','for-bakers','about','faq']:paths.append('/'+(path+'/' if path else ''))
     Path('assets/listings.js').write_text('window.catalog='+json.dumps(data,ensure_ascii=False,separators=(',',':'))+';')
     Path('sitemap.xml').write_text('<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n'+''.join('<url><loc>'+BASE+p+'</loc></url>\n' for p in paths)+'</urlset>')
     Path('llms.txt').write_text('# Toronto Cookies\n\nGTA cookie directory. Order directly from each bakery. Check prices, allergens and stock with the bakery.\n\n'+'\n'.join('- '+BASE+p for p in paths))
