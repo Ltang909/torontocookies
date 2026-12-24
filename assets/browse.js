@@ -160,14 +160,23 @@ function draw(){
  $('#total').textContent=results.length+' '+(results.length===1?'result':'results');
  $('#grid').innerHTML=results.slice(0,limit).map(tile).join('')||(mode==='saved'&&!likes.size?'<div class="empty"><h3>No saved cookies yet</h3><p>Tap the heart on a cookie to save it here.</p><a class="btn" href="/">Explore cookies</a></div>':'<div class="empty"><h3>No matches here</h3><p>Try another flavour or a wider area.</p><button class="reset">Clear filters</button> <a href="/">Explore all cookies</a></div>');
  $('#more').hidden=results.length<=limit;
- const used=['cost','pack','service','diet','radius','stock','nutrition'].filter(k=>$('#'+k).value).length;
+ const used=['cost','pack','service','diet','radius','stock','nutrition'].filter(k=>$('#'+k).value).length+(prefix?1:0);
  $('#toggle').innerHTML=icon('tune')+'Filters'+(used?' ('+used+')':'');
  $('#summary').innerHTML=(used||area.value||chip||q.value||prefix||sort.value?'<button class="reset">Clear filters</button>':'')+(!isBrand&&comparison.size?`<button class="compare" ${comparison.size<2?'disabled':''}>Compare selected (${comparison.size})</button>`:'');
  if(mode==='saved')$('#following').innerHTML=following.size?'<b>Following</b>'+B.filter(b=>following.has(b[5])).map(b=>`<a href="${urlFor(b[5])}">${esc(b[0])} ↗</a>`).join(''):'';
  $$('[data-area]').forEach(btn=>btn.setAttribute('aria-pressed',btn.dataset.area===area.value));
 }
 function update(){limit=16;draw()}
-$('#toggle').onclick=()=>{$('#filters').hidden=!$('#filters').hidden;$('#toggle').setAttribute('aria-expanded',!$('#filters').hidden)};
+const desktop=window.matchMedia('(min-width: 960px)');
+const panel=$('#filters'),toggle=$('#toggle');
+function showFilters(open){
+ panel.hidden=!open;
+ toggle.setAttribute('aria-expanded',String(open));
+}
+function syncLayout(){showFilters(desktop.matches)}
+desktop.addEventListener('change',syncLayout);
+syncLayout();
+toggle.onclick=()=>showFilters(panel.hidden);
 $('#finder').onsubmit=e=>{e.preventDefault();update();$('#results').scrollIntoView();track('search',{location_filter:area.value,results:$('#total').textContent})};
 q.oninput=update;$$('#directory select').forEach(s=>s.onchange=update);
 $('#more').onclick=()=>{limit+=16;draw()};
@@ -207,7 +216,7 @@ if(areas.includes(params.get('area')))area.value=params.get('area');
 $('#near').onsubmit=e=>{e.preventDefault();if(locate(postal.value))track('distance_sort')};
 $('#forget').onclick=()=>{clearNear();update()};
 postal.oninput=()=>{if(prefix){const v=postal.value;clearNear();postal.value=v;update()}};
-sort.onchange=()=>{if(sort.value==='near'&&!prefix){if(!locate(postal.value)){sort.selectedIndex=0;postal.scrollIntoView({block:'center'})}}else update();track('sort',{sort:sort.value})};
+sort.onchange=()=>{if(sort.value==='near'&&!prefix){showFilters(true);if(!postal.value.trim()){sort.selectedIndex=0;postal.focus();postal.scrollIntoView({block:'center'});update();return}if(!locate(postal.value)){sort.selectedIndex=0;postal.scrollIntoView({block:'center'})}}else update();track('sort',{sort:sort.value})};
 try{const saved=sessionStorage.getItem('tc-area');if(saved)locate(saved)}catch{}
 draw();
 if(byId.has(params.get('cookie'))&&!location.hash)detail(byId.get(params.get('cookie')));

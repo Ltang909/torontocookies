@@ -9,11 +9,11 @@
 <meta property="og:title" content="{{title}}">
 <meta property="og:image" content="https://torontocookies.ca/assets/banner.webp">
 <link rel="icon" href="/assets/logo.png">
-<link rel="stylesheet" href="/assets/directory.css?v=6">
+<link rel="stylesheet" href="/assets/directory.css?v=8">
 {{extra}}
 {{tracking}}
 <script defer src="/assets/listings.js?v=7"></script>
-<script defer src="/assets/browse.js?v=7"></script>
+<script defer src="/assets/browse.js?v=8"></script>
 <script defer src="/assets/market.js?v=2"></script>
 </head>
 <body data-page="{{page}}" data-mode="{{mode}}" data-pick="{{pick}}">
@@ -34,27 +34,31 @@
 <label class="region"><span data-i="pin"></span><select id="area" aria-label="Location"><option value="">All locations</option></select></label>
 <button class="go">Search</button>
 </form>
-<div class="nearbar">
-<form id="near"><label for="postal">Near me</label><input id="postal" class="ph-no-capture" placeholder="Postal code" maxlength="7" autocomplete="off" aria-describedby="locationHint"><button type="submit">Find closest</button><button type="button" id="forget" hidden>Clear</button></form>
-<span id="locationHint" role="status">Use the first 3 characters for approximate distances.</span>
-<span id="fresh">Updated {{updated}}</span></div>
 <div id="source" hidden></div>
 <div id="results">
-<div class="heading"><h2 id="resultHeading">Explore cookies</h2><span id="total" aria-live="polite"></span><div class="actions"><button id="toggle" aria-expanded="false" aria-controls="filters"><span data-i="tune"></span>Filters</button><label class="sort"><span data-i="sort"></span><select id="sort" aria-label="Sort results"><option value="">Featured</option><option value="az">Name A–Z</option><option value="low">Lowest price</option><option value="high">Highest price</option></select></label></div></div>
-<div id="filters" hidden><label>Price per cookie<select id="cost"><option value="">Any price</option><option value="4">$4 or less</option><option value="6">$6 or less</option><option value="8">$8 or less</option></select></label>
+<div class="heading"><h2 id="resultHeading">Explore cookies</h2><div class="counts"><span id="total" aria-live="polite"></span><span id="fresh">Updated {{updated}}</span></div><div class="actions"><button id="toggle" aria-expanded="false" aria-controls="filters"><span data-i="tune"></span>Filters</button><label class="sort"><span data-i="sort"></span><select id="sort" aria-label="Sort results"><option value="">Featured</option><option value="az">Name A–Z</option><option value="low">Lowest price</option><option value="high">Highest price</option></select></label></div></div>
+<div id="filters" role="region" aria-label="Filters">
+<div class="filtertop"><strong><span data-i="tune"></span>Filters</strong><button class="reset">Reset all</button></div>
+<div class="nearbar">
+<form id="near"><label for="postal">Postal code</label><input id="postal" class="ph-no-capture" placeholder="e.g. L4G" maxlength="7" autocomplete="off" aria-describedby="locationHint"><button type="submit">Find closest</button><button type="button" id="forget" hidden>Clear</button></form>
+<span id="locationHint" role="status">Only the first 3 characters are used.</span>
+</div>
+<label>Distance<select id="radius" disabled><option value="">Any distance</option><option value="5">Within 5 km</option><option value="10">Within 10 km</option><option value="25">Within 25 km</option><option value="50">Within 50 km</option></select></label>
+<label>Price per cookie<select id="cost"><option value="">Any price</option><option value="4">$4 or less</option><option value="6">$6 or less</option><option value="8">$8 or less</option></select></label>
 <label>Sold as<select id="pack"><option value="">Any size</option><option>Single</option><option>Pack</option><option>Dozen</option><option>Custom</option></select></label>
 <label>Bakery service<select id="service"><option value="">Any service</option><option>Delivery</option><option>Pickup</option><option>Custom</option></select></label>
 <label>Dietary options<select id="diet"><option value="">Any</option><option>Vegan</option><option>Gluten-free</option></select></label>
-<label>Distance<select id="radius" disabled><option value="">Any distance</option><option value="5">Within 5 km</option><option value="10">Within 10 km</option><option value="25">Within 25 km</option><option value="50">Within 50 km</option></select></label>
+
 <label>Nutrition<select id="nutrition"><option value="">Any</option><option value="yes">Calories listed</option></select></label>
 <label>Availability<select id="stock"><option value="">All listings</option><option value="hide">Hide sold out</option></select></label>
-<button class="reset">Reset all</button><small>Price per cookie uses known pack sizes. Check ingredients and allergy precautions with the bakery.</small></div>
+</div>
+<div class="feed">
 <div class="chips" id="chips"></div>
 <div id="summary"></div>
 <div id="grid">{{fallback}}</div>
 <button id="more" hidden>Show more</button>
-<p id="fine">Prices in CAD before delivery. Distances use postal area or city centres from <a href="https://www.geonames.org/" rel="external">GeoNames</a> (<a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a>), not driving routes. Bakery examples show sample designs or assortments. Check availability with the bakery.</p>
-</div></div>
+<p id="fine">Prices in CAD before delivery. Per-cookie prices use known pack sizes. Check ingredients and allergy precautions with the bakery. Distances use postal area or city centres from <a href="https://www.geonames.org/" rel="external">GeoNames</a> (<a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a>), not driving routes. Bakery examples show sample designs or assortments. Check availability with the bakery.</p>
+</div></div></div>
 {{reading}}
 {{after}}
 </div></div>
