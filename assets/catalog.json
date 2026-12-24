@@ -115,7 +115,7 @@
   [
    "Andrea’s Cookies",
    "Toronto|Oakville",
-   "https://www.andreascookies.com/",
+   "https://www.andreascookies.com/cookies",
    "The six flavours change weekly. Preorders open on Mondays at 11 am. Some flavours cost extra.",
    "Delivery Pickup"
   ],
@@ -178,7 +178,7 @@
   [
    "Simply Sweet",
    "Newmarket",
-   "https://www.simplysweetnewmarket.com/",
+   "https://www.simplysweetnewmarket.com/cookies",
    "A local cake and cookie shop. Ask which flavours are on the menu for your date.",
    ""
   ],
@@ -255,7 +255,7 @@
   [
    "Biso’s Biscuits",
    "Vaughan",
-   "https://www.bisosbiscuits.com/faq",
+   "https://www.bisosbiscuits.com/store",
    "Choose a box size and a flavour. Ask about local pickup and delivery.",
    "Pickup Delivery"
   ],
@@ -290,7 +290,7 @@
   [
    "Libby’s Gluten Free",
    "Mississauga",
-   "https://www.libbysglutenfree.ca/products/cookies",
+   "https://libbysglutenfree.ca/",
    "Baked to order in a gluten-free kitchen. Arrange a time for pickup or delivery.",
    "Gluten-free Pickup Delivery"
   ],
@@ -347,7 +347,7 @@
    "Hype Food Co.",
    "Toronto",
    "https://order.hypefoodco.ca/shop/cookies/",
-   "Choose all chocolate chip or a mix with snickerdoodles.",
+   "Hype Food Co. has archived this menu. These cookies are no longer available to order.",
    "Pickup Delivery"
   ],
   [
@@ -390,6 +390,27 @@
    "Toronto|North York",
    "https://www.bloomersto.com/pastries",
    "Check the pastry menu for the day’s cookies and other baked goods.",
+   ""
+  ],
+  [
+   "Bomou Bakery",
+   "Toronto",
+   "https://bomou.ca/collections/cookies",
+   "Try a sourdough chocolate chip cookie or a breakfast cookie. The bakery lists pickup on Bayview Avenue.",
+   "Pickup"
+  ],
+  [
+   "The Rolling Pin",
+   "Toronto",
+   "https://therollingpin.ca/collections/baked-cookies",
+   "This Avenue Road bakery sells oversized cookies individually and in assorted boxes of six.",
+   ""
+  ],
+  [
+   "Danish Pastry House",
+   "Toronto",
+   "https://danishpastryhouse.ca/collections/cookies",
+   "The butter cookies come in five flavours, including raspberry and coconut dipped in chocolate. Check the menu at your nearest shop.",
    ""
   ]
  ],
@@ -3128,7 +3149,7 @@
    0.0,
    "",
    "",
-   ""
+   "https://www.cookiekrunch.ca/build-your-cookie-box"
   ],
   [
    28,
@@ -3136,7 +3157,7 @@
    0.0,
    "",
    "",
-   ""
+   "https://www.cookiekrunch.ca/build-your-cookie-box"
   ],
   [
    28,
@@ -3144,7 +3165,7 @@
    0.0,
    "",
    "",
-   ""
+   "https://www.cookiekrunch.ca/build-your-cookie-box"
   ],
   [
    29,
@@ -3160,7 +3181,7 @@
    0.0,
    "",
    "",
-   ""
+   "https://oliveirasbakery.com/menu?tab=classic-cookies"
   ],
   [
    29,
@@ -3168,7 +3189,7 @@
    0.0,
    "",
    "Bulk",
-   ""
+   "https://oliveirasbakery.com/menu?tab=party-trays"
   ],
   [
    30,
@@ -3189,7 +3210,7 @@
   [
    31,
    "Chocolate Chunk",
-   2.25,
+   2.45,
    "each",
    "min6",
    ""
@@ -3197,7 +3218,7 @@
   [
    31,
    "Vanilla Bean",
-   2.25,
+   2.45,
    "each",
    "min6",
    ""
@@ -3205,7 +3226,7 @@
   [
    31,
    "Flourless Chocolate",
-   2.25,
+   2.45,
    "each",
    "min6",
    ""
@@ -3384,7 +3405,7 @@
    0.0,
    "",
    "",
-   ""
+   "https://libbysglutenfree.ca/products/signature-cookie-box"
   ],
   [
    41,
@@ -3625,6 +3646,110 @@
    "",
    "",
    ""
+  ],
+  [
+   56,
+   "Sourdough Chocolate Chip Cookie",
+   3.9,
+   "each",
+   "",
+   "https://bomou.ca/collections/cookies/products/sourdough-chocolate-chip-cookie"
+  ],
+  [
+   56,
+   "Breakfast Cookie",
+   3.9,
+   "each",
+   "",
+   "https://bomou.ca/collections/cookies/products/breakfast-cookie"
+  ],
+  [
+   56,
+   "Gluten-Free Double Chocolate Chip Cookie",
+   4.75,
+   "each",
+   "",
+   "https://bomou.ca/collections/cookies/products/gluten-free-double-chocolate-chip-cookie"
+  ],
+  [
+   56,
+   "Gluten Free Almond Hazelnut Cookie",
+   4.75,
+   "each",
+   "",
+   "https://bomou.ca/collections/cookies/products/gluten-free-almond-hazelnut-cookie"
+  ],
+  [
+   57,
+   "Assorted Cookie 6 Pack",
+   28,
+   "6 pack",
+   "",
+   "https://therollingpin.ca/collections/baked-cookies/products/assorted-cookie-6-pack"
+  ],
+  [
+   57,
+   "Chocolate Chip Cookie",
+   5,
+   "each",
+   "",
+   "https://therollingpin.ca/collections/baked-cookies/products/chocolate-chip"
+  ],
+  [
+   57,
+   "S’mores Cookie",
+   5.5,
+   "each",
+   "",
+   "https://therollingpin.ca/collections/baked-cookies/products/smores-cookie"
+  ],
+  [
+   57,
+   "Double Fudge Cookie",
+   5.5,
+   "each",
+   "",
+   "https://therollingpin.ca/collections/baked-cookies/products/double-fudge-cookie"
+  ],
+  [
+   58,
+   "Danish Butter Cookie · Chocolate Chip",
+   3.75,
+   "each",
+   "",
+   "https://danishpastryhouse.ca/collections/cookies/products/danish-chunk-all-butter-chocolate-chip"
+  ],
+  [
+   58,
+   "Danish Butter Cookie · Raspberry",
+   3.75,
+   "each",
+   "",
+   "https://danishpastryhouse.ca/collections/cookies/products/danish-chunk-all-butter-raspberry"
+  ],
+  [
+   58,
+   "Danish Butter Cookie · Coconut Chocolate Dip",
+   3.75,
+   "each",
+   "",
+   "https://danishpastryhouse.ca/collections/cookies/products/danish-chunk-all-butter-coconut-chocolate-dip"
+  ],
+  [
+   58,
+   "Danish Butter Cookie · Double Chocolate Chip",
+   3.75,
+   "each",
+   "",
+   "https://danishpastryhouse.ca/collections/cookies/products/danish-chunk-all-butter-double-chocolate-chip"
+  ],
+  [
+   58,
+   "Danish Butter Cookie · Peppermint",
+   3.75,
+   "each",
+   "",
+   "https://danishpastryhouse.ca/collections/cookies/products/danish-butter-cookie-peppermint"
   ]
  ],
  "photos": {
@@ -3968,6 +4093,81 @@
   "the-night-baker-the-big-box": "https://thenightbaker.com/wp-content/uploads/2024/09/box-of-18.png",
   "the-night-baker-the-classic": "https://thenightbaker.com/wp-content/uploads/2019/07/TNB-Classic-2025.png",
   "vanilla-bite-signature-chocolate-chip-cookies": "https://vanillabite.com/cdn/shop/products/cookie_720x.jpg?v=1615136531",
-  "whisked-gluten-free-bakery-vegan-chocolate-chip": "https://whiskedglutenfree.com/cdn/shop/products/ChocoChip-Large_552cd9da-810a-4728-a59b-d37adf4e2c76.jpg?v=1560779921&width=720"
+  "whisked-gluten-free-bakery-vegan-chocolate-chip": "https://whiskedglutenfree.com/cdn/shop/products/ChocoChip-Large_552cd9da-810a-4728-a59b-d37adf4e2c76.jpg?v=1560779921&width=720",
+  "becked-goods-custom-sugar-cookies": "https://beckedgoods.com/cdn/shop/files/IMG_6043.jpg?v=1793910755&width=720",
+  "little-rose-cookie-co-congrats-printed-cookies": "https://140799572.cdn6.editmysite.com/uploads/1/4/0/7/140799572/JULTWFCCKISY5NYUUKV3JET6.png",
+  "the-three-monkeys-bakery-corporate-logo-cookies": "https://static.wixstatic.com/media/5fa7de_6296b8cf2f4e461a989fa25ae7cec7d7~mv2.jpg",
+  "the-three-monkeys-bakery-decorated-cookies": "https://static.wixstatic.com/media/5fa7de_b699357e071f4692b57cb3037002700c~mv2.jpg",
+  "simply-sweet-gourmet-cookies": "https://static.wixstatic.com/media/11840d_6b0144eb883645fdb7ec979df8b3c065~mv2.jpg",
+  "artsy-baker-custom-cookies": "https://static.wixstatic.com/media/56a974_2556212220df467b916dc19a3e7e24fc~mv2.jpg",
+  "cookie-krunch-choco-mocha": "https://static.wixstatic.com/media/df82b9_2a9229b74b4b4feebcf1b31337d1df40~mv2.png",
+  "cookie-krunch-chocolate-chip": "https://static.wixstatic.com/media/df82b9_72f305d512e649c2b54b9ff1e8de6671~mv2.png",
+  "cookie-krunch-raspberry-and-white-chocolate": "https://static.wixstatic.com/media/df82b9_a9bcea58317648768cffa86c1ade5e94~mv2.jpg",
+  "oliveiras-bakery-signature-stuffed-cookies": "https://oliveirasbakery.com/assets/red-velvet-cookie-BzZ7kIwS.jpg",
+  "oliveiras-bakery-classic-cookies": "https://oliveirasbakery.com/assets/chocolate-chip-cookie-CT4y-BEV.jpg",
+  "oliveiras-bakery-party-trays": "https://oliveirasbakery.com/api/public/media?p=products%2F100-cookies-1793096344828.webp",
+  "cupids-gourmet-bakery-chocolate-chunk": "https://d2j6dbq0eux0bg.cloudfront.net/images/18564120/products/151971277/1157330363.jpg",
+  "cupids-gourmet-bakery-vanilla-bean": "https://d2j6dbq0eux0bg.cloudfront.net/images/18564120/products/151971277/1157330363.jpg",
+  "cupids-gourmet-bakery-flourless-chocolate": "https://d2j6dbq0eux0bg.cloudfront.net/images/18564120/products/151971277/1157330363.jpg",
+  "the-sweetest-thing-custom-sprinkle-cookies": "https://static.wixstatic.com/media/925ef0_71efa3e353da4146a63dec0c09ffae8b~mv2.jpg",
+  "bisos-biscuits-chocolate-chip-cookies": "https://images.squarespace-cdn.com/content/v1/67cb4aa57a0f3d335d30e90f/e2620270-d7da-414c-a6e3-d8bd2e7f82a1/ChocolateChunkStack.jpg",
+  "bisos-biscuits-nutella-cookies": "https://images.squarespace-cdn.com/content/v1/67cb4aa57a0f3d335d30e90f/0406f1da-5c9a-49e1-bb9f-00f061a09202/NutellaCookiesStack.jpg",
+  "bisos-biscuits-twix-cookies": "https://images.squarespace-cdn.com/content/v1/67cb4aa57a0f3d335d30e90f/4cd2ec97-4045-4195-af31-e1df3e4d4f2a/StackOf6WithGoeyCaramel.jpg",
+  "nefelis-cookies-mixed-cookie-box": "https://nefeliscookies.ca/images/hero.webp",
+  "amys-sweets-four-inch-custom-cookie": "https://static.wixstatic.com/media/d7359e_56c71cc4e33a4e098d5ed39ed51ee192~mv2.jpg",
+  "our-little-bakery-decorated-sugar-cookies": "https://irp.cdn-website.com/f73dc5d1/dms3rep/multi/opt/image0+%2826%29-1920w.jpeg",
+  "libbys-gluten-free-gluten-free-cookies": "https://libbysglutenfree.ca/images/signature-cookie-box.webp",
+  "libbys-gluten-free-butter-cookies": "https://www.libbysglutenfree.ca/images/cookie-collection.png",
+  "whisked-gluten-free-bakery-double-chocolate-quinoa-cookies": "https://whiskedglutenfree.com/cdn/shop/products/whiskeddoublechoc.jpg?v=1560779514&width=720",
+  "beyond-biscuits-decorated-biscuits": "https://www.beyondbiscuits.ca/filesupload/2026/11/toronto-christmas-set-680x920.jpg",
+  "the-cookieteer-vanilla-sugar-cookies": "https://cookieteer.ca/_next/image?url=%2FHero.png&w=3840&q=75",
+  "more-than-a-cookie-mix-and-match": "https://static.wixstatic.com/media/5c0c14_9c2ff423f2cb47cf814daba708a52ff3~mv2.jpeg",
+  "more-than-a-cookie-mixed-dozen": "https://static.wixstatic.com/media/5c0c14_f7d4dde46e1f4ce78346a1de48020128~mv2.jpg",
+  "hype-food-co-chocolate-chip-cookies": "https://order.hypefoodco.ca/wp-content/uploads/2021/07/chocolate-chips-cookies-e1645579020343-500w.webp",
+  "hype-food-co-chocolate-chip-and-snickerdoodles": "https://order.hypefoodco.ca/wp-content/uploads/2021/07/assorted-cookies-wood-background-e1645578933788-500w.webp",
+  "andreas-cookies-chocolate-chunk": "https://www.andreascookies.com/cookies/chocolate-chunk.webp",
+  "andreas-cookies-sticky-toffee-pudding": "https://www.andreascookies.com/cookies/sticky-toffee-pudding.webp",
+  "andreas-cookies-gingerbread-latte": "https://www.andreascookies.com/api/cookie-images/8cb820b2bb2d.webp",
+  "andreas-cookies-sugar-cookie-cheesecake": "https://www.andreascookies.com/cookies/sugar-cookie-cheesecake.webp",
+  "andreas-cookies-cannoli": "https://www.andreascookies.com/api/cookie-images/3160724b0a93.webp",
+  "andreas-cookies-brown-butter-christmas-crack": "https://www.andreascookies.com/api/cookie-images/121c847e371e.webp",
+  "bomou-bakery-sourdough-chocolate-chip-cookie": "https://bomou.ca/cdn/shop/files/2J1A5613.jpg?v=1752867904&width=480",
+  "bomou-bakery-breakfast-cookie": "https://bomou.ca/cdn/shop/files/2J1A3885-2.jpg?v=1750780676&width=480",
+  "bomou-bakery-gluten-free-double-chocolate-chip-cookie": "https://bomou.ca/cdn/shop/files/2J1A3801.jpg?v=1750780632&width=480",
+  "bomou-bakery-gluten-free-almond-hazelnut-cookie": "https://bomou.ca/cdn/shop/files/2J1A3790.jpg?v=1743785783&width=480",
+  "the-rolling-pin-assorted-cookie-6-pack": "https://therollingpin.ca/cdn/shop/products/image_9cad4e05-7818-4550-a5db-c1149d1a3ffc_440x.jpg?v=1622064514",
+  "the-rolling-pin-chocolate-chip-cookie": "https://therollingpin.ca/cdn/shop/products/chocolate-chip_440x.jpg?v=1619243941",
+  "the-rolling-pin-smores-cookie": "https://therollingpin.ca/cdn/shop/products/the-campfire-cookie-aka-smores_440x.jpg?v=1612816238",
+  "the-rolling-pin-double-fudge-cookie": "https://therollingpin.ca/cdn/shop/products/DoubleChocolate_440x.jpg?v=1612885798",
+  "danish-pastry-house-danish-butter-cookie-chocolate-chip": "https://danishpastryhouse.ca/cdn/shop/files/DanishChunkAllButterChocoladeChip.jpg?crop=center&height=640&v=1781097857&width=640",
+  "danish-pastry-house-danish-butter-cookie-raspberry": "https://danishpastryhouse.ca/cdn/shop/files/DanishChunkAllButterRaspberry.jpg?crop=center&height=640&v=1781098001&width=640",
+  "danish-pastry-house-danish-butter-cookie-coconut-chocolate-dip": "https://danishpastryhouse.ca/cdn/shop/files/DanishChunkAllButterCoconutChocolateDip.jpg?crop=center&height=640&v=1781098089&width=640",
+  "danish-pastry-house-danish-butter-cookie-double-chocolate-chip": "https://danishpastryhouse.ca/cdn/shop/files/DanishChunkAllButterDoubleChocolateChip.jpg?crop=center&height=640&v=1781098184&width=640",
+  "danish-pastry-house-danish-butter-cookie-peppermint": "https://danishpastryhouse.ca/cdn/shop/files/DanishButterCookie_Peppermint.jpg?crop=center&height=640&v=1795141413&width=640"
+ },
+ "examples": [
+  "becked-goods-custom-sugar-cookies",
+  "the-three-monkeys-bakery-corporate-logo-cookies",
+  "the-three-monkeys-bakery-decorated-cookies",
+  "simply-sweet-gourmet-cookies",
+  "artsy-baker-custom-cookies",
+  "oliveiras-bakery-signature-stuffed-cookies",
+  "oliveiras-bakery-classic-cookies",
+  "cupids-gourmet-bakery-chocolate-chunk",
+  "cupids-gourmet-bakery-vanilla-bean",
+  "cupids-gourmet-bakery-flourless-chocolate",
+  "the-sweetest-thing-custom-sprinkle-cookies",
+  "nefelis-cookies-mixed-cookie-box",
+  "amys-sweets-four-inch-custom-cookie",
+  "our-little-bakery-decorated-sugar-cookies",
+  "libbys-gluten-free-gluten-free-cookies",
+  "libbys-gluten-free-butter-cookies",
+  "beyond-biscuits-decorated-biscuits",
+  "the-cookieteer-vanilla-sugar-cookies"
+ ],
+ "availability": {
+  "hype-food-co-chocolate-chip-cookies": "No longer available",
+  "hype-food-co-chocolate-chip-and-snickerdoodles": "No longer available",
+  "libbys-gluten-free-butter-cookies": "Sold out at last check"
  }
 }

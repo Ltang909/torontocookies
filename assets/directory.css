@@ -44,11 +44,15 @@ footer{border-top:1px solid var(--line);background:#f9f0e7;padding:45px 0}footer
 
 .photo-link{position:relative;display:block}
 .pic img{display:block;position:absolute;inset:0;width:100%;height:100%;object-fit:cover;background:#f5e6d6;transition:transform .25s ease}
-.pic:has(img):before,.pic img+.example{display:none}
+.pic:has(img):before,.pic:has(img) .example{display:none}
 .photo-link:hover img,article>a:hover .pic img{transform:scale(1.045)}
-.example,.visit{position:absolute;bottom:9px;background:#fffcf7ed;color:var(--ink);border-radius:20px}
-.example{left:9px;font-size:11px;padding:3px 9px}
+.example,.sample,.visit{position:absolute;bottom:9px;background:#fffcf7ed;color:var(--ink);border-radius:20px}
+.example,.sample{left:9px;font-size:11px;padding:3px 9px}
 .visit{right:9px;display:grid;place-items:center;width:27px;height:27px;font:600 17px Arial,sans-serif}
 .photo-link:hover .visit,.photo-link:focus-visible .visit{color:white;background:var(--pink)}
 dialog .pic:has(img){aspect-ratio:1.6}
 dialog .pic img{object-fit:contain;background:#faf2e9}
+
+.pic:not(:has(img)) .sample{display:none}
+.stock{display:block;color:var(--pink);font-size:13px;margin-top:9px}
+@media(max-width:480px){.sample{padding:3px 5px;left:5px;font-size:10px}.visit{right:5px}}

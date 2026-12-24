@@ -60,6 +60,9 @@ GTA cookie directory. Order directly from each bakery. Check prices, allergens a
 - https://torontocookies.ca/bakeries/vanilla-bite/
 - https://torontocookies.ca/bakeries/courage-cookies/
 - https://torontocookies.ca/bakeries/bloomers/
+- https://torontocookies.ca/bakeries/bomou-bakery/
+- https://torontocookies.ca/bakeries/the-rolling-pin/
+- https://torontocookies.ca/bakeries/danish-pastry-house/
 - https://torontocookies.ca/map/
 - https://torontocookies.ca/this-week/
 - https://torontocookies.ca/custom-cookies/
