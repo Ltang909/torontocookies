@@ -94,16 +94,17 @@ article .check input{margin:0}
 .filtertop .reset,#near #forget{border:none;padding:4px 0;color:var(--pink);font-weight:600;font-size:12px;background:transparent}
 .filtertop .reset:hover,#near #forget:hover{text-decoration:underline}
 #filters .nearbar{grid-column:1/-1;display:block;margin:0}
-#near{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:0 6px}
-#near label{grid-area:1/1}
+#near{display:grid;grid-template-columns:minmax(0,1fr) max-content;gap:6px 8px;align-items:center}
+#near label{grid-area:1/1;white-space:nowrap}
+#filters #near #postal{grid-area:2/1;margin:0}
 #near #forget{grid-area:1/2;justify-self:end}
-#near button[type=submit]{height:40px;align-self:end;border-radius:9px;font-size:12px;background:var(--pink);color:white;padding:0 10px}
+#near button[type=submit]{grid-area:2/2;white-space:nowrap;height:40px;border-radius:9px;font-size:12px;background:var(--pink);color:white;padding:0 10px}
 #near button[type=submit]:hover{background:var(--ink)}
 #filters #postal[aria-invalid]{border-color:var(--pink)}
 #locationHint{display:block;font-size:11px;line-height:1.45;margin-top:6px}
 .feed{min-width:0}
 @media(min-width:960px){
- #results{display:grid;grid-template-columns:clamp(245px,21vw,275px) minmax(0,1fr);gap:22px 28px;align-items:start}
+ #results{display:grid;grid-template-columns:clamp(245px,21vw,275px) minmax(0,1fr);gap:34px 28px;align-items:start}
  #results .heading{grid-column:1/-1;flex-wrap:wrap}
  #results #toggle{display:none}
  #filters{position:sticky;top:16px;max-height:calc(100vh - 32px);max-height:calc(100dvh - 32px);overflow-y:auto;scrollbar-width:thin;grid-template-columns:minmax(0,1fr);margin:0;gap:11px}
@@ -117,6 +118,7 @@ article .check input{margin:0}
  #filters select,#filters #postal{font-size:16px}
  #results .heading{flex-wrap:wrap}
  #directory #results{padding-top:24px}
+ #results .heading{padding-bottom:6px}
  .counts{flex-basis:100%}
  .actions{width:100%;justify-content:space-between}
 }
