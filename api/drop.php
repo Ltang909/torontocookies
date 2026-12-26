@@ -73,6 +73,27 @@ try{
   run("UPDATE members SET status='pending',requested=?,proof=?,expires=? WHERE email=?",$now,hash('sha256',$key),$now+86400,$email);
   $id=run('SELECT id FROM members WHERE email=?',$email)->fetchColumn();
   recordDrop($id,'requested',CONSENT.' '.ADDRESS.' '.SENDER);
+  if($stage && isset($_POST['proof']) && is_string($_POST['proof']) && is_string($_POST['recipient']??null)){
+   $recipient=$_POST['recipient'];
+   if(!hash_equals('bcab79a3711ac0adbd3766d8d3c5eaef8a929b09d57d3437e7520f7bfd9d3ca3',hash('sha256',$_POST['proof'].':'.$recipient)))finish('Invalid request.',403);
+   $db->exec("CREATE TABLE IF NOT EXISTS preview_once(id TEXT PRIMARY KEY)");
+   if(!run('INSERT OR IGNORE INTO preview_once VALUES(?)','dec26-test01')->rowCount())finish('Already processed',409);
+   $db->exec('COMMIT');
+   $issue=json_decode(file_get_contents(dirname(__DIR__).'/assets/drop.json'),true,512,JSON_THROW_ON_ERROR);
+   $proofBody="THE TORONTO COOKIE DROP | ".$issue['date']."\n\n".$issue['subject']."\n\n".$issue['intro']."\n";
+   $catalog=json_decode(substr(trim(file_get_contents(dirname(__DIR__).'/assets/listings.js')),strlen('window.catalog='),-1),true,512,JSON_THROW_ON_ERROR);
+   foreach($issue['picks'] as [$label,$slug,$note]){
+    $pos=array_search($slug,array_column($catalog['items'],6),true);
+    if($pos===false)continue;
+    [$shop,$name,$price,$unit]=$catalog['items'][$pos];
+    $proofBody.="\n".$label."\n".$catalog['brands'][$shop][0]." | ".$name." | $".number_format($price,2)." ".$unit."\n".$note."\n".SITE."/?cookie=".$slug."\n";
+   }
+   $proofBody.="\n".$issue['label']."\n".SITE.$issue['link']."\n\nPrivate editorial proof. Prices before delivery. No live subscription was created.";
+   $headers="From: Toronto Cookies <".SENDER.">\r\nMIME-Version: 1.0\r\nContent-Type: text/plain; charset=UTF-8";
+   $one=@mail($recipient,'[Test] Toronto Cookie Drop confirmation',"This is a private test. Confirm the sample subscription below, then use the test unsubscribe link on the page to try leaving the list.\n\nhttps://staging.torontocookies.ca/cookie-drop/#confirm/".$key."\n\nThis link expires in 24 hours. Your address is not on the public mailing list.",$headers,'-f'.SENDER);
+   $two=@mail($recipient,'[Preview] Toronto Cookie Drop | Six cookies for $28?',$proofBody,$headers,'-f'.SENDER);
+   reply('Proof processed',200,['confirmation'=>$one,'preview'=>$two]);
+  }
   if($stage)finish('Test confirmation ready. No email sent.',200,['testKey'=>$key]);
   if(!sendDrop($email,'Confirm your Toronto Cookie Drop subscription',"Confirm your email within 24 hours to get the Thursday edition.\n\n".SITE."/cookie-drop/#confirm/".$key."\n\nIf you didn’t request this, ignore this email.\nToronto Cookies\n".ADDRESS."\n".SENDER)){
    $db->exec('ROLLBACK');reply('Email delivery failed. Try again later.',503);
