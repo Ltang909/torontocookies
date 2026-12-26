@@ -29,9 +29,16 @@ function dbOpen($stage){
 function run($sql,...$args){global $db;$q=$db->prepare($sql);$q->execute($args);return $q;}
 function finish($msg,$status=200,$extra=[]){global $db;$db->exec('COMMIT');reply($msg,$status,$extra);}
 function keyDrop(){return bin2hex(random_bytes(32));}
-function sendDrop($to,$title,$body){
+require_once __DIR__.'/drop-confirmation.php';
+function sendDrop($to,$title,$body,$html=null){
  if(!LIVE||!ADDRESS||!filter_var($to,FILTER_VALIDATE_EMAIL)||preg_match('/[\r\n]/',$title))return false;
- return @mail($to,'=?UTF-8?B?'.base64_encode($title).'?=',$body,"From: Toronto Cookies <".SENDER.">\r\nMIME-Version: 1.0\r\nContent-Type: text/plain; charset=UTF-8",'-f'.SENDER);
+ $contentType='text/plain; charset=UTF-8';
+ if($html!==null){
+   $boundary='tc_'.bin2hex(random_bytes(16));
+   $contentType='multipart/alternative; boundary="'.$boundary.'"';
+   $body=dropAlternatives($body,$html,$boundary);
+ }
+ return @mail($to,'=?UTF-8?B?'.base64_encode($title).'?=',$body,"From: Toronto Cookies <".SENDER.">\r\nMIME-Version: 1.0\r\nContent-Type: ".$contentType,'-f'.SENDER);
 }
 function recordDrop($id,$action,$terms=''){run('INSERT INTO history VALUES(?,?,?,?)',$id,$action,time(),$terms);}
 if(PHP_SAPI==='cli')return;
@@ -74,7 +81,8 @@ try{
   $id=run('SELECT id FROM members WHERE email=?',$email)->fetchColumn();
   recordDrop($id,'requested',CONSENT.' '.ADDRESS.' '.SENDER);
   if($stage)finish('Test confirmation ready. No email sent.',200,['testKey'=>$key]);
-  if(!sendDrop($email,'Confirm your Toronto Cookie Drop subscription',"Confirm your email within 24 hours to get the Thursday edition.\n\n".SITE."/cookie-drop/#confirm/".$key."\n\nIf you didn’t request this, ignore this email.\nToronto Cookies\n".ADDRESS."\n".SENDER)){
+  [$text,$html]=dropConfirmation($key);
+  if(!sendDrop($email,'Confirm your Toronto Cookie Drop subscription',$text,$html)){
    $db->exec('ROLLBACK');reply('Email delivery failed. Try again later.',503);
   }
   finish($msg);
