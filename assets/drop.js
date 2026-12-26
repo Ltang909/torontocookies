@@ -35,7 +35,7 @@
    if(new URLSearchParams(location.search).get('demo')==='1'&&!d.test)return;
    box.hidden=false;button.hidden=true;form.hidden=false;
    $('#terms').textContent=d.terms;
-   $('#sender').textContent=d.test?'Test only. Use test@example.invalid. No email will be sent.':'Toronto Cookies · '+d.address+' · orders@torontocookies.ca';
+   $('#sender').textContent=d.test?'Test only. Use test@example.invalid. No email will be sent.':['Toronto Cookies',d.address,'orders@torontocookies.ca'].filter(Boolean).join(' · ');
    form.onsubmit=async e=>{
      e.preventDefault();
      const submit=form.querySelector('button');submit.disabled=true;msg.textContent='Checking…';

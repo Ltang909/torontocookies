@@ -5,7 +5,7 @@ umask(0077);
 const SENDER='orders@torontocookies.ca';
 const CONSENT='Yes, email me the Toronto Cookie Drop every Thursday with new cookies, popular picks and offers from Toronto Cookies. I can unsubscribe anytime.';
 const ADDRESS='';
-const LIVE=false;
+const LIVE=true;
 const SITE='https://torontocookies.ca';
 function reply($message,$code=200,$extra=[]){
  http_response_code($code);
@@ -29,9 +29,16 @@ function dbOpen($stage){
 function run($sql,...$args){global $db;$q=$db->prepare($sql);$q->execute($args);return $q;}
 function finish($msg,$status=200,$extra=[]){global $db;$db->exec('COMMIT');reply($msg,$status,$extra);}
 function keyDrop(){return bin2hex(random_bytes(32));}
-function sendDrop($to,$title,$body){
- if(!LIVE||!ADDRESS||!filter_var($to,FILTER_VALIDATE_EMAIL)||preg_match('/[\r\n]/',$title))return false;
- return @mail($to,'=?UTF-8?B?'.base64_encode($title).'?=',$body,"From: Toronto Cookies <".SENDER.">\r\nMIME-Version: 1.0\r\nContent-Type: text/plain; charset=UTF-8",'-f'.SENDER);
+require_once __DIR__.'/drop-confirmation.php';
+function sendDrop($to,$title,$body,$html=null){
+ if(!LIVE||!function_exists('mail')||!filter_var($to,FILTER_VALIDATE_EMAIL)||preg_match('/[\r\n]/',$title))return false;
+ $contentType='text/plain; charset=UTF-8';
+ if($html!==null){
+   $boundary='tc_'.bin2hex(random_bytes(16));
+   $contentType='multipart/alternative; boundary="'.$boundary.'"';
+   $body=dropAlternatives($body,$html,$boundary);
+ }
+ return @mail($to,'=?UTF-8?B?'.base64_encode($title).'?=',$body,"From: Toronto Cookies <".SENDER.">\r\nMIME-Version: 1.0\r\nContent-Type: ".$contentType,'-f'.SENDER);
 }
 function recordDrop($id,$action,$terms=''){run('INSERT INTO history VALUES(?,?,?,?)',$id,$action,time(),$terms);}
 if(PHP_SAPI==='cli')return;
@@ -47,11 +54,11 @@ $action=$_POST['action']??'';
 $now=time();
 try{
  $db=dbOpen($stage);
- if($action==='status')reply('Ready',200,['enabled'=>!$stage&&LIVE&&ADDRESS!=='','test'=>$stage,'terms'=>CONSENT,'address'=>ADDRESS]);
+ if($action==='status')reply('Ready',200,['enabled'=>!$stage&&LIVE,'test'=>$stage,'terms'=>CONSENT,'address'=>ADDRESS]);
  if(!in_array($action,['join','confirm','unsubscribe'],true))reply('Invalid action.',400);
  $db->exec('BEGIN IMMEDIATE');
  if($action==='join'){
-  if(!$stage&&(!LIVE||!ADDRESS))finish('Signups are not open yet.',503);
+  if(!$stage&&!LIVE)finish('Signups are not open yet.',503);
   $email=strtolower(trim((string)($_POST['email']??'')));
   if(!filter_var($email,FILTER_VALIDATE_EMAIL)||strlen($email)>254||($_POST['consent']??'')!=='yes')finish('Enter an email address and check the consent box.',422);
   if($stage&&!preg_match('/^test[a-z0-9]{0,20}@example\.invalid$/D',$email))finish('Test only. Use test@example.invalid.',422);
@@ -74,7 +81,8 @@ try{
   $id=run('SELECT id FROM members WHERE email=?',$email)->fetchColumn();
   recordDrop($id,'requested',CONSENT.' '.ADDRESS.' '.SENDER);
   if($stage)finish('Test confirmation ready. No email sent.',200,['testKey'=>$key]);
-  if(!sendDrop($email,'Confirm your Toronto Cookie Drop subscription',"Confirm your email within 24 hours to get the Thursday edition.\n\n".SITE."/cookie-drop/#confirm/".$key."\n\nIf you didn’t request this, ignore this email.\nToronto Cookies\n".ADDRESS."\n".SENDER)){
+  [$text,$html]=dropConfirmation($key);
+  if(!sendDrop($email,'Confirm your Toronto Cookie Drop subscription',$text,$html)){
    $db->exec('ROLLBACK');reply('Email delivery failed. Try again later.',503);
   }
   finish($msg);
@@ -102,7 +110,7 @@ try{
    recordDrop($id,$accepted?'alert_accepted':'alert_failed');
    if(!$accepted)error_log('Cookie Drop subscriber alert was not accepted.');
   }catch(Throwable $err){error_log('Cookie Drop subscriber alert failed.');}
-  reply('You’re on the list. See you Thursday!');
+  reply('You’re on the list. Your email is confirmed.');
  }
  $id=run('SELECT member FROM links WHERE proof=?',$hash)->fetchColumn();
  if(!$id)finish('This link is invalid or already used.',410);
