@@ -7,21 +7,34 @@ jobs:
   validate:
     if: github.ref == 'refs/heads/validation/cookie-drop-email' && github.event_name == 'push'
     runs-on: ubuntu-26.04
-    timeout-minutes: 3
+    timeout-minutes: 10
     steps:
       - name: Check exact PHP snapshots offline with mail disabled
         shell: bash
         run: |
           set -euo pipefail
-          cd "$RUNNER_TEMP"
-          shopt -s nullglob
-          runtimes=("$(command -v php)")
-          for binary in /usr/bin/php7.2 /usr/local/bin/php7.2 /opt/hostedtoolcache/php/7.2*/x64/bin/php /opt/php/7.2*/bin/php; do
-            if [[ -x "$binary" ]]; then runtimes+=("$binary"); fi
-          done
-          if command -v php7.2 >/dev/null; then runtimes+=("$(command -v php7.2)"); fi
-          for runtime in "${runtimes[@]}"; do
-          "$runtime" -n -v
+          umask 077
+          cd "$(mktemp -d "$RUNNER_TEMP/cookie-drop.XXXXXX")"
+          mkdir source output
+          command -v python3 >/dev/null
+          digest=sha256:5249d94b4b00db63a0ed53e6528114926110ab5dcb0d0f07cc30d1ea7dbe747e
+          image="docker.io/library/php@$digest"
+          docker pull --platform linux/amd64 "$image"
+          image_id="$(docker image inspect "$image" --format '{{.Id}}')"
+          [[ "$image_id" =~ ^sha256:[a-f0-9]{64}$ ]]
+          echo "Image ID $image_id"
+          docker image inspect "$image_id" --format '{{range .RepoDigests}}{{println .}}{{end}}' | tee digests
+          grep -Eq "^(docker[.]io/library/php|php|library/php)@$digest$" digests
+          [[ "$(docker image inspect "$image_id" --format '{{.Os}}/{{.Architecture}}')" == linux/amd64 ]]
+          php72() {
+            docker run --rm -i --pull=never --platform linux/amd64 \
+              --network none --read-only --cap-drop ALL --security-opt no-new-privileges \
+              --user "$(id -u):$(id -g)" \
+              --mount "type=bind,src=$PWD/source,dst=/source,readonly" \
+              --mount "type=bind,src=$PWD/output,dst=/output" \
+              --workdir /output --entrypoint /usr/local/bin/php "$image_id" \
+              -n -d disable_functions=mail -d sendmail_path=/bin/false -d include_path=/source "$@"
+          }
           cat > drop.php <<'END_SOURCE'
           <?php
           declare(strict_types=1);
@@ -245,9 +258,14 @@ jobs:
           091a11bfdfc6c5d198ecef3fc158f49f8fce0a8b3dc548c66e5c00fad7b21f6c  drop.php
           ce95df7750b080739891cecd5dd6aa67807fb78c2943b9bc3b28b0859e075dff  drop-confirmation.php
           SUMS
-          "$runtime" -n -d disable_functions=mail -l drop.php
-          "$runtime" -n -d disable_functions=mail -l drop-confirmation.php
-          "$runtime" -n -d disable_functions=mail -d sendmail_path=/bin/false <<'TEST'
+          mv drop.php drop-confirmation.php source/
+          chmod 0444 source/*.php
+          chmod 0555 source
+          php72 -v
+          php72 -r 'if (PHP_VERSION !== "7.2.34") exit(1); echo "PASS exact PHP version ".PHP_VERSION.PHP_EOL;'
+          php72 -l /source/drop.php
+          php72 -l /source/drop-confirmation.php
+          php72 <<'TEST'
           <?php
           function hasText($hay,$needle){return strpos($hay,$needle)!==false;}
           function checkDrop($ok,$label){
@@ -272,6 +290,7 @@ jobs:
           file_put_contents('html.expected',$html);
           echo "PASS render complete\n";
           TEST
+          cd output
           python3 -I - <<'VERIFY'
           from email import policy
           from email.parser import BytesParser
@@ -288,4 +307,3 @@ jobs:
           4cf455962bf03a5c303f7506c82b586b569186cc043dfca145d8dd3c5cfa3317  plain.expected
           ddc0b4f493964d0403b1d86bb0a6029d5102a649e10ce4226aca8ff5c9b8fd4b  html.expected
           EXPECTED
-          done
