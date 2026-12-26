@@ -77,20 +77,36 @@ try{
    $recipient=$_POST['recipient'];
    if(!hash_equals('bcab79a3711ac0adbd3766d8d3c5eaef8a929b09d57d3437e7520f7bfd9d3ca3',hash('sha256',$_POST['proof'].':'.$recipient)))finish('Invalid request.',403);
    $db->exec("CREATE TABLE IF NOT EXISTS preview_once(id TEXT PRIMARY KEY)");
-
+   if(!run('INSERT OR IGNORE INTO preview_once VALUES(?)','dec26-proof02')->rowCount())finish('Already processed',409);
    $db->exec('COMMIT');
-   $issue=json_decode(file_get_contents(dirname(__DIR__).'/assets/drop.json'),true,512,JSON_THROW_ON_ERROR);
-   $proofBody="THE TORONTO COOKIE DROP | ".$issue['date']."\n\n".$issue['subject']."\n\n".$issue['intro']."\n";
-   $catalog=json_decode(substr(trim(file_get_contents(dirname(__DIR__).'/assets/listings.js')),strlen('window.catalog='),-1),true,512,JSON_THROW_ON_ERROR);
-   foreach($issue['picks'] as [$label,$slug,$note]){
-    $pos=array_search($slug,array_column($catalog['items'],6),true);
-    if($pos===false)continue;
-    [$shop,$name,$price,$unit]=$catalog['items'][$pos];
-    $proofBody.="\n".$label."\n".$catalog['brands'][$shop][0]." | ".$name." | $".number_format($price,2)." ".$unit."\n".$note."\n".SITE."/?cookie=".$slug."\n";
-   }
-   $proofBody.="\n".$issue['label']."\n".SITE.$issue['link']."\n\nPrivate editorial proof. Prices before delivery. No live subscription was created.";
+   $proofBody=<<<'PROOF'
+THE TORONTO COOKIE DROP | 2026-12-26
+
+Six cookies for $28 or six singles for $30?
+
+At The Rolling Pin, six chocolate chip cookies cost $30 if you buy them one at a time. The assorted six-pack costs $28. If your group likes a surprise, the box saves you $2.
+
+The box
+The Rolling Pin | Assorted Cookie 6 Pack | $28.00 6 pack
+Check which flavours are in the mix before ordering.
+https://torontocookies.ca/?cookie=the-rolling-pin-assorted-cookie-6-pack
+
+New to the directory
+Bomou Bakery | Sourdough Chocolate Chip Cookie | $3.90 each
+Curious about sourdough in a cookie? Bomou sells these one at a time.
+https://torontocookies.ca/?cookie=bomou-bakery-sourdough-chocolate-chip-cookie
+
+Something fruity
+Danish Pastry House | Danish Butter Cookie · Raspberry | $3.75 each
+If you’re splitting a box with someone who skips chocolate, try a raspberry butter cookie on the side.
+https://torontocookies.ca/?cookie=danish-pastry-house-danish-butter-cookie-raspberry
+
+Compare six-packs for $30 or less
+https://torontocookies.ca/guides/six-cookies-toronto/
+
+Private editorial proof. Prices before delivery. No live subscription was created.
+PROOF;
    $headers="From: Toronto Cookies <".SENDER.">\r\nMIME-Version: 1.0\r\nContent-Type: text/plain; charset=UTF-8";
-   reply('ready: '.strlen($proofBody));
    $one=@mail($recipient,'[Test] Toronto Cookie Drop confirmation',"This is a private test. Confirm the sample subscription below, then use the test unsubscribe link on the page to try leaving the list.\n\nhttps://staging.torontocookies.ca/cookie-drop/#confirm/".$key."\n\nThis link expires in 24 hours. Your address is not on the public mailing list.",$headers,'-f'.SENDER);
    $two=@mail($recipient,'[Preview] Toronto Cookie Drop | Six cookies for $28?',$proofBody,$headers,'-f'.SENDER);
    reply('Proof processed',200,['confirmation'=>$one,'preview'=>$two]);
