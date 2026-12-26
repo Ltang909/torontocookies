@@ -73,6 +73,12 @@ def page(path,name,desc,mode='items',pick='',content='',after='',fallback=''):
         fallback='<ul>'+''.join('<li><a href="'+link(x[0])+'">'+e(x[1])+' · '+e(b[x[0]][0])+'</a></li>' for x in choices[:8])+'</ul>'
     url=BASE+'/'+(path+'/' if path else '')
     tracking=POSTHOG.replace('person_profiles:', 'autocapture:false,disable_session_recording:true,person_profiles:').replace('<script>',"<script>if(!location.hash.includes('/') && !location.search.includes('demo=1')){").replace('</script>','}</script>')
+    drop_link=''
+    if path in ('','new-cookies','this-week','popular-cookies') or path.startswith('guides/'):
+        drop_link='<a class="drop-link" href="/cookie-drop/"><span><strong>The Toronto Cookie Drop</strong>New finds and price checks from across the GTA.</span><b>Read the latest issue →</b></a>'
+    if path=='cookie-drop':
+        tracking=''
+        extra+='<script defer src="/assets/drop.js?v=1"></script>'
     values=locals().copy()
     values.update(title=e(title),page=path,desc=e(desc),hidden='hidden' if mode=='info' else '',pick=str(pick))
     pages[path]=re.sub(r'\{\{(\w+)\}\}',lambda m:values[m[1]],template)
@@ -113,6 +119,24 @@ def build():
     else:
         page('popular-cookies','Most clicked cookies in Toronto','We’ll publish the first list when at least five cookies have each drawn ten different visitors to a bakery in 30 days.','info',content='<div class="links"><a class="btn" href="/new-cookies/">See new listings →</a></div>')
         pages['popular-cookies']=pages['popular-cookies'].replace('</head>','<meta name="robots" content="noindex"></head>')
+    drop=json.loads(Path('assets/drop.json').read_text())
+    article='<article class="issue"><small>'+stamp(drop['date'])+'</small><h2>'+e(drop['subject'])+'</h2><p>'+e(drop['intro'])+'</p>'
+    for label,key,note in drop['picks']:
+        row=next((r for r in active if r[6]==key),None)
+        if not row:continue
+        i,name,price,unit=row[:4]
+        article+='<section><small>'+e(label)+'</small><h2><a href="/?cookie='+e(key)+'">'+e(name)+'</a></h2><b>'+e(b[i][0])+' · '+('$%.2f '%price+e(unit) if price else 'Check menu')+'</b><p>'+e(note)+'</p></section>'
+    article+='<a class="btn" href="'+e(drop['link'])+'">'+e(drop['label'])+' →</a><p>Prices before delivery. Confirm stock and pricing with the bakery.</p></article>'
+    signup='''<section class="dropbox" id="drop-box" hidden>
+<h2>Get the next Cookie Drop</h2><p>New flavours and local price checks in your inbox on Thursdays.</p>
+<button class="btn" type="button" hidden>Confirm</button>
+<form method="post" action="/api/drop.php" hidden>
+<input type="hidden" name="action" value="join"><input type="hidden" name="website">
+<label for="drop-address">Email address</label><input class="ph-no-capture" type="email" id="drop-address" name="email" autocomplete="email" maxlength="254" required>
+<label><input type="checkbox" name="consent" value="yes" required><span id="terms"></span></label>
+<small id="sender"></small><button class="btn" type="submit">Keep me posted</button>
+<small>We use your email to send the newsletter and keep a record of your choice. We don’t share your address with bakeries.</small></form><div role="status"></div></section>'''
+    page('cookie-drop','The Toronto Cookie Drop','A weekly look at new cookies, interesting flavours and what they cost around the GTA.','info',content=signup+article)
     paths=[]
     for path,content in pages.items():
         out=Path(path)/'index.html' if path!='404.html' else Path(path)
@@ -177,7 +201,9 @@ def check():
         for blk in re.findall(r'<script type="application/ld\+json">(.*?)</script>', s, re.S):
             try: json.loads(blk)
             except Exception as ex: errors.append(f"{rel}: bad JSON-LD {ex}")
-        if "posthog.init(" not in s: errors.append(f"{rel}: no PostHog snippet")
+        if rel=="cookie-drop/index.html":
+            if "posthog.init(" in s or 'id="drop-box"' not in s:errors.append('Cookie Drop privacy or form check failed')
+        elif "posthog.init(" not in s: errors.append(f"{rel}: no PostHog snippet")
         for href in re.findall(r'(?:href|src)="(/[^"#?]*)', s):
             target = os.path.join(ROOT, href.lstrip("/"))
             if href.endswith("/"): target = os.path.join(target, "index.html")

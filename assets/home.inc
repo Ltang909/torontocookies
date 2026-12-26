@@ -10,6 +10,7 @@
 <meta property="og:image" content="https://torontocookies.ca/assets/banner.webp">
 <link rel="icon" href="/assets/logo.png">
 <link rel="stylesheet" href="/assets/directory.css?v=10">
+<link rel="stylesheet" href="/assets/drop.css?v=1">
 {{extra}}
 {{tracking}}
 <script defer src="/assets/listings.js?v=7"></script>
@@ -60,6 +61,7 @@
 <p id="fine">Prices in CAD before delivery. Per-cookie prices use known pack sizes. Check ingredients and allergy precautions with the bakery. Distances use postal area or city centres from <a href="https://www.geonames.org/" rel="external">GeoNames</a> (<a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a>), not driving routes. Bakery examples show sample designs or assortments. Check availability with the bakery.</p>
 </div></div></div>
 {{reading}}
+{{drop_link}}
 {{after}}
 </div></div>
 <div class="panel" id="panel" hidden tabindex="-1"></div>
@@ -74,7 +76,7 @@
 </main>
 <dialog id="detail" aria-labelledby="dish"><button class="close" aria-label="Close" data-i="close"></button><div id="inside"><h2 id="dish">Cookie details</h2></div></dialog>
 <footer><div class="wrap"><div><a href="/"><img src="/assets/toronto-cookies.webp" alt="Toronto Cookies" width="145"></a><p>An independent guide to cookies across the GTA.</p></div>
-<div><b>Explore</b><a href="/bakeries/">Bakery directory</a><a href="/map/">Cookie map</a><a href="/this-week/">This week</a><a href="/saved/">Saved cookies</a></div>
+<div><b>Explore</b><a href="/cookie-drop/">The Cookie Drop</a><a href="/bakeries/">Bakery directory</a><a href="/map/">Cookie map</a><a href="/this-week/">This week</a><a href="/saved/">Saved cookies</a></div>
 <div><b>Plan an order</b><a href="/gift-boxes/">Gift boxes</a><a href="/custom-cookie-prices-toronto/">Custom prices</a><a href="/logo-cookies-toronto/">Logo cookies</a><a href="/bulk-cookie-orders-toronto/">Bulk orders</a></div>
 <div><b>Toronto Cookies</b><a href="/about/">About this guide</a><a href="/faq/">Common questions</a><a href="/for-bakers/">List or update a bakery</a><a href="mailto:orders@torontocookies.ca">Contact us</a></div></div></footer>
 </body></html>

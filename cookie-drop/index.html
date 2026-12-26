@@ -1,0 +1,90 @@
+<!doctype html>
+<html lang="en-CA">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>The Toronto Cookie Drop | Toronto Cookies</title>
+<meta name="description" content="A weekly look at new cookies, interesting flavours and what they cost around the GTA.">
+<link rel="canonical" href="https://torontocookies.ca/cookie-drop/">
+<meta property="og:title" content="The Toronto Cookie Drop | Toronto Cookies">
+<meta property="og:image" content="https://torontocookies.ca/assets/banner.webp">
+<link rel="icon" href="/assets/logo.png">
+<link rel="stylesheet" href="/assets/directory.css?v=10">
+<link rel="stylesheet" href="/assets/drop.css?v=1">
+<script defer src="/assets/drop.js?v=1"></script>
+
+<script defer src="/assets/listings.js?v=7"></script>
+<script defer src="/assets/browse.js?v=9"></script>
+<script defer src="/assets/market.js?v=2"></script>
+</head>
+<body data-page="cookie-drop" data-mode="info" data-pick="">
+<a class="skip" href="#main">Skip to content</a>
+<header><div class="wrap top">
+<a href="/"><img src="/assets/toronto-cookies.webp" width="160" height="53" alt="Toronto Cookies"></a>
+<nav id="nav"><a href="/">Explore</a><a href="/bakeries/">Bakeries</a><a href="/map/">Cookie map</a><a href="/this-week/">This week</a><a href="/custom-cookies/">Custom orders</a></nav>
+<div class="tools"><a href="/saved/" class="saved"><span data-i="heart"></span> Saved <span id="count"></span></a><button id="menu" aria-expanded="false" aria-controls="nav" aria-label="Menu" data-i="menu"></button></div>
+</div></header>
+<main id="main">
+<div id="home">
+<div class="wrap intro"><a href="/">Explore</a>  /  The Toronto Cookie Drop<h1>The Toronto Cookie Drop</h1><p>A weekly look at new cookies, interesting flavours and what they cost around the GTA.</p></div>
+<div class="wrap">
+<section class="dropbox" id="drop-box" hidden>
+<h2>Get the next Cookie Drop</h2><p>New flavours and local price checks in your inbox on Thursdays.</p>
+<button class="btn" type="button" hidden>Confirm</button>
+<form method="post" action="/api/drop.php" hidden>
+<input type="hidden" name="action" value="join"><input type="hidden" name="website">
+<label for="drop-address">Email address</label><input class="ph-no-capture" type="email" id="drop-address" name="email" autocomplete="email" maxlength="254" required>
+<label><input type="checkbox" name="consent" value="yes" required><span id="terms"></span></label>
+<small id="sender"></small><button class="btn" type="submit">Keep me posted</button>
+<small>We use your email to send the newsletter and keep a record of your choice. We don’t share your address with bakeries.</small></form><div role="status"></div></section><article class="issue"><small>Dec 26, 2026</small><h2>Six cookies for $28 or six singles for $30?</h2><p>At The Rolling Pin, six chocolate chip cookies cost $30 if you buy them one at a time. The assorted six-pack costs $28. If your group likes a surprise, the box saves you $2.</p><section><small>The box</small><h2><a href="/?cookie=the-rolling-pin-assorted-cookie-6-pack">Assorted Cookie 6 Pack</a></h2><b>The Rolling Pin · $28.00 6 pack</b><p>Check which flavours are in the mix before ordering.</p></section><section><small>New to the directory</small><h2><a href="/?cookie=bomou-bakery-sourdough-chocolate-chip-cookie">Sourdough Chocolate Chip Cookie</a></h2><b>Bomou Bakery · $3.90 each</b><p>Curious about sourdough in a cookie? Bomou sells these one at a time.</p></section><section><small>Something fruity</small><h2><a href="/?cookie=danish-pastry-house-danish-butter-cookie-raspberry">Danish Butter Cookie · Raspberry</a></h2><b>Danish Pastry House · $3.75 each</b><p>If you’re splitting a box with someone who skips chocolate, try a raspberry butter cookie on the side.</p></section><a class="btn" href="/guides/six-cookies-toronto/">Compare six-packs for $30 or less →</a><p>Prices before delivery. Confirm stock and pricing with the bakery.</p></article>
+<div id="directory" hidden>
+<form id="finder" role="search">
+<div class="textinput"><span data-i="search"></span><input id="q" type="search" aria-label="Cookie, flavour or bakery" placeholder="Search cookies, flavours or bakeries" maxlength="90"></div>
+<label class="region"><span data-i="pin"></span><select id="area" aria-label="Location"><option value="">All locations</option></select></label>
+<button class="go">Search</button>
+</form>
+<div id="source" hidden></div>
+<div id="results">
+<div class="heading"><h2 id="resultHeading">Explore cookies</h2><div class="counts"><span id="total" aria-live="polite"></span><span id="fresh">Updated Dec 24, 2026</span></div><div class="actions"><button id="toggle" aria-expanded="false" aria-controls="filters"><span data-i="tune"></span>Filters</button><label class="sort"><span data-i="sort"></span><select id="sort" aria-label="Sort results"><option value="">Featured</option><option value="az">Name A–Z</option><option value="low">Lowest price</option><option value="high">Highest price</option></select></label></div></div>
+<div id="filters" role="region" aria-label="Filters">
+<div class="filtertop"><strong><span data-i="tune"></span>Filters</strong><button class="reset">Reset all</button></div>
+<div class="nearbar">
+<form id="near"><label for="postal">Postal code</label><input id="postal" class="ph-no-capture" placeholder="e.g. L4G" maxlength="7" autocomplete="off" aria-describedby="locationHint"><button type="submit">Find closest</button><button type="button" id="forget" hidden>Clear</button></form>
+<span id="locationHint" role="status">Only the first 3 characters are used.</span>
+</div>
+<label>Distance<select id="radius" disabled><option value="">Any distance</option><option value="5">Within 5 km</option><option value="10">Within 10 km</option><option value="25">Within 25 km</option><option value="50">Within 50 km</option></select></label>
+<label>Price per cookie<select id="cost"><option value="">Any price</option><option value="4">$4 or less</option><option value="6">$6 or less</option><option value="8">$8 or less</option></select></label>
+<label>Sold as<select id="pack"><option value="">Any size</option><option>Single</option><option>Pack</option><option>Dozen</option><option>Custom</option></select></label>
+<label>Bakery service<select id="service"><option value="">Any service</option><option>Delivery</option><option>Pickup</option><option>Custom</option></select></label>
+<label>Dietary options<select id="diet"><option value="">Any</option><option>Vegan</option><option>Gluten-free</option></select></label>
+
+<label>Nutrition<select id="nutrition"><option value="">Any</option><option value="yes">Calories listed</option></select></label>
+<label>Availability<select id="stock"><option value="">All listings</option><option value="hide">Hide sold out</option></select></label>
+</div>
+<div class="feed">
+<div class="chips" id="chips"></div>
+<div id="summary"></div>
+<div id="grid"></div>
+<button id="more" hidden>Show more</button>
+<p id="fine">Prices in CAD before delivery. Per-cookie prices use known pack sizes. Check ingredients and allergy precautions with the bakery. Distances use postal area or city centres from <a href="https://www.geonames.org/" rel="external">GeoNames</a> (<a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a>), not driving routes. Bakery examples show sample designs or assortments. Check availability with the bakery.</p>
+</div></div></div>
+<div class="reading"><a href="/guides/six-cookies-toronto/">Six cookies for $30 or less</a><a href="/guides/chocolate-chip-toronto/">Chocolate chip prices</a><a href="/new-cookies/">New listings</a><a href="/popular-cookies/">Most clicked</a></div>
+
+
+</div></div>
+<div class="panel" id="panel" hidden tabindex="-1"></div>
+<form id="search" hidden>
+<label>Cookie style<select name="style"><option>Decorated</option><option>Printed logo</option><option>Classic</option><option>Other</option></select></label>
+<label>Needed by<input required type="date" name="date"></label>
+<label>How many?<input required type="number" name="quantity" min="1" max="100000" placeholder="48"></label>
+<label>City or town<input required name="city" maxlength="75" placeholder="Aurora" autocomplete="address-level2"></label>
+<button class="btn">Find a baker <span aria-hidden="true">→</span></button>
+</form>
+
+</main>
+<dialog id="detail" aria-labelledby="dish"><button class="close" aria-label="Close" data-i="close"></button><div id="inside"><h2 id="dish">Cookie details</h2></div></dialog>
+<footer><div class="wrap"><div><a href="/"><img src="/assets/toronto-cookies.webp" alt="Toronto Cookies" width="145"></a><p>An independent guide to cookies across the GTA.</p></div>
+<div><b>Explore</b><a href="/cookie-drop/">The Cookie Drop</a><a href="/bakeries/">Bakery directory</a><a href="/map/">Cookie map</a><a href="/this-week/">This week</a><a href="/saved/">Saved cookies</a></div>
+<div><b>Plan an order</b><a href="/gift-boxes/">Gift boxes</a><a href="/custom-cookie-prices-toronto/">Custom prices</a><a href="/logo-cookies-toronto/">Logo cookies</a><a href="/bulk-cookie-orders-toronto/">Bulk orders</a></div>
+<div><b>Toronto Cookies</b><a href="/about/">About this guide</a><a href="/faq/">Common questions</a><a href="/for-bakers/">List or update a bakery</a><a href="mailto:orders@torontocookies.ca">Contact us</a></div></div></footer>
+</body></html>

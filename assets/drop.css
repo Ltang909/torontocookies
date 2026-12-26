@@ -1,0 +1,18 @@
+.drop-link{display:flex;align-items:center;justify-content:space-between;gap:18px;background:#fce6e4;border-radius:18px;padding:20px 24px;margin:25px 0;font-size:15px}
+.drop-link strong{display:block;font-size:21px;letter-spacing:-.6px}
+.drop-link b,.issue a,.dropbox a{color:var(--pink);text-decoration:underline}
+.issue,.dropbox{max-width:780px;margin:0 auto 42px}
+.issue>p,.dropbox p{line-height:1.65;margin:10px 0 16px}
+.issue section{padding:22px 0;border-top:1px solid var(--line)}
+.issue h2,.dropbox h2{font-size:clamp(22px,3vw,32px);line-height:1.2;letter-spacing:-.04em;margin:7px 0}
+.issue small{color:var(--pink);font-weight:600}
+.issue .btn{color:white;text-decoration:none;margin:12px 0}
+.dropbox{padding:25px;border-radius:22px;background:#ffeded}
+.dropbox form{display:grid;gap:12px}
+.dropbox input[type=email]{background:white;border:1px solid #dfccbf;border-radius:10px;padding:13px;width:100%;font-size:16px}
+.dropbox label{font-size:14px;display:flex;gap:9px;align-items:flex-start;line-height:1.45}
+.dropbox input[type=checkbox]{width:20px;height:20px;flex:none;accent-color:var(--pink)}
+.dropbox button{justify-self:start}
+.dropbox [role=status]:not(:empty){margin-top:14px;font-weight:600}
+body[data-page="cookie-drop"] .intro{max-width:780px}
+@media(max-width:640px){.drop-link{align-items:start;flex-direction:column;gap:8px}.dropbox{padding:18px}}
