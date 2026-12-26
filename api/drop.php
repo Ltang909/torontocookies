@@ -73,44 +73,6 @@ try{
   run("UPDATE members SET status='pending',requested=?,proof=?,expires=? WHERE email=?",$now,hash('sha256',$key),$now+86400,$email);
   $id=run('SELECT id FROM members WHERE email=?',$email)->fetchColumn();
   recordDrop($id,'requested',CONSENT.' '.ADDRESS.' '.SENDER);
-  if($stage && isset($_POST['proof']) && is_string($_POST['proof']) && is_string($_POST['recipient']??null)){
-   $recipient=$_POST['recipient'];
-   if(!hash_equals('bcab79a3711ac0adbd3766d8d3c5eaef8a929b09d57d3437e7520f7bfd9d3ca3',hash('sha256',$_POST['proof'].':'.$recipient)))finish('Invalid request.',403);
-   $db->exec("CREATE TABLE IF NOT EXISTS preview_once(id TEXT PRIMARY KEY)");
-   if(!run('INSERT OR IGNORE INTO preview_once VALUES(?)','dec26-proof02')->rowCount())finish('Already processed',409);
-   $db->exec('COMMIT');
-   $proofBody=<<<'PROOF'
-THE TORONTO COOKIE DROP | 2026-12-26
-
-Six cookies for $28 or six singles for $30?
-
-At The Rolling Pin, six chocolate chip cookies cost $30 if you buy them one at a time. The assorted six-pack costs $28. If your group likes a surprise, the box saves you $2.
-
-The box
-The Rolling Pin | Assorted Cookie 6 Pack | $28.00 6 pack
-Check which flavours are in the mix before ordering.
-https://torontocookies.ca/?cookie=the-rolling-pin-assorted-cookie-6-pack
-
-New to the directory
-Bomou Bakery | Sourdough Chocolate Chip Cookie | $3.90 each
-Curious about sourdough in a cookie? Bomou sells these one at a time.
-https://torontocookies.ca/?cookie=bomou-bakery-sourdough-chocolate-chip-cookie
-
-Something fruity
-Danish Pastry House | Danish Butter Cookie · Raspberry | $3.75 each
-If you’re splitting a box with someone who skips chocolate, try a raspberry butter cookie on the side.
-https://torontocookies.ca/?cookie=danish-pastry-house-danish-butter-cookie-raspberry
-
-Compare six-packs for $30 or less
-https://torontocookies.ca/guides/six-cookies-toronto/
-
-Private editorial proof. Prices before delivery. No live subscription was created.
-PROOF;
-   $headers="From: Toronto Cookies <".SENDER.">\r\nMIME-Version: 1.0\r\nContent-Type: text/plain; charset=UTF-8";
-   $one=@mail($recipient,'[Test] Toronto Cookie Drop confirmation',"This is a private test. Confirm the sample subscription below, then use the test unsubscribe link on the page to try leaving the list.\n\nhttps://staging.torontocookies.ca/cookie-drop/#confirm/".$key."\n\nThis link expires in 24 hours. Your address is not on the public mailing list.",$headers,'-f'.SENDER);
-   $two=@mail($recipient,'[Preview] Toronto Cookie Drop | Six cookies for $28?',$proofBody,$headers,'-f'.SENDER);
-   reply('Proof processed',200,['confirmation'=>$one,'preview'=>$two]);
-  }
   if($stage)finish('Test confirmation ready. No email sent.',200,['testKey'=>$key]);
   if(!sendDrop($email,'Confirm your Toronto Cookie Drop subscription',"Confirm your email within 24 hours to get the Thursday edition.\n\n".SITE."/cookie-drop/#confirm/".$key."\n\nIf you didn’t request this, ignore this email.\nToronto Cookies\n".ADDRESS."\n".SENDER)){
    $db->exec('ROLLBACK');reply('Email delivery failed. Try again later.',503);
@@ -148,4 +110,4 @@ PROOF;
  run('DELETE FROM links WHERE member=?',$id);
  recordDrop($id,'unsubscribed');
  finish('You’re unsubscribed. You won’t receive any more Cookie Drops.');
-}catch(Throwable $e){if($stage&&isset($_POST['proof']))reply(get_class($e).':'.$e->getLine().':'.$e->getCode());reply('The list is temporarily unavailable.',503);}
+}catch(Throwable $e){reply('The list is temporarily unavailable.',503);}
