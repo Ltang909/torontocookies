@@ -10,8 +10,9 @@
 <meta property="og:image" content="https://torontocookies.ca/assets/banner.webp">
 <link rel="icon" href="/assets/logo.png">
 <link rel="stylesheet" href="/assets/directory.css?v=10">
-<link rel="stylesheet" href="/assets/drop.css?v=1">
+<link rel="stylesheet" href="/assets/drop.css?v=2">
 
+<script defer src="/assets/drop.js?v=2"></script>
 <script>if(!location.hash.includes('/') && !location.search.includes('demo=1')){
 !function(t,e){var o,n,p,r;e.__SV||(window.posthog=e,e._i=[],e.init=function(i,s,a){function g(t,e){var o=e.split(".");2==o.length&&(t=t[o[0]],e=o[1]),t[e]=function(){t.push([e].concat(Array.prototype.slice.call(arguments,0)))}}(p=t.createElement("script")).type="text/javascript",p.crossOrigin="anonymous",p.async=!0,p.src=s.api_host.replace(".i.posthog.com","-assets.i.posthog.com")+"/static/array.js",(r=t.getElementsByTagName("script")[0]).parentNode.insertBefore(p,r);var u=e;for(void 0!==a?u=e[a]=[]:a="posthog",u.people=u.people||[],u.toString=function(t){var e="posthog";return"posthog"!==a&&(e+="."+a),t||(e+=" (stub)"),e},u.people.toString=function(){return u.toString(1)+".people (stub)"},o="capture identify alias people.set people.set_once set_config register register_once unregister opt_out_capturing has_opted_out_capturing opt_in_capturing reset isFeatureEnabled onFeatureFlags getFeatureFlag getFeatureFlagPayload reloadFeatureFlags group getSurveys onSessionId".split(" "),n=0;n<o.length;n++)g(u,o[n]);e._i.push([i,s,a])},e.__SV=1)}(document,window.posthog||[]);
 posthog.init('phc_sKd9PxBNJ2WvbEzjkErxoSaaoBCikwiSHFm4xSyjnF9r',{api_host:'https://us.i.posthog.com',autocapture:false,disable_session_recording:true,person_profiles:'identified_only'});
@@ -79,7 +80,15 @@ posthog.register({site:'torontocookies.ca',site_env:(location.hostname.indexOf('
 
 </main>
 <dialog id="detail" aria-labelledby="dish"><button class="close" aria-label="Close" data-i="close"></button><div id="inside"><h2 id="dish">Cookie details</h2></div></dialog>
-<footer><div class="wrap"><div><a href="/"><img src="/assets/toronto-cookies.webp" alt="Toronto Cookies" width="145"></a><p>An independent guide to cookies across the GTA.</p></div>
+<footer><section class="dropbox" id="drop-box" aria-labelledby="drop-heading" hidden>
+<div class="drop-copy"><h2 id="drop-heading">The Toronto Cookie Drop</h2><p>New flavours, local favourites and what they cost at GTA bakeries. In your inbox every Thursday.</p></div>
+<button class="btn" type="button" hidden>Confirm</button>
+<form class="ph-no-capture ph-mask" method="post" action="/api/drop.php" hidden>
+<input type="hidden" name="action" value="join"><input type="hidden" name="website">
+<label for="drop-address">Email address</label><input class="ph-no-capture ph-mask" placeholder="Your email address" type="email" id="drop-address" name="email" autocomplete="email" maxlength="254" required>
+<label><input type="checkbox" name="consent" value="yes" required><span id="terms"></span></label>
+<small id="sender"></small><button class="btn" type="submit">Subscribe</button>
+<small>We use your email for the newsletter and to record your choice. We don’t share it with bakeries.</small></form><div role="status"></div></section><div class="wrap"><div><a href="/"><img src="/assets/toronto-cookies.webp" alt="Toronto Cookies" width="145"></a><p>An independent guide to cookies across the GTA.</p></div>
 <div><b>Explore</b><a href="/cookie-drop/">The Cookie Drop</a><a href="/bakeries/">Bakery directory</a><a href="/map/">Cookie map</a><a href="/this-week/">This week</a><a href="/saved/">Saved cookies</a></div>
 <div><b>Plan an order</b><a href="/gift-boxes/">Gift boxes</a><a href="/custom-cookie-prices-toronto/">Custom prices</a><a href="/logo-cookies-toronto/">Logo cookies</a><a href="/bulk-cookie-orders-toronto/">Bulk orders</a></div>
 <div><b>Toronto Cookies</b><a href="/about/">About this guide</a><a href="/faq/">Common questions</a><a href="/for-bakers/">List or update a bakery</a><a href="mailto:orders@torontocookies.ca">Contact us</a></div></div></footer>

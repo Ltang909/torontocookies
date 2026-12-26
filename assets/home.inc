@@ -10,8 +10,9 @@
 <meta property="og:image" content="https://torontocookies.ca/assets/banner.webp">
 <link rel="icon" href="/assets/logo.png">
 <link rel="stylesheet" href="/assets/directory.css?v=10">
-<link rel="stylesheet" href="/assets/drop.css?v=1">
+<link rel="stylesheet" href="/assets/drop.css?v=2">
 {{extra}}
+<script defer src="/assets/drop.js?v=2"></script>
 {{tracking}}
 <script defer src="/assets/listings.js?v=7"></script>
 <script defer src="/assets/browse.js?v=9"></script>
@@ -75,7 +76,7 @@
 
 </main>
 <dialog id="detail" aria-labelledby="dish"><button class="close" aria-label="Close" data-i="close"></button><div id="inside"><h2 id="dish">Cookie details</h2></div></dialog>
-<footer><div class="wrap"><div><a href="/"><img src="/assets/toronto-cookies.webp" alt="Toronto Cookies" width="145"></a><p>An independent guide to cookies across the GTA.</p></div>
+<footer>{{newsletter}}<div class="wrap"><div><a href="/"><img src="/assets/toronto-cookies.webp" alt="Toronto Cookies" width="145"></a><p>An independent guide to cookies across the GTA.</p></div>
 <div><b>Explore</b><a href="/cookie-drop/">The Cookie Drop</a><a href="/bakeries/">Bakery directory</a><a href="/map/">Cookie map</a><a href="/this-week/">This week</a><a href="/saved/">Saved cookies</a></div>
 <div><b>Plan an order</b><a href="/gift-boxes/">Gift boxes</a><a href="/custom-cookie-prices-toronto/">Custom prices</a><a href="/logo-cookies-toronto/">Logo cookies</a><a href="/bulk-cookie-orders-toronto/">Bulk orders</a></div>
 <div><b>Toronto Cookies</b><a href="/about/">About this guide</a><a href="/faq/">Common questions</a><a href="/for-bakers/">List or update a bakery</a><a href="mailto:orders@torontocookies.ca">Contact us</a></div></div></footer>

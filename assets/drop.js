@@ -2,7 +2,8 @@
  const box=document.querySelector('#drop-box');
  if(!box)return;
  const $=s=>box.querySelector(s),form=$('form'),msg=$('[role=status]'),title=$('h2'),intro=$('p'),button=$('button');
- const token=location.hash.match(/^#(confirm|unsubscribe)\/([0-9a-f]{64})$/);
+ const footer=box.closest('footer');
+ const token=!footer && location.hash.match(/^#(confirm|unsubscribe)\/([0-9a-f]{64})$/);
  const api=async fields=>{
    const res=await fetch('/api/drop.php',{method:'POST',body:new URLSearchParams(fields),referrerPolicy:'no-referrer'});
    const data=await res.json();
@@ -30,6 +31,7 @@
    msg.replaceChildren(a);
  }
  if(token){manage(token[1],token[2]);return}
+ function init(){
  api({action:'status'}).then(d=>{
    if(!d.enabled&&!d.test)return;
    if(new URLSearchParams(location.search).get('demo')==='1'&&!d.test)return;
@@ -44,5 +46,15 @@
        if(result.testKey)testLink('confirm',result.testKey);
      }catch(err){msg.textContent=err.message}finally{submit.disabled=false}
    }
- }).catch(()=>{});
+ }).catch(()=>{
+   if(!footer)return;
+   box.hidden=false;form.hidden=true;button.hidden=true;
+   msg.textContent='Signup is temporarily unavailable. Please try again later.';
+ });
+ }
+ if(!footer || !('IntersectionObserver' in window)){init();return}
+ const observer=new IntersectionObserver(entries=>{
+   if(entries.some(entry=>entry.isIntersecting)){observer.disconnect();init()}
+ },{rootMargin:'800px 0px'});
+ observer.observe(footer);
 })();

@@ -59,6 +59,16 @@ def guide(path,title,description,rows,tip):
         i,name,price,unit,_,_,key,tags=r
         details+='<div><a href="/?cookie='+key+'">'+e(name)+'</a><span>'+e(b[i][0])+' · '+e(b[i][1].replace('|',' / '))+'</span><strong>'+('$%.2f'%price if price else 'Ask bakery')+' '+e(unit)+'</strong><small>Checked '+stamp(checked(r))+'</small></div>'
     page(path,title,description,'info',content=details+'</section><p>Prices in CAD before delivery. Confirm stock and pickup with the bakery.</p><div class="links"><a class="btn" href="/">Compare near me →</a></div>')
+SIGNUP='''<section class="dropbox" id="drop-box" aria-labelledby="drop-heading" hidden>
+<div class="drop-copy"><h2 id="drop-heading">The Toronto Cookie Drop</h2><p>New flavours, local favourites and what they cost at GTA bakeries. In your inbox every Thursday.</p></div>
+<button class="btn" type="button" hidden>Confirm</button>
+<form class="ph-no-capture ph-mask" method="post" action="/api/drop.php" hidden>
+<input type="hidden" name="action" value="join"><input type="hidden" name="website">
+<label for="drop-address">Email address</label><input class="ph-no-capture ph-mask" placeholder="Your email address" type="email" id="drop-address" name="email" autocomplete="email" maxlength="254" required>
+<label><input type="checkbox" name="consent" value="yes" required><span id="terms"></span></label>
+<small id="sender"></small><button class="btn" type="submit">Subscribe</button>
+<small>We use your email for the newsletter and to record your choice. We don’t share it with bakeries.</small></form><div role="status"></div></section>'''
+
 def page(path,name,desc,mode='items',pick='',content='',after='',fallback=''):
     updated=stamp(max(checked(r) for r in items if mode!='brand' or r[0]==pick))
     reading='<div class="reading"><a href="/guides/six-cookies-toronto/">Six cookies for $30 or less</a><a href="/guides/chocolate-chip-toronto/">Chocolate chip prices</a><a href="/new-cookies/">New listings</a><a href="/popular-cookies/">Most clicked</a></div>'
@@ -78,7 +88,7 @@ def page(path,name,desc,mode='items',pick='',content='',after='',fallback=''):
         drop_link='<a class="drop-link" href="/cookie-drop/"><span><strong>The Toronto Cookie Drop</strong>New finds and price checks from across the GTA.</span><b>Read the latest issue →</b></a>'
     if path=='cookie-drop':
         tracking=''
-        extra+='<script defer src="/assets/drop.js?v=1"></script>'
+    newsletter='' if path=='cookie-drop' else SIGNUP
     values=locals().copy()
     values.update(title=e(title),page=path,desc=e(desc),hidden='hidden' if mode=='info' else '',pick=str(pick))
     pages[path]=re.sub(r'\{\{(\w+)\}\}',lambda m:values[m[1]],template)
@@ -127,16 +137,7 @@ def build():
         i,name,price,unit=row[:4]
         article+='<section><small>'+e(label)+'</small><h2><a href="/?cookie='+e(key)+'">'+e(name)+'</a></h2><b>'+e(b[i][0])+' · '+('$%.2f '%price+e(unit) if price else 'Check menu')+'</b><p>'+e(note)+'</p></section>'
     article+='<a class="btn" href="'+e(drop['link'])+'">'+e(drop['label'])+' →</a><p>Prices before delivery. Confirm stock and pricing with the bakery.</p></article>'
-    signup='''<section class="dropbox" id="drop-box" hidden>
-<h2>Get the next Cookie Drop</h2><p>New flavours and local price checks in your inbox on Thursdays.</p>
-<button class="btn" type="button" hidden>Confirm</button>
-<form method="post" action="/api/drop.php" hidden>
-<input type="hidden" name="action" value="join"><input type="hidden" name="website">
-<label for="drop-address">Email address</label><input class="ph-no-capture" type="email" id="drop-address" name="email" autocomplete="email" maxlength="254" required>
-<label><input type="checkbox" name="consent" value="yes" required><span id="terms"></span></label>
-<small id="sender"></small><button class="btn" type="submit">Keep me posted</button>
-<small>We use your email to send the newsletter and keep a record of your choice. We don’t share your address with bakeries.</small></form><div role="status"></div></section>'''
-    page('cookie-drop','The Toronto Cookie Drop','A weekly look at new cookies, interesting flavours and what they cost around the GTA.','info',content=signup+article)
+    page('cookie-drop','The Toronto Cookie Drop','A weekly look at new cookies, interesting flavours and what they cost around the GTA.','info',content=SIGNUP.replace('>The Toronto Cookie Drop</h2>', '>Get the next Cookie Drop</h2>')+article)
     paths=[]
     for path,content in pages.items():
         out=Path(path)/'index.html' if path!='404.html' else Path(path)
@@ -201,6 +202,8 @@ def check():
         for blk in re.findall(r'<script type="application/ld\+json">(.*?)</script>', s, re.S):
             try: json.loads(blk)
             except Exception as ex: errors.append(f"{rel}: bad JSON-LD {ex}")
+        if s.count('id="drop-box"')!=1 or s.count('src="/assets/drop.js?')!=1:errors.append(f"{rel}: expected one Cookie Drop form and script")
+        if rel!="cookie-drop/index.html" and 'id="drop-box"' not in s.partition('<footer>')[2]:errors.append(f"{rel}: missing footer signup")
         if rel=="cookie-drop/index.html":
             if "posthog.init(" in s or 'id="drop-box"' not in s:errors.append('Cookie Drop privacy or form check failed')
         elif "posthog.init(" not in s: errors.append(f"{rel}: no PostHog snippet")

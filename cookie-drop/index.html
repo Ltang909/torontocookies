@@ -10,8 +10,9 @@
 <meta property="og:image" content="https://torontocookies.ca/assets/banner.webp">
 <link rel="icon" href="/assets/logo.png">
 <link rel="stylesheet" href="/assets/directory.css?v=10">
-<link rel="stylesheet" href="/assets/drop.css?v=1">
-<script defer src="/assets/drop.js?v=1"></script>
+<link rel="stylesheet" href="/assets/drop.css?v=2">
+
+<script defer src="/assets/drop.js?v=2"></script>
 
 <script defer src="/assets/listings.js?v=7"></script>
 <script defer src="/assets/browse.js?v=9"></script>
@@ -28,15 +29,15 @@
 <div id="home">
 <div class="wrap intro"><a href="/">Explore</a>  /  The Toronto Cookie Drop<h1>The Toronto Cookie Drop</h1><p>A weekly look at new cookies, interesting flavours and what they cost around the GTA.</p></div>
 <div class="wrap">
-<section class="dropbox" id="drop-box" hidden>
-<h2>Get the next Cookie Drop</h2><p>New flavours and local price checks in your inbox on Thursdays.</p>
+<section class="dropbox" id="drop-box" aria-labelledby="drop-heading" hidden>
+<div class="drop-copy"><h2 id="drop-heading">Get the next Cookie Drop</h2><p>New flavours, local favourites and what they cost at GTA bakeries. In your inbox every Thursday.</p></div>
 <button class="btn" type="button" hidden>Confirm</button>
-<form method="post" action="/api/drop.php" hidden>
+<form class="ph-no-capture ph-mask" method="post" action="/api/drop.php" hidden>
 <input type="hidden" name="action" value="join"><input type="hidden" name="website">
-<label for="drop-address">Email address</label><input class="ph-no-capture" type="email" id="drop-address" name="email" autocomplete="email" maxlength="254" required>
+<label for="drop-address">Email address</label><input class="ph-no-capture ph-mask" placeholder="Your email address" type="email" id="drop-address" name="email" autocomplete="email" maxlength="254" required>
 <label><input type="checkbox" name="consent" value="yes" required><span id="terms"></span></label>
-<small id="sender"></small><button class="btn" type="submit">Keep me posted</button>
-<small>We use your email to send the newsletter and keep a record of your choice. We don’t share your address with bakeries.</small></form><div role="status"></div></section><article class="issue"><small>Dec 26, 2026</small><h2>Six cookies for $28 or six singles for $30?</h2><p>At The Rolling Pin, six chocolate chip cookies cost $30 if you buy them one at a time. The assorted six-pack costs $28. If your group likes a surprise, the box saves you $2.</p><section><small>The box</small><h2><a href="/?cookie=the-rolling-pin-assorted-cookie-6-pack">Assorted Cookie 6 Pack</a></h2><b>The Rolling Pin · $28.00 6 pack</b><p>Check which flavours are in the mix before ordering.</p></section><section><small>New to the directory</small><h2><a href="/?cookie=bomou-bakery-sourdough-chocolate-chip-cookie">Sourdough Chocolate Chip Cookie</a></h2><b>Bomou Bakery · $3.90 each</b><p>Curious about sourdough in a cookie? Bomou sells these one at a time.</p></section><section><small>Something fruity</small><h2><a href="/?cookie=danish-pastry-house-danish-butter-cookie-raspberry">Danish Butter Cookie · Raspberry</a></h2><b>Danish Pastry House · $3.75 each</b><p>If you’re splitting a box with someone who skips chocolate, try a raspberry butter cookie on the side.</p></section><a class="btn" href="/guides/six-cookies-toronto/">Compare six-packs for $30 or less →</a><p>Prices before delivery. Confirm stock and pricing with the bakery.</p></article>
+<small id="sender"></small><button class="btn" type="submit">Subscribe</button>
+<small>We use your email for the newsletter and to record your choice. We don’t share it with bakeries.</small></form><div role="status"></div></section><article class="issue"><small>Dec 26, 2026</small><h2>Six cookies for $28 or six singles for $30?</h2><p>At The Rolling Pin, six chocolate chip cookies cost $30 if you buy them one at a time. The assorted six-pack costs $28. If your group likes a surprise, the box saves you $2.</p><section><small>The box</small><h2><a href="/?cookie=the-rolling-pin-assorted-cookie-6-pack">Assorted Cookie 6 Pack</a></h2><b>The Rolling Pin · $28.00 6 pack</b><p>Check which flavours are in the mix before ordering.</p></section><section><small>New to the directory</small><h2><a href="/?cookie=bomou-bakery-sourdough-chocolate-chip-cookie">Sourdough Chocolate Chip Cookie</a></h2><b>Bomou Bakery · $3.90 each</b><p>Curious about sourdough in a cookie? Bomou sells these one at a time.</p></section><section><small>Something fruity</small><h2><a href="/?cookie=danish-pastry-house-danish-butter-cookie-raspberry">Danish Butter Cookie · Raspberry</a></h2><b>Danish Pastry House · $3.75 each</b><p>If you’re splitting a box with someone who skips chocolate, try a raspberry butter cookie on the side.</p></section><a class="btn" href="/guides/six-cookies-toronto/">Compare six-packs for $30 or less →</a><p>Prices before delivery. Confirm stock and pricing with the bakery.</p></article>
 <div id="directory" hidden>
 <form id="finder" role="search">
 <div class="textinput"><span data-i="search"></span><input id="q" type="search" aria-label="Cookie, flavour or bakery" placeholder="Search cookies, flavours or bakeries" maxlength="90"></div>

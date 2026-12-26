@@ -16,3 +16,34 @@
 .dropbox [role=status]:not(:empty){margin-top:14px;font-weight:600}
 body[data-page="cookie-drop"] .intro{max-width:780px}
 @media(max-width:640px){.drop-link{align-items:start;flex-direction:column;gap:8px}.dropbox{padding:18px}}
+
+/* Shared newsletter above the footer navigation. */
+footer .dropbox{
+  width:min(91%,1280px);max-width:none;margin:0 auto 40px;
+  background:#ffe2ea;border-radius:24px;padding:clamp(24px,3.5vw,50px);
+  display:grid;grid-template-columns:minmax(0, .85fr) minmax(0, 1.15fr);
+  align-items:center;column-gap:clamp(28px,5vw,80px)
+}
+footer .drop-copy h2{font-size:clamp(29px,2.85vw,42px);margin:0;line-height:1.12}
+footer .drop-copy p{max-width:420px;margin:12px 0 0;color:var(--ink);font-size:16px}
+footer .dropbox form{grid-template-columns:minmax(0,1fr) auto;gap:11px;align-items:stretch}
+footer .dropbox label[for]{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
+footer .dropbox input[type=email]{grid-area:1/1;border-radius:30px;padding:13px 19px;border-color:#e4b5c4}
+footer .dropbox button[type=submit]{grid-area:1/2;margin:0}
+footer .dropbox label:not([for]),footer .dropbox small{grid-column:1/-1}
+footer .dropbox label:not([for]){font-size:13px;font-weight:400;margin-top:4px}
+footer .dropbox small{font-size:12px;line-height:1.5;color:#634249}
+footer .dropbox #sender{margin-bottom:-8px}
+footer .dropbox [role=status]:not(:empty){grid-column:2;line-height:1.5}
+footer .dropbox [role=status]:empty{display:none}
+@media(max-width:900px){
+  footer .dropbox{grid-template-columns:1fr;row-gap:20px}
+  footer .drop-copy p{max-width:none}
+  footer .dropbox [role=status]:not(:empty){grid-column:1;margin:0}
+}
+@media(max-width:540px){
+  footer .dropbox{padding:22px 18px;border-radius:18px;margin-bottom:28px}
+  footer .dropbox form{grid-template-columns:1fr}
+  footer .dropbox button[type=submit]{grid-area:auto;width:100%}
+  footer .drop-copy p{font-size:15px}
+}
