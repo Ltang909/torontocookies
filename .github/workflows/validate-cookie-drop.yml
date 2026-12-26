@@ -307,3 +307,54 @@ jobs:
           4cf455962bf03a5c303f7506c82b586b569186cc043dfca145d8dd3c5cfa3317  plain.expected
           ddc0b4f493964d0403b1d86bb0a6029d5102a649e10ce4226aca8ff5c9b8fd4b  html.expected
           EXPECTED
+          docker run --rm -i --pull=never --platform linux/amd64 \
+            --network none --read-only --cap-drop ALL --security-opt no-new-privileges \
+            --user "$(id -u):$(id -g)" \
+            --mount "type=bind,src=$PWD/../source,dst=/source,readonly" \
+            --tmpfs /tc-drop-private:rw,noexec,nosuid,nodev,size=8m,mode=1777 \
+            --tmpfs /tmp:rw,noexec,nosuid,nodev,size=8m,mode=1777 \
+            --workdir /source --entrypoint /bin/sh "$image_id" -eu <<'FLOW'
+          php -n -d disable_functions=mail -d sendmail_path=/bin/false -S 127.0.0.1:8181 &
+          pid=$!
+          trap 'kill "$pid" || true' EXIT
+          php -n -d disable_functions=mail -d sendmail_path=/bin/false <<'CLIENT'
+          <?php
+          function verifyFlow($condition,$label){
+           if(!$condition)throw new Exception("FAIL ".$label);
+           echo "PASS ".$label."\n";
+          }
+          verifyFlow(!function_exists('mail') && PHP_VERSION==='7.2.34','offline client, mail unavailable');
+          for($i=0;$i<50;$i++){
+           $s=@fsockopen('127.0.0.1',8181);
+           if($s){fclose($s);break;}
+           usleep(100000);
+          }
+          function postFlow($fields,$status,$label){
+           $host='staging.torontocookies.ca';
+           $context=stream_context_create(['http'=>['method'=>'POST','timeout'=>5,'follow_location'=>0,'ignore_errors'=>true,
+           'header'=>"Host: $host\r\nOrigin: https://$host\r\nContent-Type: application/x-www-form-urlencoded\r\n",
+           'content'=>http_build_query($fields)]]);
+           $d=json_decode(file_get_contents('http://127.0.0.1:8181/drop.php',false,$context),true);
+           verifyFlow(is_array($d) && strpos($http_response_header[0]," $status ")!==false,$label);
+           return $d;
+          }
+          $d=postFlow(['action'=>'status'],200,'status');
+          verifyFlow($d['test'] && !$d['enabled'],'synthetic mode only');
+          $j=['action'=>'join','email'=>'test@example.invalid'];
+          postFlow($j,422,'reject missing consent');
+          $j['consent']='yes';
+          $join=postFlow($j,200,'join');
+          verifyFlow(strlen($join['testKey'])===64,'confirmation token');
+          $repeat=postFlow($j,200,'repeat join');
+          verifyFlow(!isset($repeat['testKey']),'duplicate suppressed');
+          $c=['action'=>'confirm','key'=>$join['testKey']];
+          $ok=postFlow($c,200,'confirm');
+          verifyFlow(strpos($ok['alertPreview']['body'],'Active subscribers: 1')!==false,'one active subscriber and alert preview');
+          postFlow($c,410,'reject confirmation replay');
+          $u=['action'=>'unsubscribe','key'=>$ok['testStop']];
+          postFlow($u,200,'unsubscribe');
+          postFlow($u,410,'reject unsubscribe replay');
+          $db=new PDO('sqlite:/tc-drop-private/test.sqlite');
+          verifyFlow($db->query("SELECT status FROM members")->fetchColumn()==='off','opt-out persisted');
+          CLIENT
+          FLOW
