@@ -24,7 +24,7 @@ footer .dropbox{
   display:grid;grid-template-columns:minmax(0, .85fr) minmax(0, 1.15fr);
   align-items:center;column-gap:clamp(28px,5vw,80px)
 }
-footer .drop-copy h2{font-size:clamp(29px,2.85vw,42px);margin:0;line-height:1.12}
+footer .drop-copy h2{text-wrap:balance;font-size:clamp(29px,2.85vw,42px);margin:0;line-height:1.12}
 footer .drop-copy p{max-width:420px;margin:12px 0 0;color:var(--ink);font-size:16px}
 footer .dropbox form{grid-template-columns:minmax(0,1fr) auto;gap:11px;align-items:stretch}
 footer .dropbox label[for]{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
