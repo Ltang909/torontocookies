@@ -9,11 +9,11 @@
 <meta property="og:title" content="{{title}}">
 <meta property="og:image" content="https://torontocookies.ca/assets/banner.webp">
 <link rel="icon" href="/assets/logo.png">
-<link rel="stylesheet" href="/assets/directory.css?v=9">
+<link rel="stylesheet" href="/assets/directory.css?v=10">
 {{extra}}
 {{tracking}}
 <script defer src="/assets/listings.js?v=7"></script>
-<script defer src="/assets/browse.js?v=8"></script>
+<script defer src="/assets/browse.js?v=9"></script>
 <script defer src="/assets/market.js?v=2"></script>
 </head>
 <body data-page="{{page}}" data-mode="{{mode}}" data-pick="{{pick}}">

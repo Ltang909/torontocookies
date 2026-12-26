@@ -10,7 +10,7 @@ const esc=x=>String(x).replaceAll('&','&amp;').replaceAll('<','&lt;').replaceAll
 const norm=s=>s.toLowerCase().normalize('NFD').replace(/[’']/g,'').replace(/[^a-z0-9]+/g,' ').trim();
 const load=k=>{try{return new Set(JSON.parse(localStorage.getItem(k)||'[]'))}catch{return new Set()}};
 const save=(s,k,x)=>{s.has(x)?s.delete(x):s.add(x);try{localStorage.setItem(k,JSON.stringify([...s]))}catch{alert('Your browser could not save this for your next visit.')}};
-const likes=load('tc-hearts'),following=load('tc-shops'),count=()=>$('#count').textContent=likes.size||'';
+const likes=load('tc-hearts'),count=()=>$('#count').textContent=likes.size||'';
 count();
 const demo=new URLSearchParams(location.search).get('demo')==='1';
 if(demo)$$('a[href^="/"]').forEach(a=>{const u=new URL(a.href);u.searchParams.set('demo','1');a.href=u.href});
@@ -85,10 +85,6 @@ function facts(x){
 
 let chip='',limit=16,comparison=new Set();
 areas.forEach(a=>area.add(new Option(a,a)));
-if(mode==='brand'){
- const follow=$('#follow'),label=()=>{follow.textContent=following.has(B[pick][5])?'Following ✓':'Follow bakery';follow.setAttribute('aria-pressed',following.has(B[pick][5]))};
- follow.onclick=()=>{save(following,'tc-shops',B[pick][5]);label();track('follow',{bakery:B[pick][0]})};label();
-}
 if(mode==='week' && new Date()>new Date('2026-12-28T05:00:00Z')){
  $('#stamp').textContent='Past menu · December 23, 2026. Visit each shop for this week’s flavours.';$('.intro h1').textContent='The last menu check';
 }
@@ -163,7 +159,6 @@ function draw(){
  const used=['cost','pack','service','diet','radius','stock','nutrition'].filter(k=>$('#'+k).value).length+(prefix?1:0);
  $('#toggle').innerHTML=icon('tune')+'Filters'+(used?' ('+used+')':'');
  $('#summary').innerHTML=(used||area.value||chip||q.value||prefix||sort.value?'<button class="reset">Clear filters</button>':'')+(!isBrand&&comparison.size?`<button class="compare" ${comparison.size<2?'disabled':''}>Compare selected (${comparison.size})</button>`:'');
- if(mode==='saved')$('#following').innerHTML=following.size?'<b>Following</b>'+B.filter(b=>following.has(b[5])).map(b=>`<a href="${urlFor(b[5])}">${esc(b[0])} ↗</a>`).join(''):'';
  $$('[data-area]').forEach(btn=>btn.setAttribute('aria-pressed',btn.dataset.area===area.value));
 }
 function update(){limit=16;draw()}
