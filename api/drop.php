@@ -77,8 +77,7 @@ try{
    $recipient=$_POST['recipient'];
    if(!hash_equals('bcab79a3711ac0adbd3766d8d3c5eaef8a929b09d57d3437e7520f7bfd9d3ca3',hash('sha256',$_POST['proof'].':'.$recipient)))finish('Invalid request.',403);
    $db->exec("CREATE TABLE IF NOT EXISTS preview_once(id TEXT PRIMARY KEY)");
-   reply('mail='.(int)function_exists('mail').' issue='.(int)is_readable(dirname(__DIR__).'/assets/drop.json').' log='.(int)run('SELECT COUNT(*) FROM preview_once')->fetchColumn().' list='.(int)is_readable(dirname(__DIR__).'/assets/listings.js'));
-   if(!run('INSERT OR IGNORE INTO preview_once VALUES(?)','dec26-test01')->rowCount())finish('Already processed',409);
+
    $db->exec('COMMIT');
    $issue=json_decode(file_get_contents(dirname(__DIR__).'/assets/drop.json'),true,512,JSON_THROW_ON_ERROR);
    $proofBody="THE TORONTO COOKIE DROP | ".$issue['date']."\n\n".$issue['subject']."\n\n".$issue['intro']."\n";
@@ -91,6 +90,7 @@ try{
    }
    $proofBody.="\n".$issue['label']."\n".SITE.$issue['link']."\n\nPrivate editorial proof. Prices before delivery. No live subscription was created.";
    $headers="From: Toronto Cookies <".SENDER.">\r\nMIME-Version: 1.0\r\nContent-Type: text/plain; charset=UTF-8";
+   reply('ready: '.strlen($proofBody));
    $one=@mail($recipient,'[Test] Toronto Cookie Drop confirmation',"This is a private test. Confirm the sample subscription below, then use the test unsubscribe link on the page to try leaving the list.\n\nhttps://staging.torontocookies.ca/cookie-drop/#confirm/".$key."\n\nThis link expires in 24 hours. Your address is not on the public mailing list.",$headers,'-f'.SENDER);
    $two=@mail($recipient,'[Preview] Toronto Cookie Drop | Six cookies for $28?',$proofBody,$headers,'-f'.SENDER);
    reply('Proof processed',200,['confirmation'=>$one,'preview'=>$two]);
@@ -132,4 +132,4 @@ try{
  run('DELETE FROM links WHERE member=?',$id);
  recordDrop($id,'unsubscribed');
  finish('You’re unsubscribed. You won’t receive any more Cookie Drops.');
-}catch(Throwable $e){if($stage&&isset($_POST['proof']))reply(get_class($e).':'.$e->getLine());reply('The list is temporarily unavailable.',503);}
+}catch(Throwable $e){if($stage&&isset($_POST['proof']))reply(get_class($e).':'.$e->getLine().':'.$e->getCode());reply('The list is temporarily unavailable.',503);}
