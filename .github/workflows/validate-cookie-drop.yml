@@ -14,7 +14,14 @@ jobs:
         run: |
           set -euo pipefail
           cd "$RUNNER_TEMP"
-          php -n -v
+          shopt -s nullglob
+          runtimes=("$(command -v php)")
+          for binary in /usr/bin/php7.2 /usr/local/bin/php7.2 /opt/hostedtoolcache/php/7.2*/x64/bin/php /opt/php/7.2*/bin/php; do
+            if [[ -x "$binary" ]]; then runtimes+=("$binary"); fi
+          done
+          if command -v php7.2 >/dev/null; then runtimes+=("$(command -v php7.2)"); fi
+          for runtime in "${runtimes[@]}"; do
+          "$runtime" -n -v
           cat > drop.php <<'END_SOURCE'
           <?php
           declare(strict_types=1);
@@ -215,7 +222,9 @@ jobs:
           </body>
           </html>
           HTML;
-              $escape = static fn($value) => htmlspecialchars($value, ENT_QUOTES | ENT_SUBSTITUTE, 'UTF-8');
+              $escape = static function ($value) {
+                  return htmlspecialchars($value, ENT_QUOTES | ENT_SUBSTITUTE, 'UTF-8');
+              };
               return [$text, strtr($html, [
                   '{{url}}' => $escape($url), '{{site}}' => $escape(SITE),
                   '{{address}}' => nl2br($escape(ADDRESS)), '{{sender}}' => $escape(SENDER)
@@ -234,12 +243,13 @@ jobs:
           END_SOURCE
           sha256sum -c <<'SUMS'
           091a11bfdfc6c5d198ecef3fc158f49f8fce0a8b3dc548c66e5c00fad7b21f6c  drop.php
-          34ef33c479b6bc673b4cb6385b1739b52891c784bf80e5e3f334393ba101fad0  drop-confirmation.php
+          ce95df7750b080739891cecd5dd6aa67807fb78c2943b9bc3b28b0859e075dff  drop-confirmation.php
           SUMS
-          php -n -d disable_functions=mail -l drop.php
-          php -n -d disable_functions=mail -l drop-confirmation.php
-          php -n -d disable_functions=mail -d sendmail_path=/bin/false <<'TEST'
+          "$runtime" -n -d disable_functions=mail -l drop.php
+          "$runtime" -n -d disable_functions=mail -l drop-confirmation.php
+          "$runtime" -n -d disable_functions=mail -d sendmail_path=/bin/false <<'TEST'
           <?php
+          function hasText($hay,$needle){return strpos($hay,$needle)!==false;}
           function checkDrop($ok,$label){
            if(!$ok){fwrite(fopen('php://stderr','w'),"FAIL $label\n");exit(1);}
            echo "PASS $label\n";
@@ -251,9 +261,9 @@ jobs:
           [$text,$html]=dropConfirmation($key);
           $url='https://torontocookies.ca/cookie-drop/#confirm/'.$key;
           foreach(['text'=>$text,'html'=>$html] as $label=>$part){
-           checkDrop(substr_count($part,$url)===1 && str_contains($part,'24 hours') && str_contains($part,'Confirm subscription') && str_contains($part,'unsubscribe') && !preg_match('/private|test|{{/i',$part),"$label public link, expiry, CTA and unsubscribe copy");
+           checkDrop(substr_count($part,$url)===1 && hasText($part,'24 hours') && hasText($part,'Confirm subscription') && hasText($part,'unsubscribe') && !preg_match('/private|test|{{/i',$part),"$label public link, expiry, CTA and unsubscribe copy");
           }
-          checkDrop(str_contains($html,'href="'.$url.'"') && str_contains($html,SITE.'/assets/drop-hero.jpg') && str_contains($html,SITE.'/assets/drop-logo.png') && str_contains($html,'@media') && !str_contains($text,'<table'),'HTML images and layout, plain fallback');
+          checkDrop(hasText($html,'href="'.$url.'"') && hasText($html,SITE.'/assets/drop-hero.jpg') && hasText($html,SITE.'/assets/drop-logo.png') && hasText($html,'@media') && !hasText($text,'<table'),'HTML images and layout, plain fallback');
           checkDrop(sendDrop('test@example.invalid','Check',$text,$html)===false && sendDrop('test@example.invalid','Check',$text)===false,'both sending paths blocked');
           $boundary='tc_'.bin2hex(random_bytes(16));
           $body=dropAlternatives($text,$html,$boundary);
@@ -274,3 +284,8 @@ jobs:
               if p.get_content_type()!='text/'+kind or p.get_content_charset()!='utf-8' or p['Content-Transfer-Encoding']!='base64' or p.get_payload(decode=True)!=Path(kind+'.expected').read_bytes(): raise ValueError(kind)
           print('PASS MIME round trip, order, charset, encoding and exact content')
           VERIFY
+          sha256sum -c <<'EXPECTED'
+          4cf455962bf03a5c303f7506c82b586b569186cc043dfca145d8dd3c5cfa3317  plain.expected
+          ddc0b4f493964d0403b1d86bb0a6029d5102a649e10ce4226aca8ff5c9b8fd4b  html.expected
+          EXPECTED
+          done

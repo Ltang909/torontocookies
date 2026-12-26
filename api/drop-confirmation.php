@@ -74,7 +74,9 @@ TEXT;
 </body>
 </html>
 HTML;
-    $escape = static fn($value) => htmlspecialchars($value, ENT_QUOTES | ENT_SUBSTITUTE, 'UTF-8');
+    $escape = static function ($value) {
+        return htmlspecialchars($value, ENT_QUOTES | ENT_SUBSTITUTE, 'UTF-8');
+    };
     return [$text, strtr($html, [
         '{{url}}' => $escape($url), '{{site}}' => $escape(SITE),
         '{{address}}' => nl2br($escape(ADDRESS)), '{{sender}}' => $escape(SENDER)
