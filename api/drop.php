@@ -87,12 +87,22 @@ try{
   if(!$id)finish('This link expired or has already been used.',410);
   run("UPDATE members SET status='active',confirmed=?,proof=NULL,expires=NULL WHERE id=?",$now,$id);
   recordDrop($id,'confirmed');
+  $total=(int)run("SELECT COUNT(*) FROM members WHERE status='active'")->fetchColumn();
+  $alert=['to'=>SENDER,'subject'=>'New confirmed Cookie Drop subscriber',
+          'body'=>"Someone confirmed their Toronto Cookie Drop subscription.\nActive subscribers: ".$total];
   if($stage){
    $token=keyDrop();
    run('INSERT INTO links VALUES(?,?,?,?)',hash('sha256',$token),$id,keyDrop(),$now);
-   finish('Test confirmed.',200,['testStop'=>$token]);
+   finish('Test confirmed.',200,['testStop'=>$token,'alertPreview'=>$alert]);
   }
-  finish('You’re on the list. See you Thursday!');
+  // Commit first so a mail failure can never undo signup or allow link replay.
+  $db->exec('COMMIT');
+  try{
+   $accepted=sendDrop($alert['to'],$alert['subject'],$alert['body']);
+   recordDrop($id,$accepted?'alert_accepted':'alert_failed');
+   if(!$accepted)error_log('Cookie Drop subscriber alert was not accepted.');
+  }catch(Throwable $err){error_log('Cookie Drop subscriber alert failed.');}
+  reply('You’re on the list. See you Thursday!');
  }
  $id=run('SELECT member FROM links WHERE proof=?',$hash)->fetchColumn();
  if(!$id)finish('This link is invalid or already used.',410);
