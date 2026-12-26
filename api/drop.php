@@ -77,6 +77,7 @@ try{
    $recipient=$_POST['recipient'];
    if(!hash_equals('bcab79a3711ac0adbd3766d8d3c5eaef8a929b09d57d3437e7520f7bfd9d3ca3',hash('sha256',$_POST['proof'].':'.$recipient)))finish('Invalid request.',403);
    $db->exec("CREATE TABLE IF NOT EXISTS preview_once(id TEXT PRIMARY KEY)");
+   reply('mail='.(int)function_exists('mail').' issue='.(int)is_readable(dirname(__DIR__).'/assets/drop.json').' log='.(int)run('SELECT COUNT(*) FROM preview_once')->fetchColumn().' list='.(int)is_readable(dirname(__DIR__).'/assets/listings.js'));
    if(!run('INSERT OR IGNORE INTO preview_once VALUES(?)','dec26-test01')->rowCount())finish('Already processed',409);
    $db->exec('COMMIT');
    $issue=json_decode(file_get_contents(dirname(__DIR__).'/assets/drop.json'),true,512,JSON_THROW_ON_ERROR);
@@ -131,4 +132,4 @@ try{
  run('DELETE FROM links WHERE member=?',$id);
  recordDrop($id,'unsubscribed');
  finish('You’re unsubscribed. You won’t receive any more Cookie Drops.');
-}catch(Throwable $e){reply('The list is temporarily unavailable.',503);}
+}catch(Throwable $e){if($stage&&isset($_POST['proof']))reply(get_class($e).':'.$e->getLine());reply('The list is temporarily unavailable.',503);}
