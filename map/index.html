@@ -10,7 +10,7 @@
 <meta property="og:image" content="https://torontocookies.ca/assets/banner.webp">
 <link rel="icon" href="/assets/logo.png">
 <link rel="stylesheet" href="/assets/directory.css?v=10">
-<link rel="stylesheet" href="/assets/drop.css?v=2">
+<link rel="stylesheet" href="/assets/drop.css?v=3">
 <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css"><script defer src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
 <script defer src="/assets/drop.js?v=2"></script>
 <script>if(!location.hash.includes('/') && !location.search.includes('demo=1')){
@@ -67,7 +67,6 @@ posthog.register({site:'torontocookies.ca',site_env:(location.hostname.indexOf('
 </div></div></div>
 <div class="reading"><a href="/guides/six-cookies-toronto/">Six cookies for $30 or less</a><a href="/guides/chocolate-chip-toronto/">Chocolate chip prices</a><a href="/new-cookies/">New listings</a><a href="/popular-cookies/">Most clicked</a></div>
 
-
 </div></div>
 <div class="panel" id="panel" hidden tabindex="-1"></div>
 <form id="search" hidden>
@@ -81,7 +80,7 @@ posthog.register({site:'torontocookies.ca',site_env:(location.hostname.indexOf('
 </main>
 <dialog id="detail" aria-labelledby="dish"><button class="close" aria-label="Close" data-i="close"></button><div id="inside"><h2 id="dish">Cookie details</h2></div></dialog>
 <footer><section class="dropbox" id="drop-box" aria-labelledby="drop-heading" hidden>
-<div class="drop-copy"><h2 id="drop-heading">The Toronto Cookie Drop</h2><p>New flavours, local favourites and what they cost at GTA bakeries. In your inbox every Thursday.</p></div>
+<div class="drop-copy"><h2 id="drop-heading">The Toronto Cookie Drop</h2><p>What’s new at GTA bakeries, where to find it and what it costs.</p><a href="/cookie-drop/">Read the latest issue →</a></div>
 <button class="btn" type="button" hidden>Confirm</button>
 <form class="ph-no-capture ph-mask" method="post" action="/api/drop.php" hidden>
 <input type="hidden" name="action" value="join"><input type="hidden" name="website">

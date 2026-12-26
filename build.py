@@ -59,8 +59,11 @@ def guide(path,title,description,rows,tip):
         i,name,price,unit,_,_,key,tags=r
         details+='<div><a href="/?cookie='+key+'">'+e(name)+'</a><span>'+e(b[i][0])+' · '+e(b[i][1].replace('|',' / '))+'</span><strong>'+('$%.2f'%price if price else 'Ask bakery')+' '+e(unit)+'</strong><small>Checked '+stamp(checked(r))+'</small></div>'
     page(path,title,description,'info',content=details+'</section><p>Prices in CAD before delivery. Confirm stock and pickup with the bakery.</p><div class="links"><a class="btn" href="/">Compare near me →</a></div>')
-SIGNUP='''<section class="dropbox" id="drop-box" aria-labelledby="drop-heading" hidden>
-<div class="drop-copy"><h2 id="drop-heading">The Toronto Cookie Drop</h2><p>New flavours, local favourites and what they cost at GTA bakeries. In your inbox every Thursday.</p></div>
+def signup(footer=False):
+    heading='The Toronto Cookie Drop' if footer else 'Get the next Cookie Drop'
+    link='<a href="/cookie-drop/">Read the latest issue →</a>' if footer else ''
+    return f'''<section class="dropbox" id="drop-box" aria-labelledby="drop-heading" hidden>
+<div class="drop-copy"><h2 id="drop-heading">{heading}</h2><p>What’s new at GTA bakeries, where to find it and what it costs.</p>{link}</div>
 <button class="btn" type="button" hidden>Confirm</button>
 <form class="ph-no-capture ph-mask" method="post" action="/api/drop.php" hidden>
 <input type="hidden" name="action" value="join"><input type="hidden" name="website">
@@ -83,12 +86,9 @@ def page(path,name,desc,mode='items',pick='',content='',after='',fallback=''):
         fallback='<ul>'+''.join('<li><a href="'+link(x[0])+'">'+e(x[1])+' · '+e(b[x[0]][0])+'</a></li>' for x in choices[:8])+'</ul>'
     url=BASE+'/'+(path+'/' if path else '')
     tracking=POSTHOG.replace('person_profiles:', 'autocapture:false,disable_session_recording:true,person_profiles:').replace('<script>',"<script>if(!location.hash.includes('/') && !location.search.includes('demo=1')){").replace('</script>','}</script>')
-    drop_link=''
-    if path in ('','new-cookies','this-week','popular-cookies') or path.startswith('guides/'):
-        drop_link='<a class="drop-link" href="/cookie-drop/"><span><strong>The Toronto Cookie Drop</strong>New finds and price checks from across the GTA.</span><b>Read the latest issue →</b></a>'
     if path=='cookie-drop':
         tracking=''
-    newsletter='' if path=='cookie-drop' else SIGNUP
+    newsletter='' if path=='cookie-drop' else signup(footer=True)
     values=locals().copy()
     values.update(title=e(title),page=path,desc=e(desc),hidden='hidden' if mode=='info' else '',pick=str(pick))
     pages[path]=re.sub(r'\{\{(\w+)\}\}',lambda m:values[m[1]],template)
@@ -137,7 +137,7 @@ def build():
         i,name,price,unit=row[:4]
         article+='<section><small>'+e(label)+'</small><h2><a href="/?cookie='+e(key)+'">'+e(name)+'</a></h2><b>'+e(b[i][0])+' · '+('$%.2f '%price+e(unit) if price else 'Check menu')+'</b><p>'+e(note)+'</p></section>'
     article+='<a class="btn" href="'+e(drop['link'])+'">'+e(drop['label'])+' →</a><p>Prices before delivery. Confirm stock and pricing with the bakery.</p></article>'
-    page('cookie-drop','The Toronto Cookie Drop','A weekly look at new cookies, interesting flavours and what they cost around the GTA.','info',content=SIGNUP.replace('>The Toronto Cookie Drop</h2>', '>Get the next Cookie Drop</h2>')+article)
+    page('cookie-drop','The Toronto Cookie Drop','A weekly look at new cookies, interesting flavours and what they cost around the GTA.','info',content=signup()+article)
     paths=[]
     for path,content in pages.items():
         out=Path(path)/'index.html' if path!='404.html' else Path(path)

@@ -1,6 +1,4 @@
-.drop-link{display:flex;align-items:center;justify-content:space-between;gap:18px;background:#fce6e4;border-radius:18px;padding:20px 24px;margin:25px 0;font-size:15px}
-.drop-link strong{display:block;font-size:21px;letter-spacing:-.6px}
-.drop-link b,.issue a,.dropbox a{color:var(--pink);text-decoration:underline}
+.issue a,.dropbox a{color:var(--pink);text-decoration:underline}
 .issue,.dropbox{max-width:780px;margin:0 auto 42px}
 .issue>p,.dropbox p{line-height:1.65;margin:10px 0 16px}
 .issue section{padding:22px 0;border-top:1px solid var(--line)}
@@ -15,7 +13,7 @@
 .dropbox button{justify-self:start}
 .dropbox [role=status]:not(:empty){margin-top:14px;font-weight:600}
 body[data-page="cookie-drop"] .intro{max-width:780px}
-@media(max-width:640px){.drop-link{align-items:start;flex-direction:column;gap:8px}.dropbox{padding:18px}}
+@media(max-width:640px){.dropbox{padding:18px}}
 
 /* Shared newsletter above the footer navigation. */
 footer .dropbox{
@@ -47,3 +45,4 @@ footer .dropbox [role=status]:empty{display:none}
   footer .dropbox button[type=submit]{grid-area:auto;width:100%}
   footer .drop-copy p{font-size:15px}
 }
+footer .drop-copy a{display:inline-block;font-size:14px;font-weight:600;margin-top:14px;text-underline-offset:3px}

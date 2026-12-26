@@ -10,7 +10,7 @@
 <meta property="og:image" content="https://torontocookies.ca/assets/banner.webp">
 <link rel="icon" href="/assets/logo.png">
 <link rel="stylesheet" href="/assets/directory.css?v=10">
-<link rel="stylesheet" href="/assets/drop.css?v=2">
+<link rel="stylesheet" href="/assets/drop.css?v=3">
 {{extra}}
 <script defer src="/assets/drop.js?v=2"></script>
 {{tracking}}
@@ -62,7 +62,6 @@
 <p id="fine">Prices in CAD before delivery. Per-cookie prices use known pack sizes. Check ingredients and allergy precautions with the bakery. Distances use postal area or city centres from <a href="https://www.geonames.org/" rel="external">GeoNames</a> (<a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a>), not driving routes. Bakery examples show sample designs or assortments. Check availability with the bakery.</p>
 </div></div></div>
 {{reading}}
-{{drop_link}}
 {{after}}
 </div></div>
 <div class="panel" id="panel" hidden tabindex="-1"></div>
