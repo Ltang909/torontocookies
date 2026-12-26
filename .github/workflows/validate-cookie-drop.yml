@@ -1,0 +1,276 @@
+name: Cookie Drop isolated PHP validation
+on:
+  push:
+    branches: ['validation/cookie-drop-email']
+permissions: {}
+jobs:
+  validate:
+    if: github.ref == 'refs/heads/validation/cookie-drop-email' && github.event_name == 'push'
+    runs-on: ubuntu-26.04
+    timeout-minutes: 3
+    steps:
+      - name: Check exact PHP snapshots offline with mail disabled
+        shell: bash
+        run: |
+          set -euo pipefail
+          cd "$RUNNER_TEMP"
+          php -n -v
+          cat > drop.php <<'END_SOURCE'
+          <?php
+          declare(strict_types=1);
+          ini_set('display_errors','0');
+          umask(0077);
+          const SENDER='orders@torontocookies.ca';
+          const CONSENT='Yes, email me the Toronto Cookie Drop every Thursday with new cookies, popular picks and offers from Toronto Cookies. I can unsubscribe anytime.';
+          const ADDRESS='';
+          const LIVE=false;
+          const SITE='https://torontocookies.ca';
+          function reply($message,$code=200,$extra=[]){
+           http_response_code($code);
+           echo json_encode(['message'=>$message]+$extra);
+           exit;
+          }
+          function dbOpen($stage){
+           $root=dirname(__DIR__);
+           $base=basename($root)==='staging'?dirname($root):$root;
+           $dir=dirname($base).'/tc-drop-private';
+           if(!is_dir($dir)&&!@mkdir($dir,0700)&&!is_dir($dir))throw new RuntimeException('storage');
+           if(!realpath($dir)||strpos(realpath($dir).'/',realpath($base).'/')===0)throw new RuntimeException('path');
+           $db=new PDO('sqlite:'.$dir.'/'.($stage?'test':'subscribers').'.sqlite',null,null,[PDO::ATTR_ERRMODE=>PDO::ERRMODE_EXCEPTION]);
+           $db->exec("PRAGMA busy_timeout=5000;
+           CREATE TABLE IF NOT EXISTS members(id INTEGER PRIMARY KEY,email TEXT UNIQUE NOT NULL,status TEXT NOT NULL CHECK(status IN ('pending','active','off')),requested INTEGER,confirmed INTEGER,stopped INTEGER,proof TEXT,expires INTEGER);
+           CREATE TABLE IF NOT EXISTS history(member INTEGER,action TEXT,stamp INTEGER,terms TEXT);
+           CREATE TABLE IF NOT EXISTS links(proof TEXT PRIMARY KEY,member INTEGER,issue TEXT,stamp INTEGER,UNIQUE(member,issue));
+           CREATE TABLE IF NOT EXISTS limits(bucket TEXT PRIMARY KEY,hits INTEGER);");
+           return $db;
+          }
+          function run($sql,...$args){global $db;$q=$db->prepare($sql);$q->execute($args);return $q;}
+          function finish($msg,$status=200,$extra=[]){global $db;$db->exec('COMMIT');reply($msg,$status,$extra);}
+          function keyDrop(){return bin2hex(random_bytes(32));}
+          require_once __DIR__.'/drop-confirmation.php';
+          function sendDrop($to,$title,$body,$html=null){
+           if(!LIVE||!ADDRESS||!filter_var($to,FILTER_VALIDATE_EMAIL)||preg_match('/[\r\n]/',$title))return false;
+           $contentType='text/plain; charset=UTF-8';
+           if($html!==null){
+             $boundary='tc_'.bin2hex(random_bytes(16));
+             $contentType='multipart/alternative; boundary="'.$boundary.'"';
+             $body=dropAlternatives($body,$html,$boundary);
+           }
+           return @mail($to,'=?UTF-8?B?'.base64_encode($title).'?=',$body,"From: Toronto Cookies <".SENDER.">\r\nMIME-Version: 1.0\r\nContent-Type: ".$contentType,'-f'.SENDER);
+          }
+          function recordDrop($id,$action,$terms=''){run('INSERT INTO history VALUES(?,?,?,?)',$id,$action,time(),$terms);}
+          if(PHP_SAPI==='cli')return;
+          header('Content-Type: application/json');
+          header('Cache-Control: no-store');
+          header('X-Robots-Tag: noindex');
+          $host=$_SERVER['HTTP_HOST']??'';
+          $stage=$host==='staging.torontocookies.ca';
+          if(!$stage&&$host!=='torontocookies.ca')reply('Wrong host.',403);
+          if(($_SERVER['REQUEST_METHOD']??'')!=='POST')reply('Please use the signup form.',405);
+          if(($_SERVER['HTTP_ORIGIN']??'')!=='https://'.$host||($_SERVER['CONTENT_LENGTH']??0)>2048||!empty($_POST['website']))reply('Please use the signup form.',403);
+          $action=$_POST['action']??'';
+          $now=time();
+          try{
+           $db=dbOpen($stage);
+           if($action==='status')reply('Ready',200,['enabled'=>!$stage&&LIVE&&ADDRESS!=='','test'=>$stage,'terms'=>CONSENT,'address'=>ADDRESS]);
+           if(!in_array($action,['join','confirm','unsubscribe'],true))reply('Invalid action.',400);
+           $db->exec('BEGIN IMMEDIATE');
+           if($action==='join'){
+            if(!$stage&&(!LIVE||!ADDRESS))finish('Signups are not open yet.',503);
+            $email=strtolower(trim((string)($_POST['email']??'')));
+            if(!filter_var($email,FILTER_VALIDATE_EMAIL)||strlen($email)>254||($_POST['consent']??'')!=='yes')finish('Enter an email address and check the consent box.',422);
+            if($stage&&!preg_match('/^test[a-z0-9]{0,20}@example\.invalid$/D',$email))finish('Test only. Use test@example.invalid.',422);
+            $bucket=intdiv($now,3600);
+            run('DELETE FROM limits WHERE bucket NOT LIKE ?', $bucket.'-%');
+            foreach(['ip'.($_SERVER['REMOTE_ADDR']??'')=>15,'mail'.$email=>3,'all'=>150] as $key=>$max){
+             $k=$bucket.'-'.hash('sha256',$key);
+             run('INSERT OR IGNORE INTO limits VALUES(?,0)',$k);
+             run('UPDATE limits SET hits=hits+1 WHERE bucket=?',$k);
+             if(run('SELECT hits FROM limits WHERE bucket=?',$k)->fetchColumn()>$max)finish('Please try again in an hour.',429);
+            }
+            run("DELETE FROM history WHERE member IN (SELECT id FROM members WHERE status='pending' AND expires<? AND stopped IS NULL)",$now);
+            run("DELETE FROM members WHERE status='pending' AND expires<? AND stopped IS NULL",$now);
+            $msg='Check your inbox for a confirmation link. If you already subscribed, you’re all set.';
+            $row=run('SELECT * FROM members WHERE email=?',$email)->fetch(PDO::FETCH_ASSOC);
+            if($row&&($row['status']==='active'||($row['status']==='pending'&&$row['requested']>$now-120)))finish($msg);
+            $key=keyDrop();
+            run("INSERT OR IGNORE INTO members(email,status) VALUES(?,'pending')",$email);
+            run("UPDATE members SET status='pending',requested=?,proof=?,expires=? WHERE email=?",$now,hash('sha256',$key),$now+86400,$email);
+            $id=run('SELECT id FROM members WHERE email=?',$email)->fetchColumn();
+            recordDrop($id,'requested',CONSENT.' '.ADDRESS.' '.SENDER);
+            if($stage)finish('Test confirmation ready. No email sent.',200,['testKey'=>$key]);
+            [$text,$html]=dropConfirmation($key);
+            if(!sendDrop($email,'Confirm your Toronto Cookie Drop subscription',$text,$html)){
+             $db->exec('ROLLBACK');reply('Email delivery failed. Try again later.',503);
+            }
+            finish($msg);
+           }
+           $key=$_POST['key']??'';
+           if(!is_string($key)||!preg_match('/^[a-f0-9]{64}$/D',$key))finish('Invalid link.',400);
+           $hash=hash('sha256',$key);
+           if($action==='confirm'){
+            $id=run("SELECT id FROM members WHERE proof=? AND expires>? AND status='pending'",$hash,$now)->fetchColumn();
+            if(!$id)finish('This link expired or has already been used.',410);
+            run("UPDATE members SET status='active',confirmed=?,proof=NULL,expires=NULL WHERE id=?",$now,$id);
+            recordDrop($id,'confirmed');
+            $total=(int)run("SELECT COUNT(*) FROM members WHERE status='active'")->fetchColumn();
+            $alert=['to'=>SENDER,'subject'=>'New confirmed Cookie Drop subscriber',
+                    'body'=>"Someone confirmed their Toronto Cookie Drop subscription.\nActive subscribers: ".$total];
+            if($stage){
+             $token=keyDrop();
+             run('INSERT INTO links VALUES(?,?,?,?)',hash('sha256',$token),$id,keyDrop(),$now);
+             finish('Test confirmed.',200,['testStop'=>$token,'alertPreview'=>$alert]);
+            }
+            // Commit first so a mail failure can never undo signup or allow link replay.
+            $db->exec('COMMIT');
+            try{
+             $accepted=sendDrop($alert['to'],$alert['subject'],$alert['body']);
+             recordDrop($id,$accepted?'alert_accepted':'alert_failed');
+             if(!$accepted)error_log('Cookie Drop subscriber alert was not accepted.');
+            }catch(Throwable $err){error_log('Cookie Drop subscriber alert failed.');}
+            reply('You’re on the list. See you Thursday!');
+           }
+           $id=run('SELECT member FROM links WHERE proof=?',$hash)->fetchColumn();
+           if(!$id)finish('This link is invalid or already used.',410);
+           run("UPDATE members SET status='off',stopped=?,proof=NULL,expires=NULL WHERE id=?",$now,$id);
+           run('DELETE FROM links WHERE member=?',$id);
+           recordDrop($id,'unsubscribed');
+           finish('You’re unsubscribed. You won’t receive any more Cookie Drops.');
+          }catch(Throwable $e){reply('The list is temporarily unavailable.',503);}
+          END_SOURCE
+          cat > drop-confirmation.php <<'END_SOURCE'
+          <?php
+          declare(strict_types=1);
+
+          // Both parts point to the existing page. Following the link alone never opts anyone in.
+          function dropConfirmation(string $key): array {
+              $url = SITE.'/cookie-drop/#confirm/'.$key;
+              $text = <<<TEXT
+          The Toronto Cookie Drop
+
+          Confirm your email to get new flavours, local favourites and prices from GTA bakeries every Thursday.
+
+          Open this link and select “Confirm subscription” on the next page:
+          {$url}
+
+          This link expires in 24 hours.
+
+          Didn’t sign up? Ignore this email. You can unsubscribe using the link in any newsletter.
+
+          Toronto Cookies
+          TEXT;
+              $text .= "\n".ADDRESS."\n".SENDER;
+
+              $html = <<<'HTML'
+          <!doctype html>
+          <html lang="en-CA">
+          <head>
+          <meta charset="utf-8">
+          <meta name="viewport" content="width=device-width, initial-scale=1">
+          <title>Confirm your Toronto Cookie Drop subscription</title>
+          <style>
+          @media only screen and (max-width:480px) {
+            .outer {padding:16px 10px !important}
+            .brand {padding:32px 0 !important}
+            .inset {padding-left:18px !important;padding-right:18px !important}
+            .title {font-size:30px !important;line-height:36px !important}
+            .action {font-size:16px !important;padding:16px 18px !important}
+          }
+          </style>
+          </head>
+          <body style="margin:0;padding:0;background:#ffe5eb">
+          <div style="display:none;max-height:0;overflow:hidden;mso-hide:all">One more step to get Thursday’s Cookie Drop. Your link is valid for 24 hours.</div>
+          <table role="presentation" width="100%" cellpadding="0" cellspacing="0" border="0" bgcolor="#ffe5eb">
+          <tr><td class="outer" align="center" style="padding:42px 28px">
+          <!--[if mso]><table role="presentation" width="600" cellpadding="0" cellspacing="0"><tr><td><![endif]-->
+          <table role="presentation" width="100%" cellpadding="0" cellspacing="0" border="0" bgcolor="#fffcf7" style="max-width:600px;border:1px solid #ffa6ba;border-radius:16px;font-family:Poppins,'Trebuchet MS',Arial,sans-serif;color:#39180d;text-align:center">
+          <tr><td class="brand" align="center" style="padding:56px 0 50px">
+          <img src="{{site}}/assets/drop-logo.png" alt="Toronto Cookies" width="220" style="display:block;width:220px;max-width:74%;height:auto;color:#c60047;font-size:22px;font-weight:bold">
+          </td></tr>
+          <tr><td class="inset" align="center" style="padding:0 32px">
+          <img src="{{site}}/assets/drop-hero.jpg" alt="" width="534" style="display:block;width:100%;max-width:534px;height:auto;border-radius:15px">
+          </td></tr>
+          <tr><td class="inset" align="center" style="padding:46px 52px 0">
+          <p style="margin:0 0 20px;color:#be0043;font-size:14px;line-height:21px;letter-spacing:3px;font-weight:700">EVERY THURSDAY</p>
+          <h1 class="title" style="margin:0 0 20px;font-family:Poppins,'Arial Black',Arial,sans-serif;font-size:38px;line-height:45px;letter-spacing:-1px;font-weight:900">The Toronto Cookie Drop</h1>
+          <p style="margin:0;font-size:18px;line-height:28px">Confirm your email to get new flavours, local favourites and prices from GTA bakeries every Thursday.</p>
+          </td></tr>
+          <tr><td class="inset" align="center" style="padding:34px 32px 0">
+          <table role="presentation" cellpadding="0" cellspacing="0" border="0" align="center">
+          <tr><td align="center" bgcolor="#c60047" style="border-radius:50px;mso-padding-alt:18px 38px">
+          <a class="action" href="{{url}}" style="display:inline-block;padding:18px 38px;color:#ffffff;font:700 19px/24px Poppins,Arial,sans-serif;text-decoration:none;border-radius:50px">Confirm subscription →</a>
+          </td></tr></table>
+          <p style="margin:22px 0 0;font-size:15px;line-height:23px">Select “Confirm subscription” on the next page.<br>This link expires in 24 hours.</p>
+          </td></tr>
+          <tr><td class="inset" align="center" style="padding:36px 58px 42px">
+          <table role="presentation" width="100%" cellpadding="0" cellspacing="0" border="0">
+          <tr><td align="center" style="border-top:1px solid #ffa6ba;padding-top:28px">
+          <p style="margin:0 0 10px;font-size:18px;line-height:24px;font-weight:700">Didn’t sign up?</p>
+          <p style="margin:0 0 24px;font-size:15px;line-height:23px">Ignore this email. You can unsubscribe using the link in any newsletter.</p>
+          <p style="margin:0;font-size:14px;line-height:22px;color:#684c45;overflow-wrap:anywhere">Toronto Cookies<br>{{address}}<br><a href="mailto:{{sender}}" style="color:#be0043;font-weight:bold;text-decoration:none">{{sender}}</a></p>
+          </td></tr></table>
+          </td></tr></table>
+          <!--[if mso]></td></tr></table><![endif]-->
+          </td></tr></table>
+          </body>
+          </html>
+          HTML;
+              $escape = static fn($value) => htmlspecialchars($value, ENT_QUOTES | ENT_SUBSTITUTE, 'UTF-8');
+              return [$text, strtr($html, [
+                  '{{url}}' => $escape($url), '{{site}}' => $escape(SITE),
+                  '{{address}}' => nl2br($escape(ADDRESS)), '{{sender}}' => $escape(SENDER)
+              ])];
+          }
+
+          function dropAlternatives(string $text, string $html, string $boundary): string {
+              $message = '';
+              foreach (['plain' => $text, 'html' => $html] as $type => $part) {
+                  $message .= "--{$boundary}\r\nContent-Type: text/{$type}; charset=UTF-8\r\n"
+                      ."Content-Transfer-Encoding: base64\r\n\r\n"
+                      .chunk_split(base64_encode($part), 76, "\r\n");
+              }
+              return $message."--{$boundary}--\r\n";
+          }
+          END_SOURCE
+          sha256sum -c <<'SUMS'
+          091a11bfdfc6c5d198ecef3fc158f49f8fce0a8b3dc548c66e5c00fad7b21f6c  drop.php
+          34ef33c479b6bc673b4cb6385b1739b52891c784bf80e5e3f334393ba101fad0  drop-confirmation.php
+          SUMS
+          php -n -d disable_functions=mail -l drop.php
+          php -n -d disable_functions=mail -l drop-confirmation.php
+          php -n -d disable_functions=mail -d sendmail_path=/bin/false <<'TEST'
+          <?php
+          function checkDrop($ok,$label){
+           if(!$ok){fwrite(fopen('php://stderr','w'),"FAIL $label\n");exit(1);}
+           echo "PASS $label\n";
+          }
+          checkDrop(PHP_SAPI==='cli' && !function_exists('mail'),'CLI only, mail unavailable');
+          require 'drop.php';
+          checkDrop(LIVE===false && ADDRESS==='' && !isset($db),'closed, no address or database');
+          $key=str_repeat('a',64);
+          [$text,$html]=dropConfirmation($key);
+          $url='https://torontocookies.ca/cookie-drop/#confirm/'.$key;
+          foreach(['text'=>$text,'html'=>$html] as $label=>$part){
+           checkDrop(substr_count($part,$url)===1 && str_contains($part,'24 hours') && str_contains($part,'Confirm subscription') && str_contains($part,'unsubscribe') && !preg_match('/private|test|{{/i',$part),"$label public link, expiry, CTA and unsubscribe copy");
+          }
+          checkDrop(str_contains($html,'href="'.$url.'"') && str_contains($html,SITE.'/assets/drop-hero.jpg') && str_contains($html,SITE.'/assets/drop-logo.png') && str_contains($html,'@media') && !str_contains($text,'<table'),'HTML images and layout, plain fallback');
+          checkDrop(sendDrop('test@example.invalid','Check',$text,$html)===false && sendDrop('test@example.invalid','Check',$text)===false,'both sending paths blocked');
+          $boundary='tc_'.bin2hex(random_bytes(16));
+          $body=dropAlternatives($text,$html,$boundary);
+          file_put_contents('example.eml',"MIME-Version: 1.0\r\nContent-Type: multipart/alternative; boundary=\"$boundary\"\r\n\r\n".$body);
+          file_put_contents('plain.expected',$text);
+          file_put_contents('html.expected',$html);
+          echo "PASS render complete\n";
+          TEST
+          python3 -I - <<'VERIFY'
+          from email import policy
+          from email.parser import BytesParser
+          from pathlib import Path
+          raw=Path('example.eml').read_bytes()
+          msg=BytesParser(policy=policy.strict).parsebytes(raw)
+          parts=list(msg.iter_parts())
+          if msg.get_content_type()!='multipart/alternative' or len(parts)!=2 or b'\n' in raw.replace(b'\r\n',b''): raise ValueError('multipart framing')
+          for kind,p in zip(['plain','html'],parts):
+              if p.get_content_type()!='text/'+kind or p.get_content_charset()!='utf-8' or p['Content-Transfer-Encoding']!='base64' or p.get_payload(decode=True)!=Path(kind+'.expected').read_bytes(): raise ValueError(kind)
+          print('PASS MIME round trip, order, charset, encoding and exact content')
+          VERIFY
