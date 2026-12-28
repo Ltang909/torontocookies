@@ -4,10 +4,26 @@ ROOT=os.path.dirname(os.path.abspath(__file__))
 os.chdir(ROOT)
 BASE='https://torontocookies.ca'
 e=lambda s:html.escape(str(s))
+# Track only the canonical production host. Local/preview/CI pages must never
+# load the SDK. Owners and testers can opt out per browser using ?internal=1,
+# and restore tracking with ?internal=0 (neither toggle visit is tracked).
 POSTHOG = """<script>
+(function(){
+if(location.hostname !== 'torontocookies.ca') return;
+var params = new URLSearchParams(location.search);
+var internal = params.get('internal');
+try{
+    if(internal === '1') localStorage.setItem('tc_internal_traffic','1');
+    if(internal === '0') localStorage.removeItem('tc_internal_traffic');
+    if(localStorage.getItem('tc_internal_traffic') === '1') return;
+}catch(err){}
+if(internal === '1' || internal === '0' || navigator.webdriver === true ||
+   location.hash.includes('/') || params.get('demo') === '1' ||
+   location.pathname === '/staging' || location.pathname.startsWith('/staging/')) return;
 !function(t,e){var o,n,p,r;e.__SV||(window.posthog=e,e._i=[],e.init=function(i,s,a){function g(t,e){var o=e.split(".");2==o.length&&(t=t[o[0]],e=o[1]),t[e]=function(){t.push([e].concat(Array.prototype.slice.call(arguments,0)))}}(p=t.createElement("script")).type="text/javascript",p.crossOrigin="anonymous",p.async=!0,p.src=s.api_host.replace(".i.posthog.com","-assets.i.posthog.com")+"/static/array.js",(r=t.getElementsByTagName("script")[0]).parentNode.insertBefore(p,r);var u=e;for(void 0!==a?u=e[a]=[]:a="posthog",u.people=u.people||[],u.toString=function(t){var e="posthog";return"posthog"!==a&&(e+="."+a),t||(e+=" (stub)"),e},u.people.toString=function(){return u.toString(1)+".people (stub)"},o="capture identify alias people.set people.set_once set_config register register_once unregister opt_out_capturing has_opted_out_capturing opt_in_capturing reset isFeatureEnabled onFeatureFlags getFeatureFlag getFeatureFlagPayload reloadFeatureFlags group getSurveys onSessionId".split(" "),n=0;n<o.length;n++)g(u,o[n]);e._i.push([i,s,a])},e.__SV=1)}(document,window.posthog||[]);
 posthog.init('%s',{api_host:'%s',person_profiles:'identified_only'});
-posthog.register({site:'torontocookies.ca',site_env:(location.hostname.indexOf('staging.')===0?'staging':'production')});
+posthog.register({site:'torontocookies.ca',site_env:'production'});
+})();
 </script>""" % ('phc_sKd9PxBNJ2WvbEzjkErxoSaaoBCikwiSHFm4xSyjnF9r', 'https://us.i.posthog.com')
 
 template=Path('assets/home.inc').read_text()
@@ -72,7 +88,7 @@ def page(path,name,desc,mode='items',pick='',content='',after='',fallback=''):
         choices=[x for x in items if not pick or pick in x[7]]
         fallback='<ul>'+''.join('<li><a href="'+link(x[0])+'">'+e(x[1])+' · '+e(b[x[0]][0])+'</a></li>' for x in choices[:8])+'</ul>'
     url=BASE+'/'+(path+'/' if path else '')
-    tracking=POSTHOG.replace('person_profiles:', 'autocapture:false,disable_session_recording:true,person_profiles:').replace('<script>',"<script>if(!location.hash.includes('/') && !location.search.includes('demo=1')){").replace('</script>','}</script>')
+    tracking=POSTHOG.replace('person_profiles:', 'autocapture:false,disable_session_recording:true,person_profiles:')
     drop_link=''
     if path in ('','new-cookies','this-week','popular-cookies') or path.startswith('guides/'):
         drop_link='<a class="drop-link" href="/cookie-drop/"><span><strong>The Toronto Cookie Drop</strong>New finds and price checks from across the GTA.</span><b>Read the latest issue →</b></a>'
@@ -203,7 +219,8 @@ def check():
             except Exception as ex: errors.append(f"{rel}: bad JSON-LD {ex}")
         if rel=="cookie-drop/index.html":
             if "posthog.init(" in s or 'id="drop-box"' not in s:errors.append('Cookie Drop privacy or form check failed')
-        elif "posthog.init(" not in s: errors.append(f"{rel}: no PostHog snippet")
+        elif s.count(POSTHOG.replace('person_profiles:', 'autocapture:false,disable_session_recording:true,person_profiles:')) != 1:
+            errors.append(f"{rel}: missing or stale guarded PostHog snippet")
         for href in re.findall(r'(?:href|src)="(/[^"#?]*)', s):
             target = os.path.join(ROOT, href.lstrip("/"))
             if href.endswith("/"): target = os.path.join(target, "index.html")
