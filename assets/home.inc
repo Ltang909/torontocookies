@@ -13,8 +13,8 @@
 <link rel="stylesheet" href="/assets/drop.css?v=1">
 {{extra}}
 {{tracking}}
-<script defer src="/assets/listings.js?v=7"></script>
-<script defer src="/assets/browse.js?v=9"></script>
+<script defer src="/assets/listings.js?v=8"></script>
+<script defer src="/assets/browse.js?v=10"></script>
 <script defer src="/assets/market.js?v=2"></script>
 </head>
 <body data-page="{{page}}" data-mode="{{mode}}" data-pick="{{pick}}">

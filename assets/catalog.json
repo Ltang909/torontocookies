@@ -11,7 +11,7 @@
    "Bake Sale",
    "Etobicoke",
    "https://www.bakesaletoronto.com/",
-   "The cookie bar sells singles and mixed boxes. There are also kits for decorating at home.",
+   "Choose six or twelve cookies at the cookie bar. Chocolate chip, Monster and Funfetti are listed as bundle options.",
    "Pickup"
   ],
   [
@@ -116,7 +116,7 @@
    "Andrea’s Cookies",
    "Toronto|Oakville",
    "https://www.andreascookies.com/cookies",
-   "The six flavours change weekly. Preorders open on Mondays at 11 am. Some flavours cost extra.",
+   "Preorders open Mondays at 11 am. The Bloor shop lists six cookies from $30 or twelve from $56. Check the weekly flavours before ordering.",
    "Delivery Pickup"
   ],
   [
@@ -186,7 +186,7 @@
    "Nutmeg Bakeshop",
    "Newmarket",
    "https://www.nutmegbakeshop.com/cookies-bars-1",
-   "Brown butter goes into both the chocolate and the sprinkle cookies. Check pickup hours before leaving.",
+   "Cookies cost $1.25 each or $14 a dozen. The brown butter dough comes with milk chocolate or confetti sprinkles.",
    "Pickup"
   ],
   [
@@ -200,7 +200,7 @@
    "Cookie Krunch",
    "Markham",
    "https://www.cookiekrunch.ca/product-page/box-of-6-cookies",
-   "Mix flavours in a six-pack. Check the Hillcroft Drive shop for its monthly special.",
+   "Choose up to six flavours for a box. The listed sale price may change. Check the total before ordering.",
    "Pickup Delivery"
   ],
   [
@@ -214,7 +214,7 @@
    "Get Stuffed",
    "Mississauga",
    "https://getstuffed.ca/",
-   "Check the monthly menu before the weekly preorder window opens on Monday morning.",
+   "The bakery takes weekly preorders from Monday at 10 am until Tuesday at 10 am. Check the order form for the next pickup.",
    "Pickup"
   ],
   [
@@ -291,7 +291,7 @@
    "Libby’s Gluten Free",
    "Mississauga",
    "https://libbysglutenfree.ca/",
-   "Baked to order in a gluten-free kitchen. Arrange a time for pickup or delivery.",
+   "The signature box holds four cookies. One flavour costs $25 and a custom mix costs $30. Arrange pickup or delivery ahead of time.",
    "Gluten-free Pickup Delivery"
   ],
   [
@@ -730,9 +730,9 @@
   [
    1,
    "Chocolate Chip Cookie",
-   2.63,
-   "each",
-   "",
+   15.8,
+   "6 pack · mix and match",
+   "Cookie Bar option min6",
    "https://www.bakesaletoronto.com/products/chocolate-chip-cookie"
   ],
   [
@@ -770,17 +770,17 @@
   [
    1,
    "Monster Cookie",
-   2.63,
-   "each",
-   "",
+   15.8,
+   "6 pack · mix and match",
+   "Cookie Bar option min6",
    "https://www.bakesaletoronto.com/products/monster-cookie"
   ],
   [
    1,
    "Funfetti Cookie",
-   2.63,
-   "each",
-   "",
+   15.8,
+   "6 pack · mix and match",
+   "Cookie Bar option min6",
    "https://www.bakesaletoronto.com/products/funfetti-cookie"
   ],
   [
@@ -867,7 +867,7 @@
    1,
    "Pick 12 Cookies (Cookie Bar)",
    31.5,
-   "",
+   "12 pack",
    "",
    "https://www.bakesaletoronto.com/products/copy-of-online-12-cookie-bar-cookies-choose-your-flavours"
   ],
@@ -875,7 +875,7 @@
    1,
    "Pick 6 Cookies (Cookie Bar)",
    15.8,
-   "",
+   "6 pack",
    "",
    "https://www.bakesaletoronto.com/products/online-6-cookie-bar-cookies-choose-your-flavours"
   ],
@@ -1090,128 +1090,128 @@
   [
    3,
    "Double chocolate",
-   6.5,
-   "each",
+   26,
+   "4 pack",
    "",
    "https://www.cookeys.ca/products/double-chocolate"
   ],
   [
    3,
    "Coconut Snowball",
-   6.5,
-   "each",
+   26,
+   "4 pack",
    "",
    "https://www.cookeys.ca/products/coconut-snowball"
   ],
   [
    3,
    "Black Sesame",
-   6.5,
-   "each",
+   26,
+   "4 pack",
    "",
    "https://www.cookeys.ca/products/black-sesame"
   ],
   [
    3,
    "Berry-Merry",
-   6.5,
-   "each",
+   26,
+   "4 pack",
    "",
    "https://www.cookeys.ca/products/berry-merry"
   ],
   [
    3,
    "Peanut Butter",
-   6.5,
-   "each",
+   26,
+   "4 pack",
    "",
    "https://www.cookeys.ca/products/peanut-butter-1"
   ],
   [
    3,
    "Red Velvet",
-   6.5,
-   "each",
+   26,
+   "4 pack",
    "",
    "https://www.cookeys.ca/products/red-velvet"
   ],
   [
    3,
    "Peppermint Chill",
-   6.5,
-   "each",
+   26,
+   "4 pack",
    "",
    "https://www.cookeys.ca/products/my-favourite-copy-1"
   ],
   [
    3,
    "Brown Butter",
-   6.5,
-   "each",
+   26,
+   "4 pack",
    "",
    "https://www.cookeys.ca/products/brown-butter"
   ],
   [
    3,
    "Gingerbread Cookie",
-   6.5,
-   "each",
+   26,
+   "4 pack",
    "",
    "https://www.cookeys.ca/products/almond-croissant-copy-3"
   ],
   [
    3,
    "Santa’s Birthday",
-   6.5,
-   "each",
+   26,
+   "4 pack",
    "",
    "https://www.cookeys.ca/products/santas-birthday-cookie"
   ],
   [
    3,
    "Oatmeal Raisin",
-   6.5,
-   "each",
+   26,
+   "4 pack",
    "",
    "https://www.cookeys.ca/products/chip-crush-copy"
   ],
   [
    3,
    "Burnt Orange",
-   6.5,
-   "each",
+   26,
+   "4 pack",
    "",
    "https://www.cookeys.ca/products/almond-croissant-copy-2"
   ],
   [
    3,
    "Apple pie",
-   6.5,
-   "each",
+   26,
+   "4 pack",
    "",
    "https://www.cookeys.ca/products/apple-pie"
   ],
   [
    3,
    "Almond Croissant",
-   6.5,
-   "each",
+   26,
+   "4 pack",
    "",
    "https://www.cookeys.ca/products/almond-croissant"
   ],
   [
    3,
    "Ferrero Rocher",
-   6.5,
-   "each",
+   26,
+   "4 pack",
    "",
    "https://www.cookeys.ca/products/test-cookie-2"
   ],
   [
    3,
    "Dubai chocolate",
-   6.5,
-   "each",
+   26,
+   "4 pack",
    "",
    "https://www.cookeys.ca/products/almond-croissant-copy"
   ],
@@ -1226,8 +1226,8 @@
   [
    3,
    "Chocolate chip",
-   6.5,
-   "each",
+   26,
+   "4 pack",
    "",
    "https://www.cookeys.ca/products/chocolate-chip"
   ],
@@ -2932,7 +2932,7 @@
    "Chocolate Chunk",
    5.5,
    "each",
-   "Weekly",
+   "Past rotation",
    ""
   ],
   [
@@ -2940,7 +2940,7 @@
    "Sticky Toffee Pudding",
    0.0,
    "",
-   "Weekly",
+   "Past rotation",
    ""
   ],
   [
@@ -2948,7 +2948,7 @@
    "Gingerbread Latte",
    0.0,
    "",
-   "Weekly",
+   "Past rotation",
    ""
   ],
   [
@@ -2956,7 +2956,7 @@
    "Sugar Cookie Cheesecake",
    0.0,
    "",
-   "Weekly",
+   "Past rotation",
    ""
   ],
   [
@@ -2964,7 +2964,7 @@
    "Cannoli",
    0.0,
    "",
-   "Weekly",
+   "Past rotation",
    ""
   ],
   [
@@ -2972,14 +2972,14 @@
    "Brown Butter Christmas Crack",
    0.0,
    "",
-   "Weekly",
+   "Past rotation",
    ""
   ],
   [
    16,
    "Six-cookie box",
    30.0,
-   "box of 6",
+   "box of 6 (starting price)",
    "Gift",
    ""
   ],
@@ -2987,7 +2987,7 @@
    16,
    "Twelve-cookie box",
    56.0,
-   "dozen",
+   "12 pack (starting price)",
    "Gift",
    ""
   ],
@@ -3114,16 +3114,16 @@
   [
    26,
    "Brown butter milk chocolate",
-   0.0,
-   "",
+   1.25,
+   "each",
    "",
    ""
   ],
   [
    26,
    "Brown butter confetti",
-   0.0,
-   "",
+   1.25,
+   "each",
    "",
    ""
   ],
@@ -3138,7 +3138,7 @@
   [
    28,
    "Box of six",
-   26.88,
+   23.88,
    "box of 6",
    "Gift",
    ""
@@ -3149,7 +3149,7 @@
    0.0,
    "",
    "",
-   "https://www.cookiekrunch.ca/build-your-cookie-box"
+   "https://www.cookiekrunch.ca/product-page/box-of-6-cookies"
   ],
   [
    28,
@@ -3157,7 +3157,7 @@
    0.0,
    "",
    "",
-   "https://www.cookiekrunch.ca/build-your-cookie-box"
+   "https://www.cookiekrunch.ca/product-page/box-of-6-cookies"
   ],
   [
    28,
@@ -3165,7 +3165,7 @@
    0.0,
    "",
    "",
-   "https://www.cookiekrunch.ca/build-your-cookie-box"
+   "https://www.cookiekrunch.ca/product-page/box-of-6-cookies"
   ],
   [
    29,
@@ -3204,14 +3204,14 @@
    "Triple Chocolate Caramel",
    0.0,
    "",
-   "December",
+   "Past rotation",
    ""
   ],
   [
    31,
    "Chocolate Chunk",
    2.45,
-   "each",
+   "each at 6+",
    "min6",
    ""
   ],
@@ -3219,7 +3219,7 @@
    31,
    "Vanilla Bean",
    2.45,
-   "each",
+   "each at 6+",
    "min6",
    ""
   ],
@@ -3227,7 +3227,7 @@
    31,
    "Flourless Chocolate",
    2.45,
-   "each",
+   "each at 6+",
    "min6",
    ""
   ],
@@ -3306,24 +3306,24 @@
   [
    35,
    "Chocolate melt cookies",
-   2.5,
-   "each",
+   30,
+   "12 pack",
    "min12",
    ""
   ],
   [
    35,
    "Chocolate chip cookies",
-   0.0,
-   "",
+   25,
+   "12 pack",
    "",
    ""
   ],
   [
    35,
    "Butter cookies",
-   0.0,
-   "",
+   22,
+   "12 pack",
    "",
    ""
   ],
@@ -3402,18 +3402,18 @@
   [
    41,
    "Gluten-free cookies",
-   0.0,
-   "",
+   25,
+   "4 pack · one flavour",
    "",
    "https://libbysglutenfree.ca/products/signature-cookie-box"
   ],
   [
    41,
    "Butter cookies",
-   0.0,
-   "",
+   20,
+   "6 pack",
    "Gluten-free",
-   "https://www.libbysglutenfree.ca/products/butter-cookies"
+   "https://libbysglutenfree.ca/products/butter-cookies"
   ],
   [
    42,
@@ -3492,15 +3492,15 @@
    "Candy Cane Fudgy Cookie",
    6.0,
    "each",
-   "Gluten-free December",
+   "Gluten-free holiday",
    ""
   ],
   [
    47,
    "Christmas Sugar Cookies",
-   17.0,
-   "",
-   "Gluten-free December",
+   17,
+   "3 pieces",
+   "Gluten-free holiday",
    ""
   ],
   [
@@ -3750,6 +3750,166 @@
    "each",
    "",
    "https://danishpastryhouse.ca/collections/cookies/products/danish-butter-cookie-peppermint"
+  ],
+  [
+   26,
+   "Oatmeal Mini Egg",
+   1.25,
+   "each",
+   "",
+   ""
+  ],
+  [
+   26,
+   "Dozen cookies",
+   14,
+   "dozen",
+   "",
+   ""
+  ],
+  [
+   30,
+   "Biscoff Dreams",
+   0,
+   "",
+   "Weekly",
+   ""
+  ],
+  [
+   30,
+   "San Sebastian Cheesecake",
+   0,
+   "",
+   "Weekly",
+   ""
+  ],
+  [
+   30,
+   "Whiskey S’mores",
+   0,
+   "",
+   "Weekly",
+   ""
+  ],
+  [
+   30,
+   "Calamansi Pie",
+   0,
+   "",
+   "Weekly",
+   ""
+  ],
+  [
+   30,
+   "Honey Butter Croissant",
+   0,
+   "",
+   "Weekly",
+   ""
+  ],
+  [
+   35,
+   "Chocolate M&M Cookies",
+   30,
+   "12 pack",
+   "",
+   ""
+  ],
+  [
+   35,
+   "Rolled Cookies",
+   20,
+   "12 pack",
+   "",
+   ""
+  ],
+  [
+   35,
+   "Butter Swirl Cookies",
+   24,
+   "24 pack",
+   "",
+   ""
+  ],
+  [
+   47,
+   "Chocolate Chunk Cookie",
+   6,
+   "each",
+   "Gluten-free",
+   ""
+  ],
+  [
+   47,
+   "Chocolate Fudgy Cookie",
+   6,
+   "each",
+   "Gluten-free",
+   ""
+  ],
+  [
+   47,
+   "Red Velvet Cookie",
+   6,
+   "each",
+   "Gluten-free",
+   ""
+  ],
+  [
+   47,
+   "S’more’s Cookie",
+   6,
+   "each",
+   "Gluten-free",
+   ""
+  ],
+  [
+   47,
+   "Ginger Cookie",
+   6,
+   "each",
+   "Gluten-free",
+   ""
+  ],
+  [
+   47,
+   "Assorted cookies",
+   36,
+   "6 pack",
+   "Gluten-free",
+   ""
+  ],
+  [
+   31,
+   "Ginger Molasses Cookie",
+   2.45,
+   "each",
+   "min6",
+   ""
+  ],
+  [
+   50,
+   "Vegan Peanut Butter Cookies",
+   0,
+   "",
+   "Vegan Gluten-free",
+   ""
+  ],
+  [
+   50,
+   "Almond Flour Pecan Cookies",
+   0,
+   "",
+   "Gluten-free Dairy-free",
+   ""
+  ],
+  [
+   50,
+   "Vegan Breakfast Cookies",
+   0,
+   "",
+   "Vegan Gluten-free",
+   ""
   ]
  ],
  "photos": {
@@ -4168,6 +4328,18 @@
  "availability": {
   "hype-food-co-chocolate-chip-cookies": "No longer available",
   "hype-food-co-chocolate-chip-and-snickerdoodles": "No longer available",
-  "libbys-gluten-free-butter-cookies": "Sold out at last check"
+  "libbys-gluten-free-butter-cookies": "Sold out at last check",
+  "andreas-cookies-chocolate-chunk": "Check the current rotation",
+  "andreas-cookies-sticky-toffee-pudding": "Check the current rotation",
+  "andreas-cookies-gingerbread-latte": "Check the current rotation",
+  "andreas-cookies-sugar-cookie-cheesecake": "Check the current rotation",
+  "andreas-cookies-cannoli": "Check the current rotation",
+  "andreas-cookies-brown-butter-christmas-crack": "Check the current rotation",
+  "get-stuffed-triple-chocolate-caramel": "Off the current menu",
+  "more-than-a-cookie-mix-and-match": "Online orders paused at last check",
+  "more-than-a-cookie-mixed-dozen": "Online orders paused at last check",
+  "more-than-a-cookie-vegan-chocolate-raspberry": "Online orders paused at last check",
+  "wild-blue-bakery-candy-cane-fudgy-cookie": "Holiday menu · check pickup date",
+  "wild-blue-bakery-christmas-sugar-cookies": "Holiday menu · check pickup date"
  }
 }
