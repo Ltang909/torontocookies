@@ -1,11 +1,23 @@
 {
-  "date": "2026-12-26",
-  "subject": "Six cookies for $28 or six singles for $30?",
-  "intro": "At The Rolling Pin, six chocolate chip cookies cost $30 if you buy them one at a time. The assorted six-pack costs $28. If your group likes a surprise, the box saves you $2.",
+  "date": "2026-12-31",
+  "subject": "A dozen cookies for $14 in Newmarket",
+  "intro": "At Nutmeg Bakeshop, twelve cookies cost $15 if you buy them one at a time. Ask for the dozen and you’ll save a dollar.",
   "picks": [
-    ["The box", "the-rolling-pin-assorted-cookie-6-pack", "Check which flavours are in the mix before ordering."],
-    ["New to the directory", "bomou-bakery-sourdough-chocolate-chip-cookie", "Curious about sourdough in a cookie? Bomou sells these one at a time."],
-    ["Something fruity", "danish-pastry-house-danish-butter-cookie-raspberry", "If you’re splitting a box with someone who skips chocolate, try a raspberry butter cookie on the side."]
+    [
+      "New to the directory",
+      "nutmeg-bakeshop-dozen-cookies",
+      "Nutmeg lists brown butter milk chocolate, confetti and oatmeal Mini Egg. Ask which flavours you can mix."
+    ],
+    [
+      "For a smaller group",
+      "bake-sale-pick-6-cookies-cookie-bar",
+      "Pick six in Etobicoke. Chocolate chip, Monster and Funfetti are all cookie bar options."
+    ],
+    [
+      "Just one",
+      "bomou-bakery-sourdough-chocolate-chip-cookie",
+      "Bomou sells its sourdough chocolate chip cookie on its own. Check holiday hours before heading out."
+    ]
   ],
   "link": "/guides/six-cookies-toronto/",
   "label": "Compare six-packs for $30 or less"
